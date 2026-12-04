@@ -76,6 +76,19 @@ setTimeout(function(){
   var btns=document.querySelectorAll('button');
   for(var i=0;i<btns.length;i++){
     if(btns[i].innerText.indexOf('دخول')!==-1){ btns[i].onclick=LG; }
-  }
-},500);
-</script>
+  if(rt.indexOf(i)!==-1){alert('Already rated');return;}
+if(rt.length>=lv.daily){alert('خلصت تقييمات اليوم');return;}
+var earn=lv.per; if(s===5){earn=lv.per+10;}
+f.coins+=earn; if(s===5){f.tickets+=1;}
+rt.push(i); localStorage.setItem(k,JSON.stringify(rt));
+var u2=GU(); for(var j=0;j<u2.length;j++){if(u2[j].phone===me.phone){u2[j].coins=f.coins;u2[j].tickets=f.tickets;}}
+SU(u2); me.coins=f.coins; me.tickets=f.tickets; localStorage.setItem('izil_me',JSON.stringify(me));
+document.getElementById('uCoins').innerText=f.coins;
+document.getElementById('uTickets').innerText=f.tickets;
+document.getElementById('uTickets2').innerText=f.tickets;
+document.getElementById('todayCount').innerText=rt.length;
+document.getElementById('todayCount2').innerText=rt.length;
+alert('تم! ربحت '+earn+' نقد ✅');
+}
+window.onload=function(){var me=GM(); if(me){LO(me);} }
+</script></body></html>
