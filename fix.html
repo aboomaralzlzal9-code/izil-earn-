@@ -1,7 +1,15 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>إصلاح الدخول</title><style>body{background:#070714;color:#fff;font-family:'Segoe UI';padding:20px;text-align:center}input{width:90%;padding:15px;margin:8px;border-radius:14px;border:1px solid #555;background:#000;color:#fff;font-size:16px}button{width:90%;padding:15px;border:0;border-radius:14px;background:#10B981;color:#fff;font-weight:900;font-size:18px;margin:10px}.card{background:#1E1B3A;padding:20px;border-radius:20px;max-width:400px;margin:auto}</style></head><body><div class="card"><h2>🔧 إصلاح الدخول</h2><p id="msg">الحسابات بهالمتصفح: <b id="count">0</b></p><div id="list"></div><input id="p" placeholder="📱 رقم الهاتف"><input id="w" type="password" placeholder="🔒 كلمة السر"><button id="btn">دخول ➜</button><button onclick="location.href='index.html'" style="background:#8B5CF6">رجوع للعبة</button><hr><h3>حساب جديد سريع</h3><input id="n" placeholder="👤 الاسم"><input id="wc" placeholder="🔐 رمز السحب"><button id="btn2" style="background:#FBBF24;color:#000">إنشاء حساب جديد</button></div><script>
-function GU(){try{return JSON.parse(localStorage.getItem('izil_users')||'[]')}catch(e){return[]}}
-function show(){var u=GU();document.getElementById('count').innerText=u.length;var h='';for(var i=0;i<u.length;i++){h+='<div style="background:#2A2A4A;padding:10px;border-radius:12px;margin:6px">👤 '+u[i].name+' - '+u[i].phone+' - 💰 '+u[i].coins+'</div>'}document.getElementById('list').innerHTML=h||'مافي حسابات هون'}
-show();
-document.getElementById('btn').onclick=function(){var p=document.getElementById('p').value.trim();var w=document.getElementById('w').value.trim();alert('كبست الزر! رقمك: '+p);if(!p||!w){alert('عبي الرقم والسر');return}var u=GU();for(var i=0;i<u.length;i++){if(u[i].phone===p&&u[i].pass===w){localStorage.setItem('izil_me',JSON.stringify(u[i]));alert('أهلا '+u[i].name+' ✅');location.href='index.html';return}}alert('❌ غلط! اعمل حساب جديد تحت');};
-document.getElementById('btn2').onclick=function(){var n=document.getElementById('n').value.trim();var p=document.getElementById('p').value.trim();var w=document.getElementById('w').value.trim();var wc=document.getElementById('wc').value.trim();if(!n||!p||!w||!wc){alert('عبي الكل');return}var u=GU();var me={name:n,phone:p,pass:w,coins:0,tickets:0,code:'IZIL'+Math.floor(1000+Math.random()*9000),withdrawCode:wc,approved:false,level:null};u.push(me);localStorage.setItem('izil_users',JSON.stringify(u));alert('تم إنشاء '+n+' ✅ هلق اكبس دخول');show();};
-</script></body></html>
+<!DOCTYPE html>
+<html dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تجربة</title></head>
+<body style="font-family:sans-serif;text-align:center;padding:30px;background:#111;color:#fff">
+<h2>تجربة الزر</h2>
+<input id="n" placeholder="اكتب اسمك" style="padding:12px;width:80%;font-size:18px"><br><br>
+<button onclick="go()" style="padding:15px 30px;font-size:20px;background:yellow;border:none;border-radius:10px">جربني - كبس هون</button>
+<p id="msg" style="font-size:22px;color:#0f0"></p>
+<script>
+function go(){
+  var v=document.getElementById('n').value;
+  document.getElementById('msg').innerText='أهلا '+v+' - الزر شغال ✅';
+  alert('الزر شغال ✅ أهلا '+v);
+}
+</script>
+</body></html>
