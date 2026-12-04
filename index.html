@@ -3,13 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IZIL EARN - اربح نقاط</title>
+<title>IZIL EARN</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui}
 body{margin:0;background:#0f172a;color:#fff;padding:16px}
 .card{background:#1e293b;border-radius:16px;padding:16px;margin-bottom:12px}
 h1{text-align:center;color:#facc15}
-h2{margin:0 0 10px}
 input,button{width:100%;padding:12px;border-radius:10px;border:none;margin:6px 0;font-size:16px}
 input{background:#334155;color:#fff}
 button{background:#facc15;font-weight:bold;cursor:pointer}
@@ -27,9 +26,8 @@ button.secondary{background:#22c55e}
 <h2>دخول / حساب جديد</h2>
 <input id="username" placeholder="اسم المستخدم">
 <input id="pass" type="password" placeholder="كلمة السر">
-<input id="withdrawCode" placeholder="رمز السحب (احفظه، رح تحتاجو للسحب)">
+<input id="withdrawCode" placeholder="رمز السحب - حط 4 ارقام واحفظن">
 <button onclick="login()">دخول / تسجيل</button>
-<p class="small">اذا الاسم جديد رح ينعمل حساب جديد. اذا قديم لازم كلمة السر تكون صح.</p>
 </div>
 <div id="app" class="hidden">
 <div class="card">
@@ -37,62 +35,71 @@ button.secondary{background:#22c55e}
 <div class="balance"><span id="bal">0</span> نقطة</div>
 <p style="text-align:center">👤 <span id="uname"></span></p>
 </div>
-
 <div class="card">
 <h2>🎯 المهمات اليومية</h2>
 <div id="tasks"></div>
-<p class="small">كبس على المهمة، نفذها، وارجع خد نقاطك</p>
 </div>
-
 <div class="card">
 <h2>💸 سحب</h2>
 <input id="amount" type="number" placeholder="كم نقطة بدك تسحب؟">
 <input id="codeCheck" placeholder="رمز السحب">
-<input id="payMethod" placeholder="طريقة الدفع - مثلا شام كاش / رقمك">
+<input id="payMethod" placeholder="طريقة الدفع - شام كاش / رقمك">
 <button class="secondary" onclick="withdraw()">طلب سحب</button>
 <p id="msg" class="small"></p>
 </div>
-
 <div class="card">
-<h2>📋 طلباتي</h2>
-<div id="myReq"></div>
-</div>
-
-<button onclick="logout()" style="background:#ef4444;color:#fff">تسجيل خروج</button>
-</div>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getDatabase, ref, get, set, update, push, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyAzS6PXDfWDRUeiaos5X6rpmOmRxFnWzJE",
-  authDomain: "izil-earn.firebaseapp.com",
-  databaseURL: "https://izil-earn-default-rtdb.firebaseio.com",
-  projectId: "izil-earn",
-  storageBucket: "izil-earn.firebasestorage.app",
-  messagingSenderId: "502576875087",
-  appId: "1:502576875087:web:6b5af239e598b242e10c3a",
-  measurementId: "G-93Q0X6V0KT"
-};
-const app = initializeApp(firebaseConfig);
-const db = getDatabase(app);
-
-const TASKS = [
- {id:'t1',title:'تابعنا على انستغرام',pts:50,link:'https://instagram.com'},
- {id:'t2',title:'اشترك بقناة يوتيوب',pts:50,link:'https://youtube.com'},
- {id:'t3',title:'شارك التطبيق مع صديق',pts:
-   function showApp(){
+<h2>
+ function login(){
+  const u=document.getElementById('username').value.trim();
+  const p=document.getElementById('pass').value.trim();
+  const c=document.getElementById('withdrawCode').value.trim();
+  if(!u||!p||!c){ alert('عبي كل الخانات'); return; }
+  let users=allUsers();
+  if(users[u]){
+    if(users[u].pass!==p){ alert('كلمة السر غلط'); return; }
+    user=u; userData=users[u];
+  } else {
+    user=u; userData={pass:p,code:c,balance:0,done:{},reqs:[]};
+    users[u]=userData; localStorage.setItem('izil_users',JSON.stringify(users));
+  }
+  localStorage.setItem('izil_user',u);
+  showApp();
+}
+function showApp(){
   document.getElementById('auth').classList.add('hidden');
   document.getElementById('app').classList.remove('hidden');
   document.getElementById('uname').innerText=user;
-  onValue(ref(db,'users/'+user),(s)=>{ userData=s.val(); document.getElementById('bal').innerText=userData.balance||0; renderTasks(); });
-  onValue(ref(db,'withdraws'),(s)=>{
-    let h=''; const v=s.val()||{};
-    Object.values(v).filter(x=>x.user===user).reverse().forEach(x=>{ h+=`<div class="task"><span>${x.amount} نقطة - ${x.method}</span><b>${x.status||'قيد المراجعة'}</b></div>` });
-    document.getElementById('myReq').innerHTML=h||'لا يوجد طلبات بعد';
-  });
+  updateUI();
 }
-function renderTasks(){
+function updateUI(){
+  document.getElementById('bal').innerText=userData.balance||0;
   document.getElementById('tasks').innerHTML=TASKS.map(t=>{
     const done=userData.done&&userData.done[t.id];
-    return `<div class="task"><span>${t.title}<br><b>+${t.pts} نقطة</b></span>${done?'<b>
+    return `<div class="task"><span>${t.title}<br><b>+${t.pts} نقطة</b></span>${done?'<b>✅ تم</b>':`<button onclick="doTask('${t.id}')">نفذ</button>`}</div>`
+  }).join('');
+  document.getElementById('myReq').innerHTML=(userData.reqs||[]).map(x=>`<div class="task"><span>${x.amount} نقطة - ${x.method}</span><b>قيد المراجعة</b></div>`).join('')||'لا يوجد طلبات بعد';
+}
+function doTask(id){
+  const t=TASKS.find(x=>x.id===id);
+  if(t.link) window.open(t.link,'_blank');
+  userData.balance+=t.pts; userData.done[id]=true;
+  let users=allUsers(); users[user]=userData; localStorage.setItem('izil_users',JSON.stringify(users));
+  updateUI(); alert('تم! +'+t.pts+' نقطة');
+}
+function withdraw(){
+  const amt=parseInt(document.getElementById('amount').value);
+  const code=document.getElementById('codeCheck').value.trim();
+  const method=document.getElementById('payMethod').value.trim();
+  if(!amt||!method){ alert('عبي المبلغ وطريقة الدفع'); return; }
+  if(code!==userData.code){ alert('رمز السحب غلط!'); return; }
+  if(amt>userData.balance){ alert('رصيدك ما بيكفي'); return; }
+  userData.balance-=amt; userData.reqs.push({amount:amt,method:method});
+  let users=allUsers(); users[user]=userData; localStorage.setItem('izil_users',JSON.stringify(users));
+  updateUI(); document.getElementById('msg').innerText='تم ارسال طلب السحب ✅';
+}
+function logout(){ localStorage.removeItem('izil_user'); location.reload(); }
+const saved=localStorage.getItem('izil_user');
+if(saved){ let users=allUsers(); if(users[saved]){ user=saved; userData=users[saved]; showApp(); } }
+</script>
+</body>
+</html> 
