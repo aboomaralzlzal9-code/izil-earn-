@@ -47,3 +47,35 @@ function RG(){var n=document.getElementById('rName').value.trim();var p=document
 function CL(id,join){var me=GM();if(!me)return;if(!me.approved){alert('Admin must approve first');return}if(me.level===id){alert('Already chosen');return}if(me.coins<join){alert('رصيدك ما بيكفي! رصيدك '+me.coins+' و الاشتراك '+join);return}if(!confirm('بيخصم منك '+join+' نقد، موافق؟'))return;me.coins-=join;me.level=id;var u=GU();for(var i=0;i<u.length;i++){if(u[i].phone===me.phone){u[i].coins=me.coins;u[i].level=id}}SU(u);localStorage.setItem('izil_me',JSON.stringify(me));document.getElementById('uCoins').innerText=me.coins;document.getElementById('wCoins').innerText=me.coins;document.getElementById('uLevel').innerText=id;document.getElementById('wLevel').innerText=id;var el=document.getElementById('lv_'+id);if(el)el.innerText='✅ موافق عالاستثمار - '+id;alert('تم! خصمنا '+join+' و صرت '+id)}
 function WD(amt){var me=GM();if(!me||!me.approved){alert('Not approved');return}if(!me.level){alert('Choose level first');return}var wc=document.getElementById('wCode').value.trim();if(!wc){alert('حط رمز السحب تبعك');return}if(wc!==me.withdrawCode){alert('❌ رمز السحب غلط!');return}var min=LV[me.level].week;if(amt<min){alert('اقل سحب لمرحلتك هو '+min);return}if(me.coins<amt){alert('Not enough - رصيدك '+me.coins);return}var meth=document.getElementById('wMethod').value.trim()||prompt('Syriatel / Sham Cash / MTN')||'-';me.coins-=amt;var u=GU();for(var i=0;i<u.length;i++){if(u[i].phone===me.phone)u[i].coins=me.coins}SU(u);localStorage.setItem('izil_me',JSON.stringify(me));var w=JSON.parse(localStorage.getItem('izil_withdraws')||'[]');w.push({phone:me.phone,name:me.name,amount:amt,level:me.level,method:meth,withdrawCode:wc,status:'Waiting',date:new Date().toLocaleString()});localStorage.setItem('izil_withdraws',JSON.stringify(w));document.getElementById('uCoins').innerText=me.coins;document.getElementById('wCoins').innerText=me.coins;alert('تم إرسال طلب السحب للمشرف ✅')}
 function RT(i,s){var me=GM();if(!me)return;var u=GU();var f=null;for(var k=0;k<u.length;k++){if(u[k].phone===me.phone)f=u[k]}if(!f.approved){alert('Not approved yet');return}if(!f.level){alert('Choose level first');SP('pInvest');return}var lv=LV[f.level];var k='rated_'+me.phone+'_'+new Date().toDateString();var rt=JSON.parse(localStorage.getItem(k)||'[]');if(rt.indexOf(i)!==-1){alert('Already rated');
+                                                                                                                                                                                                                                                                                                                                                                                             <script>
+// إصلاح زر الدخول - 2026
+function LG(){
+  try{
+    var p=document.getElementById('lPhone').value.trim();
+    var w=document.getElementById('lPass').value.trim();
+    alert('الزر شغال ✅ رقمك: '+p);
+    if(!p||!w){alert('عبي الرقم والسر');return}
+    if(p==='999'&&w==='admin123'){location.href='admin.html';return}
+    var u=[];
+    try{u=JSON.parse(localStorage.getItem('izil_users')||'[]')}catch(e){u=[]}
+    if(u.length===0){alert('مافي حسابات بهالمتصفح! لازم تعمل حساب جديد هون أول. الحسابات المسجلة: 0');return}
+    var me=null;
+    for(var i=0;i<u.length;i++){ if(u[i].phone===p && u[i].pass===w){me=u[i];break} }
+    if(!me){
+      var phones='';
+      for(var j=0;j<u.length;j++){ phones+=u[j].phone+' , '; }
+      alert('❌ الرقم أو السر غلط!\nالحسابات الموجودة بهالمتصفح هي: '+phones+'\nجرب واحد منهم، أو اعمل حساب جديد');
+      return
+    }
+    alert('أهلا '+me.name+' ✅ رح ندخلك هلق');
+    LO(me);
+  }catch(e){ alert('خطأ بالدخول: '+e.message); }
+}
+// خلي الزر يشتغل حتى لو الـ onclick خربان
+setTimeout(function(){
+  var btns=document.querySelectorAll('button');
+  for(var i=0;i<btns.length;i++){
+    if(btns[i].innerText.indexOf('دخول')!==-1){ btns[i].onclick=LG; }
+  }
+},500);
+</script>
