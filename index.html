@@ -4,56 +4,32 @@
 <meta charset="UTF-8">
 <meta name="viewport"
 content="width=device-width">
-<title>IZIL GAME</title>
+<title>IZIL EARN</title>
 <style>
 *{box-sizing:border-box}
 body{
 margin:0;
-background:#0b1026;
+background:#0f172a;
 color:#fff;
 font-family:system-ui;
-padding-bottom:40px
+padding-bottom:80px
 }
-nav{
-position:sticky;
-top:0;
-z-index:99;
-background:#111a3d;
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:12px 16px;
-border-bottom:2px solid
-#ffd700
-}
-nav b{
-color:#ffd700;
-font-size:20px
-}
-nav span{
-background:#ffd700;
-color:#000;
-padding:6px 12px;
-border-radius:20px;
-font-weight:bold
-}
-.hero{
+.top{
 text-align:center;
-padding:24px 16px
+padding:20px 10px 5px
 }
-.hero h1{
-font-size:32px;
-margin:5px 0;
-color:#ffd700
+.top h1{
+margin:0;
+color:#facc15;
+font-size:28px
 }
-.hero p{
-color:#cbd5e1
+.top p{
+color:#94a3b8;
+margin:5px 0
 }
 .card{
-background:#1a234d;
-border:1px solid
-#2a356e;
-border-radius:20px;
+background:#1e293b;
+border-radius:18px;
 padding:16px;
 margin:12px
 }
@@ -66,58 +42,80 @@ margin:6px 0;
 font-size:16px
 }
 input{
-background:#0f1533;
-color:#fff;
-border:1px solid #334155
+background:#334155;
+color:#fff
 }
 button{
-background:linear-gradient(
-90deg,#ffd700,#ff8a00
-);
-font-weight:900;
+background:#facc15;
+font-weight:bold;
 color:#000
+}
+.bottom{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:#1e293b;
+display:flex;
+border-top:1px solid
+#334155;
+z-index:99
+}
+.bottom button{
+background:none;
+color:#94a3b8;
+font-size:13px;
+padding:10px 2px;
+margin:0
+}
+.bottom button.on{
+color:#facc15;
+font-weight:bold
 }
 .hidden{display:none}
 </style>
 </head>
 <body>
-<nav>
-<b>🎮 IZIL GAME</b>
-<span id="navBal">🪙 0</span>
-</nav>
-<div class="hero">
-<h1>العب واربح</h1>
-<p>نفذ المهام واجمع النقاط
-واسحب ارباحك</p>
+<div class="top">
+<h1>IZIL EARN</h1>
+<p>نفذ المهام واجمع النقاط</p>
 </div>
 <div id="auth" class="card">
-<h3>دخول اللاعب</h3>
+<h3>دخول / حساب جديد</h3>
 <input id="username"
-placeholder="اسم اللاعب">
+placeholder="اسم المستخدم">
 <input id="pass"
 type="password"
 placeholder="كلمة السر">
 <input id="withdrawCode"
 placeholder="رمز السحب">
 <button onclick="login()">
-ابدأ اللعب ▶
+دخول
 </button>
 </div><div id="app" class="hidden">
+<div id="p-home">
 <div class="card">
-👤 اهلا يا بطل
-<b id="uname"></b>
+👤 اهلا <b id="uname"></b>
 <br><br>
-🪙 رصيدك:
-<b id="bal">0</b>
-<br>
-<button onclick="logout()">
-🚪 خروج
+🪙 رصيدك الحالي
+<h2 id="bal">0</h2>
+<p>كمل المهام لتزيد رصيدك</p>
+</div>
+<div class="card">
+<h3>🎁 هدية اليوم</h3>
+<p>اكبس وخذ 10 نقاط</p>
+<button onclick="daily()">
+خذ هديتك 🎁
 </button>
 </div>
+</div>
+<div id="p-tasks" class="hidden">
 <div class="card">
-<h3>🗺️ مراحل اللعبة</h3>
+<h3>🎯 المهام</h3>
 <div id="tasks"></div>
 </div>
+</div>
+<div id="p-withdraw" class="hidden">
 <div class="card">
 <h3>💰 سحب الارباح</h3>
 <input id="amount"
@@ -126,13 +124,44 @@ placeholder="المبلغ">
 <input id="codeCheck"
 placeholder="رمز السحب">
 <input id="payMethod"
-placeholder="شام كاش">
+placeholder="طريقة الدفع">
 <button onclick="withdraw()">
 سحب 💸
 </button>
 <p id="msg"></p>
+</div>
+</div>
+<div id="p-me" class="hidden">
+<div class="card">
+<h3>👤 حسابي</h3>
+<p id="myInfo"></p>
+<button onclick="logout()">
+خروج 🚪
+</button>
+</div>
+<div class="card">
 <h3>📦 طلباتي</h3>
 <div id="myReq"></div>
+</div>
+</div>
+<div class="bottom">
+<button id="b-home"
+class="on"
+onclick="go('home')">
+🏠<br>الرئيسية
+</button>
+<button id="b-tasks"
+onclick="go('tasks')">
+🎯<br>المهام
+</button>
+<button id="b-withdraw"
+onclick="go('withdraw')">
+💰<br>السحب
+</button>
+<button id="b-me"
+onclick="go('me')">
+👤<br>حسابي
+</button>
 </div>
 </div>
 <script>
@@ -151,7 +180,7 @@ pts:10,
 link:"https://tiktok.com"},
 {id:"t3",
 title:"ادعي صديق",
-desc:"شارك رابط اللعبة",
+desc:"شارك الرابط",
 pts:20,
 link:""}
 ];
@@ -165,6 +194,25 @@ localStorage
 }catch(e){
 return {}
 }
+}
+function go(p){
+let pages=
+['home','tasks',
+'withdraw','me'];
+for(let x of pages){
+document
+.getElementById('p-'+x)
+.classList.add('hidden');
+document
+.getElementById('b-'+x)
+.classList.remove('on');
+}
+document
+.getElementById('p-'+p)
+.classList.remove('hidden');
+document
+.getElementById('b-'+p)
+.classList.add('on');
 }function login(){
 let u=
 document
@@ -197,7 +245,8 @@ pass:p,
 code:c,
 balance:0,
 done:{},
-reqs:[]
+reqs:[],
+lastDaily:""
 };
 users[u]=userData;
 localStorage
@@ -221,35 +270,38 @@ document
 .getElementById('uname')
 .innerText=user;
 updateUI();
+go('home');
 }
 function updateUI(){
 document
 .getElementById('bal')
 .innerText=userData.balance;
 document
-.getElementById('navBal')
+.getElementById('myInfo')
 .innerText=
-"🪙 "+userData.balance;
+"الاسم: "+user+
+" - الرصيد: "+
+userData.balance;
 let h="";
 for(let t of TASKS){
 let done=
 userData.done[t.id];
 if(done){
-h+="<div style='background:#0f1533;"
+h+="<div style='background:#334155;"
 +"padding:12px;border-radius:12px;"
 +"margin:8px 0'>"
 +"✅ "+t.title
 +" - تم</div>";
 }else{
-h+="<div style='background:#0f1533;"
+h+="<div style='background:#334155;"
 +"padding:12px;border-radius:12px;"
 +"margin:8px 0'>"
 +"🎯 "+t.title
 +"<br><small>"+t.desc
 +"</small><br>"
-+"+ "+t.pts+" نقطة "
-+"<button onclick=\"doTask('"
-+t.id+"')\">العب ▶</button></div>";
++"+ "+t.pts+
+" <button onclick=\"doTask('"
++t.id+"')\">تنفيذ</button></div>";
 }
 }
 document
@@ -267,6 +319,25 @@ r="لا يوجد طلبات";
 document
 .getElementById('myReq')
 .innerHTML=r;
+}
+function daily(){
+let today=
+new Date().toDateString();
+if(userData.lastDaily===today){
+alert('اخدت هدية اليوم');
+return
+}
+userData.lastDaily=today;
+userData.balance+=10;
+let users=allUsers();
+users[user]=userData;
+localStorage
+.setItem(
+'izil_users',
+JSON.stringify(users)
+);
+updateUI();
+alert('+10 هدية اليوم 🎁');
 }
 function doTask(id){
 let t=null;
