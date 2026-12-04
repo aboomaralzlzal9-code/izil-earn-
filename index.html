@@ -4,71 +4,122 @@
 <meta charset="UTF-8">
 <meta name="viewport"
 content="width=device-width">
-<title>IZIL EARN</title>
+<title>IZIL GAME</title>
 <style>
 *{box-sizing:border-box}
 body{
 margin:0;
-background:#0f172a;
+background:#0b1026;
 color:#fff;
-padding:16px;
-font-family:system-ui
+font-family:system-ui;
+padding-bottom:40px
+}
+nav{
+position:sticky;
+top:0;
+z-index:99;
+background:#111a3d;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:12px 16px;
+border-bottom:2px solid
+#ffd700
+}
+nav b{
+color:#ffd700;
+font-size:20px
+}
+nav span{
+background:#ffd700;
+color:#000;
+padding:6px 12px;
+border-radius:20px;
+font-weight:bold
+}
+.hero{
+text-align:center;
+padding:24px 16px
+}
+.hero h1{
+font-size:32px;
+margin:5px 0;
+color:#ffd700
+}
+.hero p{
+color:#cbd5e1
 }
 .card{
-background:#1e293b;
-border-radius:16px;
+background:#1a234d;
+border:1px solid
+#2a356e;
+border-radius:20px;
 padding:16px;
-margin-bottom:12px
+margin:12px
 }
 input,button{
 width:100%;
-padding:12px;
-border-radius:10px;
+padding:13px;
+border-radius:12px;
 border:none;
 margin:6px 0;
 font-size:16px
 }
 input{
-background:#334155;
-color:#fff
+background:#0f1533;
+color:#fff;
+border:1px solid #334155
 }
 button{
-background:#facc15;
-font-weight:bold
+background:linear-gradient(
+90deg,#ffd700,#ff8a00
+);
+font-weight:900;
+color:#000
 }
 .hidden{display:none}
 </style>
 </head>
 <body>
-<h1>IZIL EARN</h1>
+<nav>
+<b>🎮 IZIL GAME</b>
+<span id="navBal">🪙 0</span>
+</nav>
+<div class="hero">
+<h1>العب واربح</h1>
+<p>نفذ المهام واجمع النقاط
+واسحب ارباحك</p>
+</div>
 <div id="auth" class="card">
+<h3>دخول اللاعب</h3>
 <input id="username"
-placeholder="اسم المستخدم">
+placeholder="اسم اللاعب">
 <input id="pass"
 type="password"
 placeholder="كلمة السر">
 <input id="withdrawCode"
 placeholder="رمز السحب">
 <button onclick="login()">
-دخول / تسجيل
+ابدأ اللعب ▶
 </button>
 </div><div id="app" class="hidden">
 <div class="card">
-بسم الله
+👤 اهلا يا بطل
 <b id="uname"></b>
-<br>
-رصيدك:
+<br><br>
+🪙 رصيدك:
 <b id="bal">0</b>
+<br>
 <button onclick="logout()">
-خروج
+🚪 خروج
 </button>
 </div>
 <div class="card">
-<h3>المهام</h3>
+<h3>🗺️ مراحل اللعبة</h3>
 <div id="tasks"></div>
 </div>
 <div class="card">
-<h3>سحب</h3>
+<h3>💰 سحب الارباح</h3>
 <input id="amount"
 type="number"
 placeholder="المبلغ">
@@ -77,10 +128,10 @@ placeholder="رمز السحب">
 <input id="payMethod"
 placeholder="شام كاش">
 <button onclick="withdraw()">
-سحب
+سحب 💸
 </button>
 <p id="msg"></p>
-<h3>طلباتي</h3>
+<h3>📦 طلباتي</h3>
 <div id="myReq"></div>
 </div>
 </div>
@@ -89,15 +140,18 @@ let user="";
 let userData=null;
 let TASKS=[
 {id:"t1",
-title:"تابعنا انستا",
+title:"انستا",
+desc:"تابعنا على انستا",
 pts:10,
 link:"https://instagram.com"},
 {id:"t2",
-title:"تابعنا تيك توك",
+title:"تيك توك",
+desc:"تابعنا على تيك توك",
 pts:10,
 link:"https://tiktok.com"},
 {id:"t3",
 title:"ادعي صديق",
+desc:"شارك رابط اللعبة",
 pts:20,
 link:""}
 ];
@@ -172,18 +226,30 @@ function updateUI(){
 document
 .getElementById('bal')
 .innerText=userData.balance;
+document
+.getElementById('navBal')
+.innerText=
+"🪙 "+userData.balance;
 let h="";
 for(let t of TASKS){
 let done=
 userData.done[t.id];
 if(done){
-h+="<p>"+t.title
-+" - تم ✅</p>";
+h+="<div style='background:#0f1533;"
++"padding:12px;border-radius:12px;"
++"margin:8px 0'>"
++"✅ "+t.title
++" - تم</div>";
 }else{
-h+="<p>"+t.title
-+" +"+t.pts
-+" <button onclick=\"doTask('"
-+t.id+"')\">نفذ</button></p>";
+h+="<div style='background:#0f1533;"
++"padding:12px;border-radius:12px;"
++"margin:8px 0'>"
++"🎯 "+t.title
++"<br><small>"+t.desc
++"</small><br>"
++"+ "+t.pts+" نقطة "
++"<button onclick=\"doTask('"
++t.id+"')\">العب ▶</button></div>";
 }
 }
 document
@@ -193,7 +259,7 @@ let r="";
 for(let x of userData.reqs){
 r+="<p>"+x.amount
 +" - "+x.method
-+" - قيد المراجعة</p>";
++" - قيد المراجعة ⏳</p>";
 }
 if(!r){
 r="لا يوجد طلبات";
@@ -220,7 +286,7 @@ localStorage
 JSON.stringify(users)
 );
 updateUI();
-alert('تم +'+t.pts);
+alert('احسنت! +'+t.pts);
 }
 function withdraw(){
 let amt=parseInt(
