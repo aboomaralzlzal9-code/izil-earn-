@@ -530,5 +530,19 @@ document.getElementById('wCoins').innerText=me.coins;
 alert('🎁 أخدت +10 هدية اليوم')
 }
 </script>
-</body>
+<script>
+document.getElementById('bottomNav').style.display='none';
+function LG(){
+var p=document.getElementById('lPhone').value.trim();
+var w=document.getElementById('lPass').value.trim();
+if(!p||!w){alert('عبي الرقم وكلمة السر');return}
+if(p==='999'&&w==='admin123'){location.href='admin.html';return}
+var u=[];try{u=JSON.parse(localStorage.getItem('izil_users')||'[]')}catch(e){}
+var me=null;
+for(var i=0;i<u.length;i++){if(u[i].phone===p&&u[i].pass===w)me=u[i]}
+if(!me){alert('الرقم او كلمة السر غلط');return}
+localStorage.setItem('izil_me',JSON.stringify(me));
+location.reload();
+}
+</script></body>
 </html>
