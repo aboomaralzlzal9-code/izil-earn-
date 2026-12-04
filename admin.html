@@ -106,4 +106,6 @@ function RF(){
 }
 function userCard(x,u){ var idx=u.indexOf(x); return '<div class="user"><b>👤 '+x.name+' 📱 '+x.phone+'</b><br><span class="small">💰 '+x.coins+' • 🎟️ '+x.tickets+' • '+(x.level||'بدون')+' • '+(x.approved?'✅ مقبول':'⏳ منتظر')+'<br>🔐 رمز سحب: <b style="color:#FBBF24">'+(x.withdrawCode||'-')+'</b> • 🎁 كود دعوة: '+x.code+'</span><br><div class="flex"><button class="g" data-ap="'+idx+'">قبول ✅</button><button class="g" data-give="'+idx+'">+ رصيد 💰</button><button class="r" data-del="'+idx+'">حذف 🗑️</button></div></div>'; }
 if(localStorage.getItem('izil_admin')==='1'){document.getElementById('loginCard').style.display='none';document.getElementById('main').style.display='block';RF()} autoBackup();
-</script></body></html>
+// زر ايقاف اللعبة
+var pb=document.createElement('button');pb.innerText='⛔ إيقاف / تشغيل اللعبة';pb.style='width:100%;padding:14px;background:#EF4444;color:#fff;border:0;border-radius:12px;font-weight:900;margin:10px 0';pb.onclick=function(){var p=localStorage.getItem('izil_paused')==='1';localStorage.setItem('izil_paused',p?'0':'1');alert(p?'تم تشغيل اللعبة ✅':'تم إيقاف اللعبة ⛔');location.reload();};document.getElementById('pDash').appendChild(pb);
+var ps=document.createElement('p');ps.style='text-align:center;font-weight:900';ps.innerText=localStorage.getItem('izil_paused')==='1'?'الحالة: ⛔ متوقفة':'الحالة: ✅ شغالة';document.getElementById('pDash').appendChild(ps);</script></body></html>
