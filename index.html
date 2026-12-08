@@ -1,155 +1,184 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AZEL</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0f0a1e;color:#fff;padding-bottom:90px}
-.top{background:linear-gradient(135deg,#7b2ff7,#ff2f7b);padding:20px;text-align:center;border-radius:0 0 25px 25px}
-.top h1{font-size:32px;letter-spacing:2px}.top p{font-size:13px;opacity:.9}
-.card{background:#1e1440;margin:14px;border-radius:18px;padding:16px;border:1px solid #3b2a6b}
-.card h3{margin-bottom:10px;color:#ffde59}
-input{width:100%;padding:13px;border-radius:12px;border:none;margin:7px 0;text-align:center;font-size:15px;background:#2a1a5e;color:#fff}
-input::placeholder{color:#aaa}
-.btn{width:100%;padding:14px;background:linear-gradient(135deg,#7b2ff7,#ff2f7b);color:#fff;border:none;border-radius:14px;font-weight:800;font-size:16px;cursor:pointer;margin-top:8px}
-.btn-g{background:#22c55e}.btn-o{background:#f59e0b}
-.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #3b2a6b;font-size:14px}
-.stage{border:1px solid #3b2a6b;border-radius:16px;padding:14px;margin:10px 0;position:relative}
-.stage.locked{opacity:.7}.stage.unlocked{border:2px solid #22c55e;background:#123a22}
-.lock{position:absolute;left:12px;top:12px;font-size:22px}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#1e1440;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #3b2a6b}
-.nav div{text-align:center;font-size:12px;cursor:pointer;opacity:.6}.nav .active{opacity:1;color:#ffde59;font-weight:800}
+body{background:#f5f5f7;padding-bottom:90px}
 .page{display:none}.page.active{display:block}
-.alert{background:#f59e0b;color:#000;padding:12px;border-radius:12px;text-align:center;font-weight:800;margin:14px}
-.alert-g{background:#22c55e;color:#fff}
-.codebox{background:#000;padding:14px;border-radius:12px;text-align:center;font-size:20px;font-weight:900;letter-spacing:2px;margin:10px 0;border:2px dashed #ffde59}
+.header{background:linear-gradient(135deg,#7b2ff7,#2f7bff);color:#fff;padding:20px 16px 30px;border-radius:0 0 25px 25px}
+.logo{font-weight:900;font-size:22px}.logo span{color:#ffde59}
+.card{background:#fff;border-radius:20px;padding:16px;margin:-18px 14px 14px;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.balance{font-size:32px;font-weight:900;text-align:center;direction:ltr}
+.profits{display:flex;gap:10px;margin-top:14px}.pbox{flex:1;background:#f8f8ff;border-radius:14px;padding:10px;text-align:center}.pbox b{display:block;direction:ltr}.pbox span{font-size:11px;color:#888}
+.level{background:linear-gradient(90deg,#ff9a9e,#a18cd1);color:#fff;border-radius:14px;padding:12px 14px;margin:14px;display:flex;justify-content:space-between}
+.date-box{text-align:center;color:#666;font-size:13px;min-height:18px;direction:ltr;margin:-4px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0 14px}.item{background:#fff;border-radius:16px;padding:14px 4px;text-align:center}.item i{font-size:22px;display:block}.item span{font-size:11px}
+.btns{display:flex;gap:10px;padding:14px}.btn{flex:1;padding:13px;border-radius:14px;border:none;font-weight:800;cursor:pointer}.btn-purple{background:#7b2ff7;color:#fff}.btn-blue{background:#2f7bff;color:#fff}
+.inv-bg{background:linear-gradient(180deg,#6a5ae0 0%,#3a8dff 45%,#e8c8ff 100%);min-height:100vh;padding:14px 0 90px}
+.top-btns{display:flex;gap:10px;padding:0 14px 10px}.top-btns button{flex:1;background:#fff;border:none;padding:12px;border-radius:10px;font-weight:700}
+.pcard{margin:12px 14px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,220,255,.85));border-radius:16px;padding:18px;position:relative}
+.pcard h2{font-size:22px}.price{color:#1db954;font-weight:800;direction:ltr;text-align:left}.per{text-align:center;margin-top:14px}.per b{color:#ff9a3d;display:block;direction:ltr}.tasks{text-align:center}.tasks b{color:#ff9a3d}
+.join{position:absolute;bottom:16px;left:16px;background:#3aa0ff;color:#fff;border:none;padding:10px 18px;border-radius:20px;font-weight:800}
+.task-bg{background:linear-gradient(180deg,#6a5ae0,#a18cd1 60%,#e8c8ff);min-height:100vh;padding:14px}
+.book-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.book{background:#fff;border-radius:10px;overflow:hidden;text-align:center;padding-bottom:8px}.book img{width:100%;height:110px;object-fit:cover}.book b{font-size:12px;display:block;margin:4px}.book small{color:#888;font-size:11px}
+.stat{display:flex;gap:10px;margin:12px 0}.stat div{flex:1;background:#fff;border-radius:12px;padding:12px;text-align:center}.stat b{display:block;direction:ltr}
+.start-box{background:#fff;border-radius:14px;padding:14px;margin-top:12px}.progress{height:8px;background:#eee;border-radius:10px;overflow:hidden;margin:8px 0}.progress div{height:100%;background:#2f7bff;width:0%}
+.start-btn{width:100%;background:#5ab0ff;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:800;font-size:16px;margin-top:8px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:99;padding:20px}.modal.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:380px;border-radius:18px;padding:18px;text-align:center}.sheet img{width:100%;height:220px;object-fit:cover;border-radius:12px}
+.stars{font-size:36px;margin:12px 0}.stars span{color:#ddd}.stars span.on{color:#ffb400}
+.mbtns{display:flex;gap:10px}.mbtns button{flex:1;padding:12px;border:none;border-radius:10px;font-weight:800}.ok{background:#2f7bff;color:#fff}.cancel{background:#eee}
+.me-top{background:linear-gradient(135deg,#7b2ff7,#2f7bff);color:#fff;padding:24px 16px 30px;text-align:center}
+.me-card{background:#fff;margin:-18px 14px 14px;border-radius:18px;padding:16px}
+.me-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #eee;font-size:14px}
+.explain{background:#fff;margin:14px;border-radius:16px;padding:16px}
+.explain h3{color:#7b2ff7;margin:14px 0 8px}.explain p{font-size:14px;line-height:1.8;color:#444}.explain ul{padding-right:18px;font-size:14px;line-height:1.9;color:#444}
+.lv{border:1px solid #eee;border-radius:14px;padding:12px;margin:10px 0}.lv b{font-size:17px}.lv table{width:100%;margin-top:8px;font-size:13px;border-collapse:collapse}.lv td{padding:6px;border-bottom:1px solid #f0f0f0}.lv td:last-child{font-weight:800;text-align:left;direction:ltr}
+.badge2{display:inline-block;background:#ffe9c7;color:#ff7b00;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:800}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee}.nav div{text-align:center;font-size:12px;color:#888;cursor:pointer}.nav .active{color:#7b2ff7;font-weight:800}
+/* اضافات جديدة فقط - بدون تغيير التصميم */
+.auth-box{background:#fff;border-radius:20px;padding:18px;margin:14px;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.auth-box input{width:100%;padding:13px;border-radius:12px;border:1px solid #eee;margin:7px 0;text-align:center;font-size:15px}
+.auth-box h2{text-align:center;margin-bottom:10px}
+.codebox{background:#000;color:#ffde59;padding:12px;border-radius:12px;text-align:center;font-size:19px;font-weight:900;letter-spacing:2px;margin:10px 0;border:2px dashed #ffde59}
+.lock-tag{background:#ff7b00;color:#fff;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:800}
 </style>
 </head>
 <body>
-<div class="top"><h1>AZEL 🔥</h1><p>اربح من التقييم - من اي منطقة</p><p id="userLine">زائر</p></div>
 
-<!-- تسجيل دخول / تسجيل -->
-<div id="authBox" class="card">
-<h3>📝 تسجيل جديد</h3>
-<input id="rPhone" placeholder="📱 رقمك">
-<input id="rName" placeholder="👤 اسمك">
-<input id="rWithdrawCode" placeholder="🔐 رمز السحب - 4 ارقام مثلا 1234">
-<input type="password" id="rPass" placeholder="🔑 كلمة السر">
-<input type="password" id="rPass2" placeholder="🔑 تأكيد كلمة السر">
-<input id="rInvite" placeholder="🎁 رمز الدعوة - اختياري">
-<button class="btn" onclick="register()">تسجيل 🚀</button>
-<p style="font-size:12px;opacity:.6;text-align:center;margin-top:8px">عندك حساب؟ <a href="#" onclick="showLogin();return false" style="color:#ffde59">دخول</a></p>
+<!-- ===== تسجيل الدخول - جديد ===== -->
+<div id="authPage">
+  <div class="header"><div class="logo">A<span>Z</span>EL</div></div>
+  <div class="auth-box" id="regBox">
+    <h2>📝 تسجيل جديد</h2>
+    <input id="rPhone" placeholder="📱 رقمك">
+    <input id="rName" placeholder="👤 اسمك">
+    <input id="rWithdrawCode" placeholder="🔐 رمز السحب - 4 ارقام">
+    <input type="password" id="rPass" placeholder="🔑 كلمة السر">
+    <input type="password" id="rPass2" placeholder="🔑 تأكيد كلمة السر">
+    <input id="rInvite" placeholder="🎁 رمز الدعوة - اختياري">
+    <button class="btn btn-purple" style="width:100%" onclick="doRegister()">تسجيل 🚀</button>
+    <p style="text-align:center;font-size:13px;margin-top:10px">عندك حساب؟ <a href="#" onclick="toggleAuth(false);return false" style="color:#7b2ff7;font-weight:800">دخول</a></p>
+  </div>
+  <div class="auth-box" id="loginBox" style="display:none">
+    <h2>🔑 تسجيل دخول</h2>
+    <input id="lPhone" placeholder="📱 رقمك">
+    <input type="password" id="lPass" placeholder="🔑 كلمة السر">
+    <button class="btn btn-purple" style="width:100%" onclick="doLogin()">دخول</button>
+    <p style="text-align:center;font-size:13px;margin-top:10px"><a href="#" onclick="toggleAuth(true);return false" style="color:#7b2ff7;font-weight:800">تسجيل جديد</a></p>
+  </div>
 </div>
 
-<div id="loginBox" class="card" style="display:none">
-<h3>🔑 تسجيل دخول</h3>
-<input id="lPhone" placeholder="📱 رقمك">
-<input type="password" id="lPass" placeholder="🔑 كلمة السر">
-<button class="btn" onclick="login()">دخول</button>
-<p style="font-size:12px;opacity:.6;text-align:center;margin-top:8px"><a href="#" onclick="showReg();return false" style="color:#ffde59">تسجيل جديد</a></p>
+<div id="app" style="display:none">
+<div id="home" class="page active">
+  <div class="header"><div class="logo">A<span>Z</span>EL</div><div style="font-size:13px;margin-top:6px" id="helloName"></div></div>
+  <div id="statusBanner"></div>
+  <div class="card"><div style="text-align:center;font-size:13px;color:#888">إجمالي الرصيد (USD)</div><div class="balance"><span id="balance">0.00</span> <small>USD</small></div>
+  <div class="profits"><div class="pbox"><b id="todayProfit">0.00</b><span>ربح اليوم</span></div><div class="pbox"><b>0.00</b><span>ربح أمس</span></div></div>
+  <div class="profits"><div class="pbox"><b>0.00</b><span>ربح الأسبوع</span></div><div class="pbox"><b>0.00</b><span>ربح الشهر</span></div></div>
+  <div id="myCodeBox" style="margin-top:12px"></div></div>
+  <div class="level"><div><small>المستوى الحالي</small><br><b id="levelName">— اختر استثمار —</b></div><div>⭐</div></div><div class="date-box" id="dateBox"></div>
+  <div class="grid"><div class="item"><i>💰</i><span>السجلات المالية</span></div><div class="item"><i>🏧</i><span onclick="show('me');alert('اطلب السحب من صفحة لي وادخل رمز السحب')">انسحاب</span></div><div class="item"><i>💳</i><span>تعبئة رصيد</span></div><div class="item"><i>👤</i><span>معلومات</span></div><div class="item"><i>👥</i><span>تقارير الفريق</span></div><div class="item"><i>📄</i><span>البيان اليومي</span></div><div class="item"><i>📖</i><span>وصف الوظيفة</span></div><div class="item"><i>🎁</i><span>الجوائز</span></div></div>
+  <div class="btns"><button class="btn btn-purple" onclick="show('invest')">اختر استثمار</button><button class="btn btn-blue" onclick="goTask()">ابدأ المهمة</button></div>
 </div>
 
-<div id="mainBox" style="display:none">
-<div id="statusBox"></div>
+<div id="invest" class="page"><div class="inv-bg"><div class="top-btns"><button onclick="alert('اطلب السحب من صفحة لي')">انسحاب</button><button>تعبئة رصيد</button></div><div id="plans"></div><div style="text-align:center;color:#fff;font-size:13px;padding:10px">كل المراحل مقفلة 🔒 - المشرف بيحولك رصيد، وانت بتفتح المرحلة من رصيدك</div></div></div>
 
-<div id="p-home" class="page active">
-<div class="card"><h3>💰 رصيدي</h3><div style="font-size:34px;text-align:center;font-weight:900" id="myBalance">0</div><p style="text-align:center;font-size:13px;opacity:.7" id="myInfoLine"></p><div id="myCodeBox"></div></div>
-<div class="card"><h3>🏆 المراحل - كلها مقفلة بالبداية</h3><p style="font-size:12px;opacity:.7">المشرف بيحولك رصيد بعد القبول، وانت بالرصيد بتفتح المرحلة يلي بدك ياها، بيتخصم سعر الدخول من رصيدك وببلش تقييم</p><div id="stagesList"></div></div>
+<div id="task" class="page"><div class="task-bg">
+  <div id="taskNoPlan" style="background:#fff;padding:20px;border-radius:14px;text-align:center">اختر استثمار اولاً<br><br><button class="btn btn-purple" onclick="show('invest')">اختر استثمار</button></div>
+  <div id="taskContent" style="display:none"><div class="book-grid" id="books"></div>
+  <div class="stat"><div><span>الرصيد</span><b>SYP <span id="taskBalance">0.00</span></b></div><div><span>أرباح اليوم</span><b>SYP <span id="taskToday">0.00</span></b></div></div>
+  <div class="start-box"><div style="display:flex;justify-content:space-between"><b>البدء</b><b><span id="doneCount">0</span>/<span id="totalCount">0</span></b></div><div class="progress"><div id="prog"></div></div><button class="start-btn" onclick="startTask()">البدء الآن</button></div></div>
+</div></div>
+
+<div id="profit" class="page">
+  <div class="header"><div style="font-size:20px;font-weight:900;text-align:center">أرباحي و شرح اللعبة</div></div>
+  <div class="explain">
+    <div style="display:flex;gap:10px"><div style="flex:1;background:#f8f8ff;border-radius:12px;padding:12px;text-align:center"><small>ربح اليوم</small><br><b><span id="pToday">0.00</span> SYP</b></div><div style="flex:1;background:#f8f8ff;border-radius:12px;padding:12px;text-align:center"><small>إجمالي الربح</small><br><b><span id="pTotal">0.00</span> SYP</b></div></div>
+    <h3>🎮 شو هي لعبة AZEL ؟</h3><p>لعبة تقييم كتب وروايات. بتختار مستوى، وكل يوم بيطلعلك مهام، كل مهمة كتاب بتحطلو 5 نجوم وبتاخد مصاري.</p>
+    <h3>🏆 كل المستويات</h3>
+    <div class="lv"><b>1 - المتدرب</b><table><tr><td>سعر الاشتراك</td><td>0 SYP</td></tr><tr><td>لكل تقييم</td><td>60.00 SYP</td></tr><tr><td>مهام يومية</td><td>2</td></tr><tr><td>ربح يومي</td><td>120 SYP</td></tr><tr><td>ربح شهري</td><td>3,600 SYP</td></tr></table></div>
+    <div class="lv"><b>2 - H1</b><table><tr><td>سعر الاشتراك</td><td>5,000 SYP</td></tr><tr><td>لكل تقييم</td><td>85.00 SYP</td></tr><tr><td>مهام يومية</td><td>2</td></tr><tr><td>ربح يومي</td><td>170 SYP</td></tr><tr><td>ربح شهري</td><td>5,100 SYP</td></tr></table></div>
+    <div class="lv"><b>3 - H2</b><table><tr><td>سعر الاشتراك</td><td>15,000 SYP</td></tr><tr><td>لكل تقييم</td><td>135.00 SYP</td></tr><tr><td>مهام يومية</td><td>3</td></tr><tr><td>ربح يومي</td><td>405 SYP</td></tr><tr><td>ربح يومي</td><td>405 SYP</td></tr><tr><td>ربح شهري</td><td>12,150 SYP</td></tr></table></div>
+    <div class="lv"><b>4 - H3</b><table><tr><td>سعر الاشتراك</td><td>36,000 SYP</td></tr><tr><td>لكل تقييم</td><td>240.00 SYP</td></tr><tr><td>مهام يومية</td><td>5</td></tr><tr><td>ربح يومي</td><td>1,200 SYP</td></tr><tr><td>ربح شهري</td><td>36,000 SYP</td></tr></table></div>
+    <div class="lv"><b>5 - P4</b><table><tr><td>سعر الاشتراك</td><td>108,000 SYP</td></tr><tr><td>لكل تقييم</td><td>450.00 SYP</td></tr><tr><td>مهام يومية</td><td>8</td></tr><tr><td>ربح يومي</td><td>3,600 SYP</td></tr><tr><td>ربح شهري</td><td>108,000 SYP</td></tr></table></div>
+    <div class="lv"><b>6 - P5</b> <span class="badge2">الأعلى ربحاً 👑</span><table><tr><td>سعر الاشتراك</td><td>486,000 SYP</td></tr><tr><td>لكل تقييم</td><td>1,000.00 SYP</td></tr><tr><td>مهام يومية</td><td>16</td></tr><tr><td>ربح يومي</td><td>16,000 SYP</td></tr><tr><td>ربح شهري</td><td>480,000 SYP</td></tr></table></div>
+  </div>
 </div>
 
-<div id="p-rate" class="page">
-<div class="card"><h3>⭐ التقييم</h3><div id="rateBox"><p>افتح مرحلة اولاً من الرئيسية</p></div><button class="btn btn-o" onclick="doRate()">قيّم الان ⭐ واربح</button></div>
+<div id="me" class="page">
+  <div class="me-top"><div style="font-size:50px">👤</div><div style="font-size:18px;font-weight:900" id="meName">مستخدم AZEL</div><div style="opacity:.8;font-size:13px" id="mePlan">— اختر استثمار —</div></div>
+  <div class="me-card"><div style="text-align:center;color:#888;font-size:13px">إجمالي الرصيد</div><div style="text-align:center;font-size:28px;font-weight:900;direction:ltr"><span id="meBalance">0.00</span> SYP</div>
+  <div style="background:#f8f8ff;border-radius:12px;padding:12px;margin:10px 0"><b>💰 طلب سحب</b><br><input id="wAmount" type="number" placeholder="المبلغ" style="width:100%;padding:10px;border-radius:10px;border:1px solid #eee;margin:6px 0;text-align:center"><input id="wCode" placeholder="رمز السحب تبعك" style="width:100%;padding:10px;border-radius:10px;border:1px solid #eee;margin:6px 0;text-align:center"><button class="btn btn-blue" style="width:100%" onclick="askWithdraw()">ارسال طلب سحب للمشرف</button><div id="wHist" style="font-size:13px;margin-top:8px"></div></div>
+  <div class="btns"><button class="btn btn-purple">تعبئة رصيد</button><button class="btn btn-blue" onclick="askWithdraw()">انسحاب</button></div>
+  <div class="me-row"><span>المستوى</span><b id="meLevel">—</b></div><div class="me-row"><span>تاريخ الاشتراك</span><b id="meDate">—</b></div><div class="me-row"><span>المهام المنجزة اليوم</span><b id="meDone">0</b></div>
+  <button class="btn" style="width:100%;background:#ef4444;color:#fff;margin-top:10px" onclick="logout()">خروج</button></div>
 </div>
 
-<div id="p-withdraw" class="page">
-<div class="card"><h3>💰 طلب سحب</h3><input type="number" id="wAmount" placeholder="المبلغ"><input id="wCode" placeholder="رمز السحب تبعك"><button class="btn btn-g" onclick="askWithdraw()">ارسال طلب للمشرف</button><div id="wHist"></div></div>
-</div>
+<div class="modal" id="rateModal"><div class="sheet"><img id="rateImg"><h3 id="rateTitle">كتاب</h3><p style="color:#888;font-size:13px">قيّم الكتاب من 1 الى 5 نجوم</p><div class="stars" id="stars"><span onclick="setStar(1)">★</span><span onclick="setStar(2)">★</span><span onclick="setStar(3)">★</span><span onclick="setStar(4)">★</span><span onclick="setStar(5)">★</span></div><div class="mbtns"><button class="cancel" onclick="closeRate()">الغاء</button><button class="ok" onclick="confirmRate()">موافق</button></div></div></div>
 
-<div id="p-me" class="page">
-<div class="card"><h3>👤 حسابي</h3><div id="myInfo"></div><button class="btn" onclick="logout()" style="background:#ef4444">خروج</button></div>
+<div class="nav">
+  <div id="n-home" class="active" onclick="show('home')">🏠<br>مسكن</div>
+  <div id="n-task" onclick="goTask()">📋<br>المهمة</div>
+  <div id="n-invest" onclick="show('invest')">📈<br>الاستثمار</div>
+  <div id="n-profit" onclick="show('profit')">💰<br>ربح</div>
+  <div id="n-me" onclick="show('me')">👤<br>لي</div>
 </div>
-</div>
-
-<div class="nav" id="navBar" style="display:none">
-<div class="active" onclick="showPage('home',this)">🏠<br>الرئيسية</div>
-<div onclick="showPage('rate',this)">⭐<br>تقييم</div>
-<div onclick="showPage('withdraw',this)">💰<br>سحب</div>
-<div onclick="showPage('me',this)">👤<br>حسابي</div>
 </div>
 
 <script>
-let me=JSON.parse(localStorage.getItem('azel_me_v3')||'null');
-let STAGES=[{id:'المتدرب',price:0,profit:50},{id:'H1',price:170,profit:170},{id:'H2',price:500,profit:500},{id:'H3',price:2400,profit:2400},{id:'P4',price:3600,profit:3600},{id:'P5',price:16000,profit:16000}];
-function showLogin(){document.getElementById('authBox').style.display='none';document.getElementById('loginBox').style.display='block';}
-function showReg(){document.getElementById('loginBox').style.display='none';document.getElementById('authBox').style.display='block';}
-function register(){
+// ===== نظام التسجيل والقبول - جديد، بدون تغيير التصميم =====
+let me = JSON.parse(localStorage.getItem('azel_me_final')||'null');
+function toggleAuth(isReg){document.getElementById('regBox').style.display=isReg?'block':'none';document.getElementById('loginBox').style.display=isReg?'none':'block';}
+function doRegister(){
   let phone=document.getElementById('rPhone').value.trim(), name=document.getElementById('rName').value.trim(), wcode=document.getElementById('rWithdrawCode').value.trim(), pass=document.getElementById('rPass').value, pass2=document.getElementById('rPass2').value, invite=document.getElementById('rInvite').value.trim();
   if(!phone||!name||!wcode||!pass){alert('عبي كل الحقول');return;}
   if(pass!=pass2){alert('كلمة السر وتأكيدها مو متطابقين');return;}
   let code='AZEL-'+Math.floor(1000+Math.random()*9000);
-  me={phone,name,wcode,pass,invite,code,balance:0,status:'pending',unlocked:[],currentStage:null};
-  localStorage.setItem('azel_me_v3',JSON.stringify(me));
-  // حفظ حسابات للتجربة على نفس الجهاز
-  let users=JSON.parse(localStorage.getItem('azel_users_v3')||'[]'); users.push(me); localStorage.setItem('azel_users_v3',JSON.stringify(users));
-  startApp();
+  me={phone,name,wcode,pass,invite,code,balance:0,status:'pending',registerDate:new Date().toISOString()};
+  localStorage.setItem('azel_me_final',JSON.stringify(me));
+  let users=JSON.parse(localStorage.getItem('azel_users_final')||'[]'); users.push(me); localStorage.setItem('azel_users_final',JSON.stringify(users));
+  // حفظ نفس نظام اللعبة القديم
+  localStorage.setItem('azel_user',JSON.stringify({registerDate:me.registerDate}));
+  localStorage.setItem('azel_balance','0'); localStorage.setItem('azel_today','0'); localStorage.setItem('azel_done','0');
+  enterApp();
   alert('تم التسجيل ✅\nكود طلبك: '+code+'\nابعته للمشرف واتساب مشان يقبلك ويحولك رصيد');
 }
-function login(){
+function doLogin(){
   let phone=document.getElementById('lPhone').value.trim(), pass=document.getElementById('lPass').value;
-  let users=JSON.parse(localStorage.getItem('azel_users_v3')||'[]');
+  let users=JSON.parse(localStorage.getItem('azel_users_final')||'[]');
   let f=users.find(u=>u.phone==phone && u.pass==pass);
   if(!f){alert('رقم او كلمة سر غلط');return;}
-  me=f; localStorage.setItem('azel_me_v3',JSON.stringify(me)); startApp();
+  me=f; localStorage.setItem('azel_me_final',JSON.stringify(me));
+  localStorage.setItem('azel_balance',String(me.balance||0));
+  enterApp();
 }
-function startApp(){
-  document.getElementById('authBox').style.display='none';document.getElementById('loginBox').style.display='none';
-  document.getElementById('mainBox').style.display='block';document.getElementById('navBar').style.display='flex';
-  document.getElementById('userLine').innerText=me.name+' - '+me.phone; render();
+function enterApp(){document.getElementById('authPage').style.display='none';document.getElementById('app').style.display='block';document.getElementById('helloName').innerText='اهلا '+me.name+' - '+me.phone;document.getElementById('meName').innerText=me.name;syncStatus();updateMoney();}
+function syncStatus(){
+  let banner=document.getElementById('statusBanner');
+  if(me.status=='pending'){banner.innerHTML='<div style="background:#f59e0b;color:#000;padding:12px;text-align:center;font-weight:800;margin:14px;border-radius:14px">⏳ بانتظار موافقة المشرف - فيك تتفرج بس، ما فيك تقيّم ولا تسحب</div>';document.getElementById('myCodeBox').innerHTML='<div class="codebox">'+me.code+'</div><p style="text-align:center;font-size:12px;color:#666">انسخ هاد الكود وابعته للمشرف واتساب</p>';}
+  else{banner.innerHTML='<div style="background:#22c55e;color:#fff;padding:12px;text-align:center;font-weight:800;margin:14px;border-radius:14px">✅ مقبول - رصيدك: '+me.balance+' - فيك تقيّم وتسحب</div>';document.getElementById('myCodeBox').innerHTML='';}
 }
-function render(){
-  let sb=document.getElementById('statusBox');
-  if(me.status=='pending') sb.innerHTML='<div class="alert">⏳ بانتظار قبول المشرف - ابعت كودك للمشرف: <b>'+me.code+'</b></div>';
-  else sb.innerHTML='<div class="alert alert-g">✅ مقبول - رصيدك: '+me.balance+'</div>';
-  document.getElementById('myBalance').innerText=me.balance+' SYP';
-  document.getElementById('myInfoLine').innerText=me.name+' | رمز الدعوة: '+(me.invite||'-');
-  document.getElementById('myCodeBox').innerHTML=me.status=='pending'?'<div class="codebox">'+me.code+'</div><p style="text-align:center;font-size:12px">انسخ هاد الكود وابعته للمشرف واتساب</p>':'';
-  document.getElementById('myInfo').innerHTML=`<div class="row"><span>الاسم</span><b>${me.name}</b></div><div class="row"><span>الرقم</span><b>${me.phone}</b></div><div class="row"><span>رمز الدعوة</span><b>${me.invite||'-'}</b></div><div class="row"><span>الحالة</span><b>${me.status=='approved'?'مقبول ✅':'بانتظار ⏳'}</b></div><div class="row"><span>الرصيد</span><b>${me.balance}</b></div>`;
-  document.getElementById('stagesList').innerHTML=STAGES.map(s=>{
-    let unlocked=me.unlocked.includes(s.id);
-    return `<div class="stage ${unlocked?'unlocked':'locked'}"><span class="lock">${unlocked?'✅':'🔒'}</span><b>${s.id}</b> - سعر الدخول: ${s.price} SYP - ربح التقييم: ${s.profit} SYP<br><small>${unlocked?'مفتوحة - فيك تقيّم فيها':'مقفلة - ادفع '+s.price+' من رصيدك لتفتحها'}</small><br>${!unlocked?`<button class="btn" onclick="unlockStage('${s.id}')">فتح المرحلة - ${s.price} SYP</button>`:s.id==me.currentStage?'<b style="color:#22c55e">المرحلة الحالية ✅</b>':`<button class="btn btn-g" onclick="selectStage('${s.id}')">اختار هالمرحلة</button>`}</div>`;
-  }).join('');
-  document.getElementById('rateBox').innerHTML=me.currentStage?`<p>المرحلة الحالية: <b>${me.currentStage}</b> - ربح التقييم: ${STAGES.find(s=>s.id==me.currentStage).profit}</p>`:'<p>افتح مرحلة واختارها اولاً</p>';
-  let wd=JSON.parse(localStorage.getItem('azel_wd_v3')||'[]').filter(w=>w.phone==me.phone);
-  document.getElementById('wHist').innerHTML=wd.map(w=>`<div class="row"><span>${w.amount} - ${w.status}</span><b>${w.status=='done'?'تم السحب ✅':'بانتظار'}</b></div>`).join('')||'';
+function isApproved(){ if(me.status!='approved'){alert('حسابك لسا بانتظار موافقة المشرف ⏳\nابعت كودك للمشرف: '+me.code);return false;} return true;}
+function logout(){localStorage.removeItem('azel_me_final');location.reload();}
+
+// ===== كود اللعبة الاصلي - ما تغير =====
+let user = JSON.parse(localStorage.getItem('azel_user')||'{}');
+if(!user.registerDate){user.registerDate=new Date().toISOString();localStorage.setItem('azel_user',JSON.stringify(user));}
+let balance = parseFloat(localStorage.getItem('azel_balance')||'0');
+let today = parseFloat(localStorage.getItem('azel_today')||'0');
+let done = parseInt(localStorage.getItem('azel_done')||'0');
+let currentStar=0;
+function fmt(d){return String(d.getDate()).padStart(2,'0')+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+d.getFullYear();}
+function show(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(p).classList.add('active');['home','task','invest','profit','me'].forEach(k=>document.getElementById('n-'+k).classList.toggle('active',k==p));window.scrollTo(0,0);updateMoney();}
+function updateMoney(){
+  // مزامنة الرصيد مع حساب المشرف
+  if(me) balance=parseFloat(me.balance||0);
+  document.getElementById('balance').innerText=balance.toFixed(2);document.getElementById('todayProfit').innerText=today.toFixed(2);document.getElementById('taskBalance').innerText=balance.toFixed(2);document.getElementById('taskToday').innerText=today.toFixed(2);document.getElementById('meBalance').innerText=balance.toFixed(2);document.getElementById('pToday').innerText=today.toFixed(2);document.getElementById('pTotal').innerText=today.toFixed(2);document.getElementById('meDone').innerText=done;localStorage.setItem('azel_balance',balance);localStorage.setItem('azel_today',today);localStorage.setItem('azel_done',done);
+  if(me){me.balance=balance;localStorage.setItem('azel_me_final',JSON.stringify(me));}
 }
-function showPage(p,el){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('p-'+p).classList.add('active');document.querySelectorAll('.nav div').forEach(d=>d.classList.remove('active'));el.classList.add('active');}
-function unlockStage(id){
-  if(me.status!='approved'){alert('لسا ما قبلك المشرف');return;}
-  let s=STAGES.find(x=>x.id==id);
-  if(me.balance < s.price){alert('رصيدك ما بيكفي، اطلب من المشرف يحولك رصيد');return;}
-  me.balance-=s.price; me.unlocked.push(id); me.currentStage=id;
-  saveMe(); render(); alert('تم فتح مرحلة '+id+' ✅ تم خصم '+s.price+' من رصيدك - بلش تقييم هلق');
-}
-function selectStage(id){me.currentStage=id;saveMe();render();}
-function doRate(){
-  if(me.status!='approved'){alert('بانتظار قبول المشرف');return;}
-  if(!me.currentStage){alert('اختار مرحلة اولاً');return;}
-  let s=STAGES.find(x=>x.id==me.currentStage);
-  me.balance+=s.profit; saveMe(); render(); alert('تم التقييم ✅ ربحت '+s.profit);
-}
-function askWithdraw(){
-  if(me.status!='approved'){alert('بانتظار قبول المشرف');return;}
-  let amt=parseInt(document.getElementById('wAmount').value), code=document.getElementById('wCode').value.trim();
-  if(code!=me.wcode){alert('رمز السحب غلط');return;}
-  if(!amt||amt>me.balance){alert('المبلغ غلط او اكبر من رصيدك');return;}
-  let wd=JSON.parse(localStorage.getItem('azel_wd_v3')||'[]');
-  wd.push({phone:me.phone,amount:amt,status:'pending',code:'WD-'+Math.floor(1000+Math.random()*9000)});
-  localStorage.setItem('azel_wd_v3',JSON.stringify(wd)); render(); alert('تم ارسال طلب السحب للمشرف ⏳\nبس يوافق بيروح الرصيد وبيكتبلك تم السحب');
-}
-function saveMe(){localStorage.setItem('azel_me_v3',JSON.stringify(me)); let users=JSON.parse(localStorage.getItem('azel_users_v3')||'[]'); let i=users.findIndex(u=>u.phone==me.phone); if(i>=0) users[i]=me; localStorage.setItem('azel_users_v3',JSON.stringify(users));}
-function logout(){localStorage.removeItem('azel_me_v3');location.reload();}
-if(me) startApp();
-</script>
-</body>
-</html>
+let plans=[{name:'المتدرب',price:'0',per:60,tasks:2},{name:'H1',price:'5000',per:85,tasks:2},{name:'H2',price:'15000',per:135,tasks:3},{name:'H3',price:'36000',per:240,tasks:5},{name:'P4',price:'108000',per:450,tasks:8},{name:'P5',price:'486000',per:1000,tas
