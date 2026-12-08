@@ -1,30 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZEL - اربح من التقييم</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f172a;color:#fff;padding-bottom:90px}
+.header{background:linear-gradient(135deg,#7b2ff7,#2f7bff);padding:20px;text-align:center;border-radius:0 0 20px 20px}
+.header h1{font-size:28px}.header p{font-size:13px;opacity:.9;margin-top:5px}
+.card{background:#1e293b;margin:14px;border-radius:16px;padding:16px}
+.card h3{margin-bottom:8px}
+input,select{width:100%;padding:12px;border-radius:10px;border:none;margin:8px 0;text-align:center;font-size:15px}
+.btn{width:100%;padding:13px;background:#7b2ff7;color:#fff;border:none;border-radius:12px;font-weight:800;font-size:16px;cursor:pointer}
+.btn-g{background:#22c55e}.btn-o{background:#f59e0b}.btn-r{background:#ef4444}
+.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #334155;font-size:14px}
+.badge{display:inline-block;background:#ffde59;color:#000;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800}
+.plan{border:1px solid #334155;border-radius:14px;padding:12px;margin:10px 0}
+.plan.active{border:2px solid #22c55e;background:#14532d}
+.plan b{font-size:18px}.plan small{opacity:.7}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#1e293b;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #334155}
+.nav div{text-align:center;font-size:12px;cursor:pointer;opacity:.6}.nav .active{opacity:1;color:#ffde59;font-weight:800}
+.page{display:none}.page.active{display:block}
+.alert{background:#f59e0b;color:#000;padding:12px;border-radius:12px;text-align:center;font-weight:800;margin:14px}
+.alert-g{background:#22c55e;color:#fff}
+</style>
+</head>
+<body>
+<div class="header"><h1>AZEL 🔥</h1><p>اربح من التقييم - من اي منطقة - الكل في يسجل</p><p id="userLine">زائر</p></div>
+
+<div id="regBox" class="card">
+<h3>📝 تسجيل جديد - من اي منطقة</h3>
+<input type="text" id="regName" placeholder="اسمك">
+<input type="text" id="regRegion" placeholder="منطقتك - مثلا: دمشق / حلب / بيروت / دبي">
+<input type="text" id="regPhone" placeholder="رقمك / واتساب">
+<select id="regPlan">
+<option value="المتدرب">المتدرب - مجاني</option>
+<option value="H1">H1 - 170 SYP</option>
+<option value="H2">H2 - 500 SYP</option>
+<option value="H3">H3 - 2400 SYP</option>
+<option value="P4">P4 - 3600 SYP</option>
+<option value="P5">P5 - 16000 SYP</option>
+</select>
+<button class="btn" onclick="register()">سجل وادخل للعبة 🚀</button>
+<p style="font-size:12px;opacity:.6;text-align:center;margin-top:8px">بس تسجل، طلبك بيروح للمشرف. فيك تدخل وتتفرج، بس التقييم والسحب بعد ما يقبلك المشرف.</p>
+</div>
+
+<div id="mainBox" style="display:none">
+<div id="statusBox"></div>
+
+<div id="p-home" class="page active">
+<div class="card"><h3>💰 رصيدي</h3><div style="font-size:32px;font-weight:900;text-align:center" id="myBalance">0 SYP</div><p style="text-align:center;font-size:13px;opacity:.7" id="myPlan">فئة: -</p><button class="btn btn-g" onclick="requestWithdraw()" style="margin-top:10px">💸 طلب سحب الارباح</button></div>
+<div class="card"><h3>⭐ قيّم واربح</h3><p style="font-size:13px;opacity:.8">قيّم مطعم / محل واربح حسب فئتك</p><button class="btn btn-o" onclick="doRate()" style="margin-top:10px">قيّم الان ⭐</button></div>
+<div class="card"><h3>🏆 الفئات</h3><div id="catsHome"></div></div>
+</div>
+
+<div id="p-plans" class="page">
+<div class="card"><h3>🏆 كل الفئات - مين دخل كل فئة</h3><div id="catsList"></div></div>
+</div>
+
+<div id="p-withdraw" class="page">
+<div class="card"><h3>💰 سحب الارباح</h3><input type="number" id="withdrawAmount" placeholder="المبلغ يلي بدك تسحبو"><select id="withdrawMethod"><option>شام كاش</option><option>تحويل</option><option>هرم</option></select><button class="btn btn-g" onclick="requestWithdraw2()">ارسال طلب سحب للمشرف</button><div id="withdrawHistory" style="margin-top:12px"></div></div>
+</div>
+
+<div id="p-me" class="page">
+<div class="card"><h3>👤 حسابي</h3><div id="myInfo"></div><button class="btn btn-r" onclick="logout()" style="margin-top:12px">تسجيل خروج</button></div>
+</div>
+</div>
+
+<div class="nav" id="navBar" style="display:none">
+<div class="active" onclick="showPage('home',this)">🏠<br>الرئيسية</div>
+<div onclick="showPage('plans',this)">🏆<br>الفئات</div>
+<div onclick="showPage('withdraw',this)">💰<br>سحب</div>
+<div onclick="showPage('me',this)">👤<br>حسابي</div>
+</div>
+
 <script>
-// نظام القبول والسحب - للاعب
-let myStatus = localStorage.getItem('azel_my_status') || 'pending';
-let myName = localStorage.getItem('azel_my_name') || 'لاعب جديد - '+new Date().toLocaleDateString();
-if(!localStorage.getItem('azel_my_name')){
-  localStorage.setItem('azel_my_name', myName);
+let me = JSON.parse(localStorage.getItem('azel_me')||'null');
+let plans = { "المتدرب":{price:0,profit:50}, "H1":{price:170,profit:170}, "H2":{price:500,profit:500}, "H3":{price:2400,profit:2400}, "P4":{price:3600,profit:3600}, "P5":{price:16000,profit:16000} };
+
+function register(){
+  let name=document.getElementById('regName').value.trim();
+  let region=document.getElementById('regRegion').value.trim();
+  let phone=document.getElementById('regPhone').value.trim();
+  let plan=document.getElementById('regPlan').value;
+  if(!name||!region){alert('اكتب اسمك ومنطقتك');return;}
+  me={id:Date.now(),name:name,region:region,phone:phone,plan:plan,balance:0,status:'pending'};
+  localStorage.setItem('azel_me',JSON.stringify(me));
   // بعت طلب للمشرف
-  let all = JSON.parse(localStorage.getItem('azel_all_users')||'[]');
-  all.push({id:Date.now(),name:myName,region:'اي منطقة - الكل مسموح',plan:localStorage.getItem('azel_plan')||'بدون',balance:0,status:'pending'});
-  localStorage.setItem('azel_all_users', JSON.stringify(all));
+  let all=JSON.parse(localStorage.getItem('azel_all_users')||'[]');
+  all.push({id:me.id,name:name+' - '+region,region:region,plan:plan,balance:0,status:'pending',phone:phone});
+  localStorage.setItem('azel_all_users',JSON.stringify(all));
+  startApp();
+  alert('تم التسجيل ✅\nطلبك وصل للمشرف ⏳\nفيك تدخل للعبة، بس التقييم والسحب بعد القبول');
 }
+function startApp(){
+  if(!me) return;
+  document.getElementById('regBox').style.display='none';
+  document.getElementById('mainBox').style.display='block';
+  document.getElementById('navBar').style.display='flex';
+  document.getElementById('userLine').innerText=me.name+' - '+me.region+' - '+me.plan;
+  render();
+}
+function render(){
+  let status=document.getElementById('statusBox');
+  if(me.status=='pending') status.innerHTML='<div class="alert">⏳ حسابك بانتظار موافقة المشرف - فيك تتفرج بس، ما فيك تقيّم ولا تسحب لحتى يقبلك</div>';
+  else status.innerHTML='<div class="alert alert-g">✅ تم قبولك من المشرف - فيك تقيّم وتسحب هلق</div>';
+  document.getElementById('myBalance').innerText=me.balance.toLocaleString()+' SYP';
+  document.getElementById('myPlan').innerText='فئة: '+me.plan+' - منطقتك: '+me.region+' - الحالة: '+(me.status=='approved'?'مقبول ✅':'بانتظار ⏳');
+  document.getElementById('myInfo').innerHTML=`<div class="row"><span>الاسم</span><b>${me.name}</b></div><div class="row"><span>المنطقة</span><b>${me.region}</b></div><div class="row"><span>الهاتف</span><b>${me.phone||'-'}</b></div><div class="row"><span>الفئة</span><b>${me.plan}</b></div><div class="row"><span>الرصيد</span><b>${me.balance} SYP</b></div><div class="row"><span>الحالة</span><b>${me.status=='approved'?'مقبول ✅':'بانتظار ⏳'}</b></div>`;
+  let cats=Object.keys(plans);
+  let html=cats.map(c=>{
+    let all=JSON.parse(localStorage.getItem('azel_all_users')||'[]');
+    let inCat=all.filter(u=>u.plan==c);
+    return `<div class="plan ${me.plan==c?'active':''}"><b>${c}</b> - ${plans[c].price} SYP - ربح التقييم ${plans[c].profit} <br><small>${inCat.length} لاعب بهالفئة: ${inCat.map(u=>u.name).join(' ، ')||'لسا ما حدا'}</small></div>`;
+  }).join('');
+  document.getElementById('catsHome').innerHTML=html;
+  document.getElementById('catsList').innerHTML=html;
+  let wd=JSON.parse(localStorage.getItem('azel_withdraws')||'[]').filter(w=>w.userId==me.id);
+  document.getElementById('withdrawHistory').innerHTML=wd.map(w=>`<div class="row"><span>${w.amount} SYP - ${w.method}</span><b>${w.status=='pending'?'بانتظار المشرف ⏳':w.status=='done'?'تم السحب ✅':'مرفوض'}</b></div>`).join('')||'<p style="font-size:13px;opacity:.6">ما في طلبات سحب</p>';
+}
+function showPage(p,el){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('p-'+p).classList.add('active');document.querySelectorAll('.nav div').forEach(d=>d.classList.remove('active'));el.classList.add('active');}
 function checkApproved(){
-  if(myStatus!='approved'){
-    alert('حسابك بانتظار موافقة المشرف ⏳\nفيك تدخل للعبة وتتفرج، بس ما فيك تقيّم ولا تسحب لحتى يقبلك المشرف');
-    return false;
-  }
+  // نفحص اذا المشرف قبلنا من لوحة المشرف
+  let all=JSON.parse(localStorage.getItem('azel_all_users')||'[]');
+  let found=all.find(u=>u.id==me.id);
+  if(found && found.status=='approved' && me.status!='approved'){me.status='approved';localStorage.setItem('azel_me',JSON.stringify(me));render();}
+  if(me.status!='approved'){alert('حسابك لسا بانتظار موافقة المشرف ⏳\nما فيك تقيّم ولا تسحب لحتى يقبلك');return false;}
   return true;
 }
-// لما يطلب سحب
-function requestWithdraw(amount){
+function doRate(){
   if(!checkApproved()) return;
-  let w = JSON.parse(localStorage.getItem('azel_withdraws')||'[]');
-  w.push({id:Date.now(),user:myName,amount:amount,method:'شام كاش',status:'pending'});
-  localStorage.setItem('azel_withdraws', JSON.stringify(w));
-  alert('تم ارسال طلب السحب للمشرف، بس يوافق بيروح الرصيد فورا وبيكتبلك تم السحب');
+  let profit=plans[me.plan].profit;
+  me.balance+=profit;
+  localStorage.setItem('azel_me',JSON.stringify(me));
+  // حدث المشرف كمان
+  let all=JSON.parse(localStorage.getItem('azel_all_users')||'[]');
+  let f=all.find(u=>u.id==me.id); if(f) f.balance=me.balance;
+  localStorage.setItem('azel_all_users',JSON.stringify(all));
+  render(); alert('تم التقييم ✅ ربحت '+profit+' SYP');
 }
-// اذا المشرف وافق على السحب، اعرض الرسالة
-let msg = localStorage.getItem('azel_last_withdraw_msg');
-if(msg){ alert(msg); localStorage.removeItem('azel_last_withdraw_msg'); }
+function requestWithdraw(){ showPage('withdraw',document.querySelectorAll('.nav div')[2]); }
+function requestWithdraw2(){
+  if(!checkApproved()) return;
+  let amt=parseInt(document.getElementById('withdrawAmount').value);
+  let method=document.getElementById('withdrawMethod').value;
+  if(!amt||amt<=0){alert('اكتب المبلغ');return;}
+  if(amt>me.balance){alert('رصيدك ما بيكفي');return;}
+  let wd=JSON.parse(localStorage.getItem('azel_withdraws')||'[]');
+  wd.push({id:Date.now(),userId:me.id,user:me.name+' - '+me.region,amount:amt,method:method,status:'pending'});
+  localStorage.setItem('azel_withdraws',JSON.stringify(wd));
+  render(); alert('تم ارسال طلب السحب للمشرف ⏳\nبس يوافق، بيروح الرصيد من حسابك فورا وبيكتبلك تم السحب');
+}
+function logout(){localStorage.removeItem('azel_me');location.reload();}
+// اذا المشرف وافق على السحب، خصم الرصيد
+setInterval(()=>{
+  let wd=JSON.parse(localStorage.getItem('azel_withdraws')||'[]');
+  let done=wd.find(w=>w.userId==me?.id && w.status=='done' && !w.seen);
+  if(done){me.balance-=done.amount; if(me.balance<0)me.balance=0; done.seen=true; localStorage.setItem('azel_withdraws',JSON.stringify(wd)); localStorage.setItem('azel_me',JSON.stringify(me)); render(); alert('تم السحب ✅ '+done.amount+' SYP - تم خصم المبلغ من رصيدك');}
+  if(me) checkApproved();
+},2000);
+if(me) startApp();
 </script>
+</body>
+</html>
