@@ -5,7 +5,7 @@
 <div class="card" id="loginBox"><input type="password" id="pass" placeholder="AZEL123"><button class="btn b" style="width:100%" onclick="login()">دخول</button></div>
 <div id="adminBox" style="display:none"><div class="card"><button class="btn b" onclick="load()">تحديث 🔄</button><div id="list" style="margin-top:10px"></div></div></div>
 <script>
-var CLOUD = "https://api.npoint.io/7f3a2b1c9d8e4f5a6b7c8d9e0f1a2b3c";
+var CLOUD = "https://api.npoint.io/2f68d36023064fa01e6e";
 function login(){ if(document.getElementById('pass').value=='AZEL123'){ document.getElementById('loginBox').style.display='none'; document.getElementById('adminBox').style.display='block'; load(); } else alert('غلط'); }
 function load(){
   fetch(CLOUD).then(r=>r.json()).then(data=>{
