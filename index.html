@@ -1,9 +1,161 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AZEL</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:linear-gradient(180deg,#6BA8FF 0%,#A78BFA 55%,#FBCFE8 100%);color:#fff;padding:0 0 90px}.header{padding:16px;display:flex;justify-content:space-between;align-items:flex-start}.h3badge{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle,#FBBF24,#92400E);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;border:3px solid #FFE27A}.logo{width:56px;height:56px;border-radius:50%;background:#fff;color:#2563EB;display:flex;align-items:center;justify-content:center;font-weight:900}.center{text-align:center;margin-top:6px}.big{display:flex;justify-content:space-around;text-align:center}.big b{font-size:30px}.small{font-size:12px;opacity:.9}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}.box{background:rgba(255,255,255,.28);backdrop-filter:blur(8px);padding:14px;border-radius:16px;text-align:center;border:1px solid rgba(255,255,255,.4)}.box b{font-size:18px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:0 12px}.circles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:16px 12px;text-align:center}.circle{width:58px;height:58px;background:#fff;color:#333;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 6px 14px rgba(0,0,0,.2)}.circles span{font-size:12px;color:#fff}.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 0;color:#333;text-align:center;font-size:12px}.nav b{color:#F59E0B}.nav div{cursor:pointer}</style></head><body>
-<div class="header"><div><div class="h3badge">H3</div><div style="font-size:13px;margin-top:4px">سند العمل<br>36000<br>الرصيد</div></div><div class="logo">AZEL</div><div style="text-align:left">محفظتي</div></div>
-<div class="center"><div style="font-size:13px">الرصيد (رصيدي)</div><div class="big"><div><b>23.92</b><div class="small">H3</div></div><div><b>2631.55</b></div></div><div class="small">تاريخ النفاذ: 10-09-2026 ~ 10-09-2027</div></div>
-<div class="grid"><div class="box">أرباح اليوم<br><b>1236</b></div><div class="box">أرباح الأمس<br><b>1388.25</b></div><div class="box">أرباح هذا الأسبوع<br><b>5497.05</b></div><div class="box">أرباح هذا الشهر<br><b>1236</b></div></div>
-<div class="grid3"><div class="box">خصم الإحالة<br><b>19800</b></div><div class="box">لجنة المهام التابعة<br><b>3341.55</b></div><div class="box">إجمالي الإيرادات<br><b>5983.55</b></div></div>
-<div class="circles"><div><div class="circle">💰</div><span>السجلات المالية</span></div><div><div class="circle">💸</div><span>انسحاب</span></div><div><div class="circle">💳</div><span>تعبئة رصيد</span></div><div><div class="circle">👤</div><span>معلومات</span></div><div><div class="circle">📊</div><span>تقارير الفريق</span></div><div><div class="circle">📋</div><span>البيان اليومي</span></div><div><div class="circle">💎</div><span>وصف الوظيفة</span></div><div><div class="circle">🎁</div><span>الجوائز</span></div></div>
-<div class="nav"><div><b>👤<br>لي</b></div><div>💰<br>ربح</div><div>📈<br>الاستثمار</div><div>📋<br>المهمة</div><div>🏠<br>مسكن</div></div>
-</body></html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZEL</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f5f5f7;padding-bottom:90px}
+.header{background:linear-gradient(135deg,#7b2ff7,#2f7bff);color:#fff;padding:20px 16px 30px;border-radius:0 0 25px 25px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;font-size:22px;letter-spacing:2px}
+.logo span{color:#ffde59}
+.icons{display:flex;gap:12px;font-size:20px}
+.card{background:#fff;border-radius:20px;padding:16px;margin:-18px 14px 14px;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.balance-label{font-size:13px;color:#888;text-align:center}
+.balance{font-size:32px;font-weight:900;text-align:center;direction:ltr}
+.balance small{font-size:16px;color:#888}
+.profits{display:flex;gap:10px;margin-top:14px}
+.pbox{flex:1;background:#f8f8ff;border-radius:14px;padding:10px;text-align:center}
+.pbox b{display:block;font-size:16px;direction:ltr}
+.pbox span{font-size:11px;color:#888}
+.level{background:linear-gradient(90deg,#ff9a9e,#a18cd1);color:#fff;border-radius:14px;padding:12px 14px;margin:14px;display:flex;justify-content:space-between;align-items:center}
+.level b{font-size:18px}
+.level small{opacity:.9}
+.date-box{text-align:center;color:#666;font-size:13px;margin:-4px 0 14px;min-height:18px;direction:ltr}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0 14px}
+.item{background:#fff;border-radius:16px;padding:14px 4px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.05);cursor:pointer}
+.item i{font-size:22px;display:block;margin-bottom:6px}
+.item span{font-size:11px}
+.btns{display:flex;gap:10px;padding:14px}
+.btn{flex:1;padding:13px;border-radius:14px;border:none;font-weight:800;font-size:14px;cursor:pointer}
+.btn-purple{background:#7b2ff7;color:#fff}
+.btn-blue{background:#2f7bff;color:#fff}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:99}
+.modal.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:18px}
+.plan{border:1px solid #eee;border-radius:14px;padding:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.plan.active{border:2px solid #7b2ff7;background:#f8f0ff}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee}
+.nav div{text-align:center;font-size:11px;color:#888}
+.nav .active{color:#7b2ff7}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="top">
+    <div class="logo">A<span>Z</span>EL</div>
+    <div class="icons">🔔 💬</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="balance-label">إجمالي الرصيد (USD)</div>
+  <div class="balance"><span id="balance">0.00</span> <small>USD</small></div>
+  <div class="profits">
+    <div class="pbox"><b id="today">0.00</b><span>ربح اليوم</span></div>
+    <div class="pbox"><b id="yesterday">0.00</b><span>ربح أمس</span></div>
+  </div>
+  <div class="profits">
+    <div class="pbox"><b id="week">0.00</b><span>ربح الأسبوع</span></div>
+    <div class="pbox"><b id="month">0.00</b><span>ربح الشهر</span></div>
+  </div>
+</div>
+
+<div class="level">
+  <div><small>المستوى الحالي</small><br><b id="levelName">— اختر استثمار —</b></div>
+  <div>⭐</div>
+</div>
+
+<!-- هون التاريخ بيضل فاضي حتى يختار استثمار -->
+<div class="date-box" id="dateBox"></div>
+
+<div class="grid">
+  <div class="item"><i>💰</i><span>السجلات المالية</span></div>
+  <div class="item"><i>🏧</i><span>انسحاب</span></div>
+  <div class="item"><i>💳</i><span>تعبئة رصيد</span></div>
+  <div class="item"><i>👤</i><span>معلومات</span></div>
+  <div class="item"><i>👥</i><span>تقارير الفريق</span></div>
+  <div class="item"><i>📄</i><span>البيان اليومي</span></div>
+  <div class="item"><i>📖</i><span>وصف الوظيفة</span></div>
+  <div class="item"><i>🎁</i><span>الجوائز</span></div>
+</div>
+
+<div class="btns">
+  <button class="btn btn-purple" onclick="openModal()">اختر استثمار</button>
+  <button class="btn btn-blue">ابدأ المهمة</button>
+</div>
+
+<div class="modal" id="modal" onclick="if(event.target==this)closeModal()">
+  <div class="sheet">
+    <h3 style="text-align:center;margin-bottom:8px">اختر الاستثمار</h3>
+    <div class="plan" onclick="selectPlan('Trainee',this)"><b>Trainee</b><span>10 USD</span></div>
+    <div class="plan" onclick="selectPlan('H1',this)"><b>H1</b><span>50 USD</span></div>
+    <div class="plan" onclick="selectPlan('H2',this)"><b>H2</b><span>150 USD</span></div>
+    <div class="plan" onclick="selectPlan('H3',this)"><b>H3</b><span>500 USD</span></div>
+    <button class="btn btn-purple" style="width:100%;margin-top:10px" onclick="confirmPlan()">تأكيد</button>
+  </div>
+</div>
+
+<div class="nav">
+  <div>🏠<br>مسكن</div>
+  <div>📋<br>المهمة</div>
+  <div>📈<br>الاستثمار</div>
+  <div>💰<br>ربح</div>
+  <div class="active">👤<br>لي</div>
+</div>
+
+<script>
+// 1 - كل الارقام صفر بالبداية
+let user = JSON.parse(localStorage.getItem('azel_user') || '{}');
+if(!user.registerDate){
+  // اول مرة بيفوت = تاريخ التسجيل اليوم
+  let now = new Date();
+  user.registerDate = now.toISOString();
+  localStorage.setItem('azel_user', JSON.stringify(user));
+}
+let chosen = '';
+
+function formatDate(d){
+  let dd = String(d.getDate()).padStart(2,'0');
+  let mm = String(d.getMonth()+1).padStart(2,'0');
+  let yy = d.getFullYear();
+  return dd+'-'+mm+'-'+yy;
+}
+
+function openModal(){document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+
+function selectPlan(name,el){
+  chosen = name;
+  document.querySelectorAll('.plan').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function confirmPlan(){
+  if(!chosen){alert('اختر استثمار اولاً');return;}
+  // 2 - التاريخ حسب تاريخ التسجيل
+  let start = new Date(user.registerDate);
+  let end = new Date(start);
+  end.setFullYear(end.getFullYear()+1);
+
+  document.getElementById('levelName').innerText = chosen;
+  document.getElementById('dateBox').innerText = formatDate(start) + ' ~ ' + formatDate(end);
+
+  localStorage.setItem('azel_plan', chosen);
+  closeModal();
+}
+
+// اذا كان مختار من قبل، اظهره
+let saved = localStorage.getItem('azel_plan');
+if(saved){
+  let start = new Date(user.registerDate);
+  let end = new Date(start); end.setFullYear(end.getFullYear()+1);
+  document.getElementById('levelName').innerText = saved;
+  document.getElementById('dateBox').innerText = formatDate(start) + ' ~ ' + formatDate(end);
+}
+</script>
+</body>
+</html>
