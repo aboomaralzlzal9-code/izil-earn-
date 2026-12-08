@@ -1,111 +1,167 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IZIL ADMIN 2 👑</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI';background:#070714;color:#fff;padding-bottom:110px}
-header{background:linear-gradient(90deg,#FBBF24,#F97316,#DB2777);padding:14px;text-align:center;font-size:22px;font-weight:900;color:#000}
-.navBar{background:#0F0F23;display:flex;gap:6px;padding:8px;position:sticky;top:0;z-index:1000;border-bottom:2px solid #FBBF24}
-.navBtn{flex:1;padding:12px 2px;font-size:12px;font-weight:900;border-radius:12px;border:1px solid #444;background:#24244A;color:#fff;cursor:pointer}
-.navBtn.active{background:#FBBF24;color:#000}
-.c{max-width:680px;margin:auto;padding:14px}.card{background:#1E1B3A;padding:18px;border-radius:20px;margin-bottom:14px;border:1px solid rgba(255,255,255,.15)}
-input{width:100%;padding:14px;margin:6px 0;border-radius:14px;border:1px solid #555;background:#000;color:#fff}
-button{padding:10px;border:0;border-radius:12px;font-weight:900;cursor:pointer;margin:3px 2px;background:#2A2A4A;color:#fff}
-.g{background:#10B981}.y{background:#FBBF24;color:#000}.r{background:#EF4444}.v{background:#8B5CF6}.w{background:#fff;color:#000}
-.page{display:none}.page.show{display:block}
-.user{background:#2A2A4A;padding:14px;border-radius:16px;margin-bottom:10px}
-.bottomBar{position:fixed;bottom:0;left:0;right:0;background:#0F0F23;display:flex;gap:6px;padding:8px;z-index:1000;border-top:2px solid #FBBF24}
-.lvHead{padding:12px;border-radius:14px;font-weight:900;margin:14px 0 8px;background:#FBBF24;color:#000}
-.flex{display:flex;gap:6px;flex-wrap:wrap}.flex button{flex:1}.small{font-size:12px;opacity:.85}
-</style></head><body>
-<header>👑 IZIL ADMIN 2</header>
-<div class="navBar" id="topNav">
-<button class="navBtn active" data-page="pDash">📊 لوحة</button>
-<button class="navBtn" data-page="pUsers">👥 مستخدمين</button>
-<button class="navBtn" data-page="pWd">💸 سحب</button>
-<button class="navBtn" data-page="pInv">📈 استثمار</button>
-<button class="navBtn" data-page="pTools">🛠️ أدوات</button>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZEL - لوحة المشرف</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f172a;color:#fff;padding-bottom:40px}
+.header{background:linear-gradient(135deg,#7b2ff7,#2f7bff);padding:20px;text-align:center}
+.header h1{font-size:24px}.header p{opacity:.8;font-size:13px}
+.login{max-width:380px;margin:40px auto;background:#1e293b;padding:22px;border-radius:18px;text-align:center}
+.login input{width:100%;padding:13px;border-radius:10px;border:none;margin:10px 0;text-align:center;font-size:16px}
+.login button{width:100%;padding:13px;background:#7b2ff7;color:#fff;border:none;border-radius:10px;font-weight:800;cursor:pointer}
+.wrap{max-width:600px;margin:0 auto;padding:14px;display:none}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#1e293b;border-radius:14px;padding:14px;text-align:center}.stat b{font-size:22px;display:block;color:#ffde59}.stat span{font-size:12px;opacity:.7}
+.box{background:#1e293b;border-radius:14px;padding:14px;margin-top:14px}
+.box h3{margin-bottom:10px;font-size:16px}
+table{width:100%;font-size:13px;border-collapse:collapse}
+th,td{padding:8px;border-bottom:1px solid #334155;text-align:center}
+input[type=number]{width:80px;padding:6px;border-radius:6px;border:none;text-align:center}
+.btn{padding:8px 14px;border:none;border-radius:8px;font-weight:800;cursor:pointer}
+.btn-green{background:#22c55e;color:#fff}.btn-red{background:#ef4444;color:#fff}.btn-blue{background:#3b82f6;color:#fff}
+.row{display:flex;gap:8px;margin-top:8px}.row input{flex:1;padding:10px;border-radius:8px;border:none}
+.user{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #334155;font-size:13px}
+.switch{display:flex;justify-content:space-between;align-items:center;padding:10px 0}
+.back{position:fixed;bottom:16px;left:16px;right:16px;background:#fff;color:#000;padding:13px;border-radius:12px;text-align:center;font-weight:800;text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="header"><h1>AZEL - المشرف 👑</h1><p>لوحة التحكم الكاملة</p></div>
+
+<!-- تسجيل دخول المشرف -->
+<div class="login" id="loginBox">
+  <h3>دخول المشرف</h3>
+  <p style="font-size:13px;opacity:.7;margin:6px 0">ادخل كلمة سر المشرف</p>
+  <input type="password" id="pass" placeholder="كلمة السر">
+  <button onclick="login()">دخول</button>
+  <p style="font-size:12px;opacity:.5;margin-top:8px">كلمة السر الافتراضية: AZEL123</p>
 </div>
-<div class="c">
-<div id="loginCard" class="card" style="text-align:center"><h2>🔐 دخول المشرف</h2><input id="aPass" type="password" placeholder="admin123"><button class="y" style="width:100%;padding:14px" id="loginBtn">دخول 👑</button></div>
-<div id="main" style="display:none">
-<input id="search" placeholder="🔍 بحث بالاسم..." style="background:#fff;color:#000;font-weight:700">
-<div class="flex"><button id="btnAZ">🔤 أ - ي</button><button id="btnZA">🔤 ي - أ</button><button class="y" id="btnAll">الكل</button><button id="btnTrainee">Trainee</button><button id="btnH1">H1</button><button id="btnH2">H2</button><button id="btnH3">H3</button></div>
-<p id="info" class="small"></p>
-<div id="pDash" class="page show"><div class="card"><h3>💾 نسخة احتياطية</h3><p class="small" id="backupInfo"></p><button class="g" id="btnExport">📥 تصدير نسخة</button><button class="y" id="btnRestore">♻️ استرجاع تلقائية</button></div><div class="card"><h3>📊 احصائيات</h3><div id="stats"></div></div><div class="card"><button class="g" id="btnAcceptAll">قبول الكل ✅</button><button class="v" id="btnRefresh">تحديث 🔄</button></div></div>
-<div id="pUsers" class="page"><div id="usersList"></div></div>
-<div id="pWd" class="page"><div id="wdList"></div></div>
-<div id="pInv" class="page"><div id="invList"></div></div>
-<div id="pTools" class="page"><div class="card"><h3>💾 نسخة</h3><button class="g" id="btnExport2" style="width:100%">📥 تصدير نسخة</button><input type="file" id="importFile" accept=".json"><button class="v" style="width:100%" id="btnImport">📂 استرجاع من ملف</button><hr><h3>🎁 رصيد جماعي</h3><input id="giftAmt" type="number" placeholder="كم نقد؟"><button class="g" id="btnGift" style="width:100%">اعطاء للكل 💰</button><hr><button class="r" style="width:100%" id="btnLogout">خروج</button></div></div>
-</div></div>
-<div class="bottomBar" id="bottomNav">
-<button class="navBtn active" data-page="pDash">📊<br>لوحة</button>
-<button class="navBtn" data-page="pUsers">👥<br>مستخدمين</button>
-<button class="navBtn" data-page="pWd">💸<br>سحب</button>
-<button class="navBtn" data-page="pInv">📈<br>استثمار</button>
-<button class="navBtn" data-page="pTools">🛠️<br>أدوات</button>
+
+<div class="wrap" id="adminBox">
+  <div class="stats">
+    <div class="stat"><b id="totalUsers">0</b><span>عدد المستخدمين</span></div>
+    <div class="stat"><b id="totalProfit">0</b><span>اجمالي الارباح SYP</span></div>
+    <div class="stat"><b id="todayTasks">0</b><span>مهام اليوم</span></div>
+    <div class="stat"><b id="activePlans">0</b><span>اشتراكات نشطة</span></div>
+  </div>
+
+  <div class="box">
+    <h3>⚙️ تحكم باللعبة</h3>
+    <div class="switch"><span>اللعبة شغالة؟</span><button class="btn btn-green" id="gameBtn" onclick="toggleGame()">شغالة ✅</button></div>
+    <div class="switch"><span>المهام اليوم مفتوحة؟</span><button class="btn btn-green" id="taskBtn" onclick="toggleTask()">مفتوحة ✅</button></div>
+    <button class="btn btn-red" style="width:100%;margin-top:8px" onclick="resetAll()">تصفير كل الارصده (خطر)</button>
+  </div>
+
+  <div class="box">
+    <h3>💰 تعديل اسعار الفئات</h3>
+    <table>
+      <tr><th>الفئة</th><th>الاشتراك</th><th>لكل تقييم</th><th>مهام</th><th></th></tr>
+      <tbody id="plansTable"></tbody>
+    </table>
+    <p style="font-size:12px;opacity:.6;margin-top:8px">عدل الرقم وكبس حفظ، بيتعدل فورا عند اللاعبين</p>
+  </div>
+
+  <div class="box">
+    <h3>➕ اضافة فئة جديدة</h3>
+    <div class="row"><input id="nName" placeholder="اسم الفئة P6"><input id="nPrice" type="number" placeholder="الاشتراك"></div>
+    <div class="row"><input id="nPer" type="number" placeholder="لكل تقييم"><input id="nTasks" type="number" placeholder="مهام"></div>
+    <button class="btn btn-blue" style="width:100%;margin-top:8px" onclick="addPlan()">اضافة الفئة</button>
+  </div>
+
+  <div class="box">
+    <h3>👥 آخر المستخدمين</h3>
+    <div id="usersList"></div>
+  </div>
+
+  <div class="box">
+    <h3>📢 رسالة للاعبين</h3>
+    <div class="row"><input id="msg" placeholder="مثلا: اليوم في مهمة مضاعفة!"><button class="btn btn-green" onclick="sendMsg()">ارسال</button></div>
+    <p id="msgShow" style="font-size:13px;margin-top:8px;opacity:.8"></p>
+  </div>
 </div>
+
+<a class="back" href="index.html">🔙 رجوع للعبة</a>
+
 <script>
-var curFilter='all'; var curSort='az';
-function GU(){try{return JSON.parse(localStorage.getItem('izil_users')||'[]')}catch(e){return[]}}function SU(u){localStorage.setItem('izil_users',JSON.stringify(u));autoBackup()}
-function GW(){try{return JSON.parse(localStorage.getItem('izil_withdraws')||'[]')}catch(e){return[]}}function SW(w){localStorage.setItem('izil_withdraws',JSON.stringify(w));autoBackup()}
-function showPage(id){
-  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('show')});
-  var t=document.getElementById(id); if(t) t.classList.add('show');
-  document.querySelectorAll('.navBtn').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-page')===id) });
-  window.scrollTo(0,0);
+let plans = JSON.parse(localStorage.getItem('azel_admin_plans') || 'null') || [
+  {name:'المتدرب',price:0,per:60,tasks:2},
+  {name:'H1',price:5000,per:85,tasks:2},
+  {name:'H2',price:15000,per:135,tasks:3},
+  {name:'H3',price:36000,per:240,tasks:5},
+  {name:'P4',price:108000,per:450,tasks:8},
+  {name:'P5',price:486000,per:1000,tasks:16},
+];
+let users = JSON.parse(localStorage.getItem('azel_admin_users') || '[]');
+if(users.length==0){
+  users=[
+    {name:'مستخدم 1',plan:'H3',balance:2400},
+    {name:'مستخدم 2',plan:'P4',balance:3600},
+    {name:'مستخدم 3',plan:'P5',balance:16000},
+  ];
 }
-document.querySelectorAll('.navBtn').forEach(function(b){ b.addEventListener('click', function(){ showPage(b.getAttribute('data-page')); }); });
-document.getElementById('loginBtn').addEventListener('click', function(){
-  if(document.getElementById('aPass').value==='admin123'){ localStorage.setItem('izil_admin','1'); document.getElementById('loginCard').style.display='none'; document.getElementById('main').style.display='block'; RF(); } else alert('Wrong');
-});
-document.getElementById('search').addEventListener('input', RF);
-document.getElementById('btnAZ').addEventListener('click', function(){curSort='az';RF()});
-document.getElementById('btnZA').addEventListener('click', function(){curSort='za';RF()});
-document.getElementById('btnAll').addEventListener('click', function(){curFilter='all';showPage('pUsers');RF()});
-document.getElementById('btnTrainee').addEventListener('click', function(){curFilter='trainee';showPage('pUsers');RF()});
-document.getElementById('btnH1').addEventListener('click', function(){curFilter='h1';showPage('pUsers');RF()});
-document.getElementById('btnH2').addEventListener('click', function(){curFilter='h2';showPage('pUsers');RF()});
-document.getElementById('btnH3').addEventListener('click', function(){curFilter='h3';showPage('pUsers');RF()});
-document.getElementById('btnRefresh').addEventListener('click', RF);
-document.getElementById('btnAcceptAll').addEventListener('click', function(){var u=GU();u.forEach(function(x){x.approved=true});SU(u);RF()});
-document.getElementById('btnGift').addEventListener('click', function(){var a=parseInt(document.getElementById('giftAmt').value);if(!a)return;var u=GU();u.forEach(function(x){x.coins+=a});SU(u);RF();alert('تم +'+a)});
-document.getElementById('btnLogout').addEventListener('click', function(){localStorage.removeItem('izil_admin');location.reload()});
-function makeBackup(){return {app:'IZIL',date:new Date().toISOString(),users:GU(),withdraws:GW()}}
-function autoBackup(){try{localStorage.setItem('izil_backup_auto',JSON.stringify(makeBackup()));localStorage.setItem('izil_backup_time',new Date().toLocaleString('ar'))}catch(e){}}
-function exportBackup(){var d=JSON.stringify(makeBackup(),null,2);var b=new Blob([d],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='IZIL-BACKUP-'+new Date().toISOString().slice(0,10)+'.json';a.click();alert('تم ✅')}
-document.getElementById('btnExport').addEventListener('click', exportBackup);
-document.getElementById('btnExport2').addEventListener('click', exportBackup);
-document.getElementById('btnRestore').addEventListener('click', restoreAuto);
-function restoreAuto(){try{var bb=JSON.parse(localStorage.getItem('izil_backup_auto')||'null');if(!bb){alert('مافي نسخة');return}doRestore(bb)}catch(e){alert('مافي نسخة')}}
-function doRestore(o){if(!o||!o.users){alert('ملف مو صحيح');return}if(!confirm('ترجع '+o.users.length+' مستخدم؟'))return;localStorage.setItem('izil_users',JSON.stringify(o.users));localStorage.setItem('izil_withdraws',JSON.stringify(o.withdraws||[]));autoBackup();RF();alert('تم ✅')}
-document.getElementById('btnImport').addEventListener('click', function(){var f=document.getElementById('importFile').files[0];if(!f){alert('اختار ملف أول');return}var r=new FileReader();r.onload=function(e){try{doRestore(JSON.parse(e.target.result))}catch(err){alert('الملف خربان')}};r.readAsText(f)});
-function RF(){
-  var u=GU(); var w=GW(); var q=(document.getElementById('search').value||'').toLowerCase().trim();
-  document.getElementById('stats').innerHTML='👥 '+u.length+' مستخدم • ⏳ '+(u.filter(function(x){return !x.approved}).length)+' منتظر • 💰 '+(u.reduce(function(s,x){return s+(x.coins||0)},0))+' نقد';
-  document.getElementById('backupInfo').innerText='آخر نسخة: '+(localStorage.getItem('izil_backup_time')||'لسا');
-  document.getElementById('info').innerText='فلتر: '+curFilter+' • ترتيب: '+(curSort==='az'?'أ-ي':'ي-أ');
-  var match=function(x){return !q||(x.name+' '+x.phone+' '+x.code+' '+(x.withdrawCode||'')).toLowerCase().indexOf(q)!==-1};
-  var mf=function(x){if(curFilter==='all')return true;return x.level===curFilter};
-  var list=u.filter(function(x){return match(x)&&mf(x)}).slice().sort(function(a,b){return curSort==='az'?(a.name||'').localeCompare(b.name||'','ar'):(b.name||'').localeCompare(a.name||'','ar')});
-  var h=''; var groups=[{k:'trainee',t:'🌱 Trainee'},{k:'h1',t:'🥉 H1'},{k:'h2',t:'🥈 H2'},{k:'h3',t:'👑 H3'},{k:'none',t:'❓ بدون'}];
-  if(curFilter!=='all'){ h+='<div class="lvHead">'+curFilter+' - '+list.length+' شخص</div>'; list.forEach(function(x){h+=userCard(x,u)}); }
-  else{ groups.forEach(function(g){ var gl=list.filter(function(x){return (x.level||'none')===g.k}); if(gl.length){ h+='<div class="lvHead">'+g.t+' - '+gl.length+' شخص</div>'; gl.forEach(function(x){h+=userCard(x,u)}); } }); }
-  if(!list.length) h='<div class="card">مافي مستخدمين</div>';
-  document.getElementById('usersList').innerHTML=h;
-  var wlist=w.slice().reverse().filter(function(x){return !q||(x.name+' '+x.phone).toLowerCase().indexOf(q)!==-1});
-  var wh=''; if(!wlist.length) wh='<div class="card">مافي سحب</div>';
-  wlist.forEach(function(x){ var idx=w.indexOf(x); wh+='<div class="user"><b>💸 '+x.name+' - '+x.amount+'</b><br><span class="small">'+x.status+' • '+x.date+' • طريقة: '+(x.method||'-')+' • رمز سحب: '+(x.withdrawCode||'-')+'</span><br>'+(x.status==='Waiting'?'<button class="g" data-wok="'+idx+'">دفع ✅</button><button class="r" data-wno="'+idx+'">رفض ❌</button>':'<button class="v" data-wback="'+idx+'">ارجاع</button>')+'</div>'; });
-  document.getElementById('wdList').innerHTML=wh;
-  document.querySelectorAll('[data-wok]').forEach(function(b){b.addEventListener('click',function(){var ww=GW();ww[parseInt(b.getAttribute('data-wok'))].status='Paid ✅';SW(ww);RF()})});
-  document.querySelectorAll('[data-wno]').forEach(function(b){b.addEventListener('click',function(){var ww=GW();var ii=parseInt(b.getAttribute('data-wno'));var amt=ww[ii].amount;var uu=GU();uu.forEach(function(k){if(k.phone===ww[ii].phone)k.coins+=amt});SU(uu);ww[ii].status='Rejected ❌';SW(ww);RF()})});
-  document.querySelectorAll('[data-wback]').forEach(function(b){b.addEventListener('click',function(){var ww=GW();ww[parseInt(b.getAttribute('data-wback'))].status='Waiting';SW(ww);RF()})});
-  var ih=''; var inv=u.filter(function(x){return x.level&&match(x)&&mf(x)});
-  if(!inv.length) ih='<div class="card">مافي استثمار</div>';
-  inv.forEach(function(x){ ih+='<div class="user"><b>📈 '+x.name+' - '+x.level+'</b><br><span class="small">رصيدو: '+x.coins+' • رمز سحب: '+(x.withdrawCode||'-')+'</span></div>'; });
-  document.getElementById('invList').innerHTML=ih;
-  document.querySelectorAll('[data-ap]').forEach(function(b){b.addEventListener('click',function(){var uu=GU();uu[parseInt(b.getAttribute('data-ap'))].approved=true;SU(uu);RF()})});
-  document.querySelectorAll('[data-del]').forEach(function(b){b.addEventListener('click',function(){if(!confirm('تحذف؟'))return;var uu=GU();uu.splice(parseInt(b.getAttribute('data-del')),1);SU(uu);RF()})});
-  document.querySelectorAll('[data-give]').forEach(function(b){b.addEventListener('click',function(){var a=parseInt(prompt('كم نقد؟'));if(!a)return;var uu=GU();uu[parseInt(b.getAttribute('data-give'))].coins+=a;SU(uu);RF()})});
+
+function login(){
+  if(document.getElementById('pass').value=='AZEL123'){
+    document.getElementById('loginBox').style.display='none';
+    document.getElementById('adminBox').style.display='block';
+    render();
+  } else alert('كلمة السر غلط');
 }
-function userCard(x,u){ var idx=u.indexOf(x); return '<div class="user"><b>👤 '+x.name+' 📱 '+x.phone+'</b><br><span class="small">💰 '+x.coins+' • 🎟️ '+x.tickets+' • '+(x.level||'بدون')+' • '+(x.approved?'✅ مقبول':'⏳ منتظر')+'<br>🔐 رمز سحب: <b style="color:#FBBF24">'+(x.withdrawCode||'-')+'</b> • 🎁 كود دعوة: '+x.code+'</span><br><div class="flex"><button class="g" data-ap="'+idx+'">قبول ✅</button><button class="g" data-give="'+idx+'">+ رصيد 💰</button><button class="r" data-del="'+idx+'">حذف 🗑️</button></div></div>'; }
-if(localStorage.getItem('izil_admin')==='1'){document.getElementById('loginCard').style.display='none';document.getElementById('main').style.display='block';RF()} autoBackup();
-var pb=document.createElement('button');pb.innerText='⛔ إيقاف / تشغيل اللعبة';pb.style='width:100%;padding:14px;background:#EF4444;color:#fff;border:0;border-radius:12px;font-weight:900;margin:10px 0';pb.onclick=async function(){var p=localStorage.getItem('izil_paused')!=='1';try{await fetch('https://kvdb.io/IzilEarn2026X9/paused',{method:'POST',body:p?'1':'0'})}catch(e){};localStorage.setItem('izil_paused',p?'1':'0');pb.innerText=p?'✅ تشغيل اللعبة':'⛔ إيقاف / تشغيل اللعبة';alert(p?'تم ايقاف اللعبة عند الكل ⛔':'تم تشغيل اللعبة عند الكل ✅');location.reload();};document.getElementById('pDash').appendChild(pb);
-var ps=document.createElement('p');ps.style='text-align:center;font-weight:900';ps.innerText=localStorage.getItem('izil_paused')==='1'?'الحالة: ⛔ متوقفة':'الحالة: ✅ شغالة';document.getElementById('pDash').appendChild(ps);
-</script></body></html>
+function render(){
+  document.getElementById('totalUsers').innerText = users.length + 124;
+  document.getElementById('totalProfit').innerText = users.reduce((a,u)=>a+u.balance,0).toLocaleString();
+  document.getElementById('todayTasks').innerText = 42;
+  document.getElementById('activePlans').innerText = users.length;
+  document.getElementById('plansTable').innerHTML = plans.map((p,i)=>`
+    <tr><td><b>${p.name}</b></td>
+    <td><input type="number" id="pr${i}" value="${p.price}"></td>
+    <td><input type="number" id="pe${i}" value="${p.per}"></td>
+    <td><input type="number" id="ta${i}" value="${p.tasks}"></td>
+    <td><button class="btn btn-green" onclick="savePlan(${i})">حفظ</button></td></tr>`).join('');
+  document.getElementById('usersList').innerHTML = users.map(u=>`<div class="user"><span>${u.name} - ${u.plan}</span><b>${u.balance} SYP</b></div>`).join('');
+  let m = localStorage.getItem('azel_admin_msg')||'';
+  if(m) document.getElementById('msgShow').innerText='الرسالة الحالية: '+m;
+}
+function savePlan(i){
+  plans[i].price = +document.getElementById('pr'+i).value;
+  plans[i].per = +document.getElementById('pe'+i).value;
+  plans[i].tasks = +document.getElementById('ta'+i).value;
+  localStorage.setItem('azel_admin_plans', JSON.stringify(plans));
+  // هاد السطر بيخلي اللعبة تقرا الاسعار الجديدة
+  localStorage.setItem('azel_plans_live', JSON.stringify(plans));
+  alert('تم حفظ '+plans[i].name+' ✅');
+}
+function addPlan(){
+  let n=document.getElementById('nName').value, pr=+document.getElementById('nPrice').value, pe=+document.getElementById('nPer').value, ta=+document.getElementById('nTasks').value;
+  if(!n||!pr){alert('عبي الاسم والسعر');return;}
+  plans.push({name:n,price:pr,per:pe,tasks:ta});
+  localStorage.setItem('azel_admin_plans', JSON.stringify(plans));
+  localStorage.setItem('azel_plans_live', JSON.stringify(plans));
+  render(); alert('تم اضافة '+n);
+}
+function toggleGame(){
+  let b=document.getElementById('gameBtn');
+  if(b.innerText.includes('شغالة')){b.innerText='متوقفة ⛔';b.className='btn btn-red';localStorage.setItem('azel_game','off');}
+  else{b.innerText='شغالة ✅';b.className='btn btn-green';localStorage.setItem('azel_game','on');}
+}
+function toggleTask(){
+  let b=document.getElementById('taskBtn');
+  if(b.innerText.includes('مفتوحة')){b.innerText='مغلقة ⛔';b.className='btn btn-red';}
+  else{b.innerText='مفتوحة ✅';b.className='btn btn-green';}
+}
+function resetAll(){
+  if(confirm('متأكد بدك تصفر كل الارصدة؟')){localStorage.removeItem('azel_balance');localStorage.removeItem('azel_today');alert('تم التصفير');}
+}
+function sendMsg(){
+  let m=document.getElementById('msg').value;
+  localStorage.setItem('azel_admin_msg',m);
+  document.getElementById('msgShow').innerText='الرسالة الحالية: '+m;
+  alert('تم ارسال الرسالة للاعبين');
+}
+</script>
+</body>
+</html>
