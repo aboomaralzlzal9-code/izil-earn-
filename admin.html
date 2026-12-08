@@ -1,123 +1,30 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AZEL - المشرف</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0f172a;color:#fff;padding-bottom:80px}
-.header{background:linear-gradient(135deg,#7b2ff7,#2f7bff);padding:18px;text-align:center}
-.login{max-width:380px;margin:40px auto;background:#1e293b;padding:22px;border-radius:18px;text-align:center}
-.login input{width:100%;padding:13px;border-radius:10px;border:none;margin:10px 0;text-align:center}
-.login button{width:100%;padding:13px;background:#7b2ff7;color:#fff;border:none;border-radius:10px;font-weight:800}
-.wrap{max-width:650px;margin:0 auto;padding:14px;display:none}
-.page{display:none}.page.active{display:block}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat{background:#1e293b;border-radius:14px;padding:14px;text-align:center}.stat b{font-size:22px;display:block;color:#ffde59}
-.box{background:#1e293b;border-radius:14px;padding:14px;margin-top:14px}
-.box h3{margin-bottom:10px}
-.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #334155;font-size:13px;align-items:center}
-.btn{padding:7px 12px;border:none;border-radius:8px;font-weight:800;cursor:pointer}
-.g{background:#22c55e;color:#fff}.r{background:#ef4444;color:#fff}.b{background:#3b82f6;color:#fff}
-.cat{border:1px solid #334155;border-radius:12px;padding:10px;margin:8px 0}
-.cat b{font-size:16px}.cat small{opacity:.7}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#1e293b;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #334155}
-.nav div{text-align:center;font-size:12px;cursor:pointer;opacity:.6}.nav .active{opacity:1;color:#ffde59;font-weight:800}
-input{padding:8px;border-radius:8px;border:none}
-</style>
-</head>
-<body>
-<div class="header"><h1>AZEL - المشرف 👑</h1><p>من اي منطقة - الكل في يسجل</p></div>
-<div class="login" id="loginBox"><h3>دخول المشرف</h3><input type="password" id="pass" placeholder="كلمة السر"><button onclick="login()">دخول</button><p style="font-size:12px;opacity:.5;margin-top:8px">AZEL123</p></div>
-<div class="wrap" id="adminBox">
-
-  <!-- الرئيسية -->
-  <div id="p-home" class="page active">
-    <div class="stats">
-      <div class="stat"><b id="totalUsers">0</b><span>عدد اللاعبين</span></div>
-      <div class="stat"><b id="pendingCount">0</b><span>طلبات قبول معلقة</span></div>
-      <div class="stat"><b id="withdrawCount">0</b><span>طلبات سحب</span></div>
-      <div class="stat"><b id="totalProfit">0</b><span>اجمالي ارباح اللاعبين</span></div>
-    </div>
-    <div class="box"><h3>📢 تنبيه</h3><p style="font-size:13px;opacity:.8">اي حدا بيسجل جديد، بيوصلك طلب هون، ما فيو يقيّم ولا يسحب لحتى تقبلو. فيو بس يدخل للعبة ويتفرج.</p></div>
-    <div class="box"><h3>⚙️ تحكم سريع</h3><div class="row"><span>اللعبة شغالة لكل المناطق؟</span><button class="btn g" onclick="this.innerText=this.innerText.includes('شغالة')?'متوقفة ⛔':'شغالة ✅'">شغالة ✅</button></div></div>
-  </div>
-
-  <!-- اللاعبين -->
-  <div id="p-users" class="page">
-    <div class="box"><h3>👥 كل اللاعبين - <span id="usersTotal">0</span></h3><div id="usersList"></div></div>
-  </div>
-
-  <!-- الفئات -->
-  <div id="p-cats" class="page">
-    <div class="box"><h3>🏆 الفئات - مين دخل كل فئة</h3><div id="catsList"></div></div>
-  </div>
-
-  <!-- طلبات القبول -->
-  <div id="p-pending" class="page">
-    <div class="box"><h3>⏳ طلبات قبول جديدة</h3><div id="pendingList"></div></div>
-  </div>
-
-  <!-- طلبات السحب -->
-  <div id="p-withdraw" class="page">
-    <div class="box"><h3>💰 طلبات سحب الارباح</h3><div id="withdrawList"></div></div>
-  </div>
-
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AZEL مشرف</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#0f0a1e;color:#fff;padding-bottom:80px}.top{background:linear-gradient(135deg,#7b2ff7,#ff2f7b);padding:18px;text-align:center}.card{background:#1e1440;margin:12px;border-radius:16px;padding:14px}.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #3b2a6b;font-size:13px}input{width:100%;padding:12px;border-radius:10px;border:none;margin:7px 0;text-align:center}.btn{padding:9px 14px;border:none;border-radius:10px;font-weight:800;cursor:pointer}.g{background:#22c55e;color:#fff}.r{background:#ef4444;color:#fff}.b{background:#3b82f6;color:#fff}.nav{position:fixed;bottom:0;left:0;right:0;background:#1e1440;display:flex;justify-content:space-around;padding:12px 0}.nav div{text-align:center;font-size:12px;cursor:pointer;opacity:.6}.nav .active{opacity:1;color:#ffde59}.page{display:none}.page.active{display:block}</style></head>
+<body><div class="top"><h1>AZEL - المشرف 👑</h1></div>
+<div class="card" id="loginBox"><h3>دخول</h3><input type="password" id="pass" placeholder="كلمة السر"><button class="btn b" style="width:100%" onclick="login()">دخول</button></div>
+<div id="adminBox" style="display:none">
+<div id="p-home" class="page active">
+<div class="card"><h3>قبول لاعب جديد بالكود</h3><input id="codeIn" placeholder="حط كود اللاعب AZEL-XXXX"><input type="number" id="addBalance" placeholder="رصيد تحولو بعد القبول - مثلا 5000"><button class="btn g" style="width:100%" onclick="approveByCode()">قبول + تحويل رصيد ✅</button><p style="font-size:12px;opacity:.7;margin-top:6px">اللاعب بيبعتلك الكود واتساب، انت بتحطو هون</p></div>
+<div class="card"><h3>تحويل رصيد للاعب مقبول</h3><input id="phoneBal" placeholder="رقم اللاعب"><input type="number" id="amountBal" placeholder="المبلغ"><button class="btn b" style="width:100%" onclick="addBalance()">تحويل رصيد 💰</button></div>
 </div>
-
-<div class="nav" id="navBar" style="display:none">
-  <div class="active" onclick="show('home')">🏠<br>الرئيسية</div>
-  <div onclick="show('users')">👥<br>اللاعبين</div>
-  <div onclick="show('cats')">🏆<br>الفئات</div>
-  <div onclick="show('pending')">⏳<br>قبول</div>
-  <div onclick="show('withdraw')">💰<br>سحب</div>
+<div id="p-users" class="page"><div class="card"><h3>اللاعبين</h3><div id="usersList"></div></div></div>
+<div id="p-wd" class="page"><div class="card"><h3>طلبات السحب</h3><div id="wdList"></div></div></div>
 </div>
-
+<div class="nav" id="navBar" style="display:none"><div class="active" onclick="show('home',this)">🏠<br>الرئيسية</div><div onclick="show('users',this)">👥<br>اللاعبين</div><div onclick="show('wd',this)">💰<br>سحب</div></div>
 <script>
-function login(){if(document.getElementById('pass').value=='AZEL123'){document.getElementById('loginBox').style.display='none';document.getElementById('adminBox').style.display='block';document.getElementById('navBar').style.display='flex';render();}else alert('كلمة السر غلط');}
-function show(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('p-'+p).classList.add('active');document.querySelectorAll('.nav div').forEach(d=>d.classList.remove('active'));event.target.closest('div').classList.add('active');}
-
-// بيانات تجريبية - لما اللعبة الحقيقية تشتغل مع سيرفر، هون بيجو اللاعبين الحقيقيين
-let users = JSON.parse(localStorage.getItem('azel_all_users')||'null') || [
-  {id:1,name:'لاعب 1 - دمشق',region:'سوريا - دمشق',plan:'H3',balance:2400,status:'pending',phone:'0931234567'},
-  {id:2,name:'لاعب 2 - حلب',region:'سوريا - حلب',plan:'P4',balance:3600,status:'approved',phone:'0941234567'},
-  {id:3,name:'لاعب 3 - بيروت',region:'لبنان - بيروت',plan:'P5',balance:16000,status:'approved',phone:'03123456'},
-  {id:4,name:'لاعب 4 - دبي',region:'الامارات - دبي',plan:'H1',balance:170,status:'pending',phone:'050123456'},
-];
-let withdraws = JSON.parse(localStorage.getItem('azel_withdraws')||'null') || [
-  {id:1,user:'لاعب 2 - حلب',amount:3000,method:'شام كاش',status:'pending'},
-  {id:2,user:'لاعب 3 - بيروت',amount:5000,method:'تحويل',status:'pending'},
-];
-function save(){localStorage.setItem('azel_all_users',JSON.stringify(users));localStorage.setItem('azel_withdraws',JSON.stringify(withdraws));}
+function login(){if(document.getElementById('pass').value=='AZEL123'){document.getElementById('loginBox').style.display='none';document.getElementById('adminBox').style.display='block';document.getElementById('navBar').style.display='flex';render();}else alert('غلط');}
+function show(p,el){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('p-'+p).classList.add('active');document.querySelectorAll('.nav div').forEach(d=>d.classList.remove('active'));el.classList.add('active');}
+function getUsers(){return JSON.parse(localStorage.getItem('azel_users_v3')||'[]');}
+function saveUsers(u){localStorage.setItem('azel_users_v3',JSON.stringify(u));}
 function render(){
-  document.getElementById('totalUsers').innerText=users.length;
-  document.getElementById('pendingCount').innerText=users.filter(u=>u.status=='pending').length;
-  document.getElementById('withdrawCount').innerText=withdraws.filter(w=>w.status=='pending').length;
-  document.getElementById('totalProfit').innerText=users.reduce((a,u)=>a+u.balance,0).toLocaleString();
-  document.getElementById('usersTotal').innerText=users.length;
-  document.getElementById('usersList').innerHTML=users.map(u=>`<div class="row"><span><b>${u.name}</b><br><small>${u.region} - ${u.plan} - ${u.balance} SYP - ${u.status=='approved'?'مقبول ✅':'بانتظار ⏳'}</small></span><span>${u.status=='pending'?`<button class="btn g" onclick="approve(${u.id})">قبول</button> <button class="btn r" onclick="reject(${u.id})">رفض</button>`:'<b>✅</b>'}</span></div>`).join('')||'ما في لاعبين';
-  // الفئات مقسمة
-  let cats=['المتدرب','H1','H2','H3','P4','P5'];
-  document.getElementById('catsList').innerHTML=cats.map(c=>{
-    let list=users.filter(u=>u.plan==c);
-    return `<div class="cat"><b>${c}</b> <small>- ${list.length} لاعب</small>${list.map(u=>`<div class="row"><span>${u.name} - ${u.region}</span><b>${u.balance} SYP</b></div>`).join('')||'<p style="font-size:12px;opacity:.6">ما حدا دخل هالفئة لسا</p>'}</div>`;
-  }).join('');
-  let pend=users.filter(u=>u.status=='pending');
-  document.getElementById('pendingList').innerHTML=pend.map(u=>`<div class="row"><span><b>${u.name}</b><br><small>${u.region} - يريد ${u.plan} - ${u.phone}</small></span><span><button class="btn g" onclick="approve(${u.id})">قبول ✅</button> <button class="btn r" onclick="reject(${u.id})">رفض</button></span></div>`).join('')||'ما في طلبات معلقة ✅';
-  let wd=withdraws.filter(w=>w.status=='pending');
-  document.getElementById('withdrawList').innerHTML=wd.map(w=>`<div class="row"><span><b>${w.user}</b><br><small>المبلغ: ${w.amount} - ${w.method}</small></span><span><button class="btn g" onclick="approveWithdraw(${w.id})">موافقة - سحب</button></span></div>`).join('')||'ما في طلبات سحب';
+ let users=getUsers();
+ document.getElementById('usersList').innerHTML=users.map(u=>`<div class="row"><span><b>${u.name}</b> - ${u.phone}<br><small>كود: ${u.code} - رصيد: ${u.balance} - ${u.status=='approved'?'مقبول ✅':'بانتظار ⏳'} - دعوة: ${u.invite||'-'}</small></span><span>${u.status=='pending'?`<button class="btn g" onclick="approvePhone('${u.phone}')">قبول</button>`:''}</span></div>`).join('')||'ما في لاعبين';
+ let wd=JSON.parse(localStorage.getItem('azel_wd_v3')||'[]');
+ document.getElementById('wdList').innerHTML=wd.map(w=>`<div class="row"><span>${w.phone} - ${w.amount} - كود: ${w.code}</span><span>${w.status=='pending'?`<button class="btn g" onclick="approveWD('${w.code}')">موافقة - سحب</button>`:w.status}</span></div>`).join('')||'ما في طلبات';
 }
-function approve(id){let u=users.find(x=>x.id==id);u.status='approved';save();render();alert('تم قبول '+u.name+' - هلق فيو يقيّم ويسحب');}
-function reject(id){users=users.filter(x=>x.id!=id);save();render();alert('تم رفض الطلب');}
-function approveWithdraw(id){
-  let w=withdraws.find(x=>x.id==id);
-  let u=users.find(x=>x.name==w.user);
-  if(u){u.balance-=w.amount; if(u.balance<0) u.balance=0;}
-  w.status='done'; save(); render();
-  // هون بنبعت للاعب انو تم السحب
-  localStorage.setItem('azel_last_withdraw_msg','تم السحب ✅ '+w.amount+' SYP - تم خصم المبلغ من رصيدك');
-  alert('تم السحب ✅ تم خصم '+w.amount+' من حساب '+w.user+' وبعتنا له: تم السحب');
-}
-</script>
-</body>
-</html>
+function approveByCode(){let code=document.getElementById('codeIn').value.trim(), bal=parseInt(document.getElementById('addBalance').value||'0'); let users=getUsers(); let u=users.find(x=>x.code==code); if(!u){alert('الكود غلط - ما في لاعب بهالكود');return;} u.status='approved'; u.balance+=bal; saveUsers(u); render(); alert('تم قبول '+u.name+' ✅ وحولتلو '+bal); }
+function approvePhone(p){let users=getUsers(); let u=users.find(x=>x.phone==p); u.status='approved'; saveUsers(u); render(); alert('تم القبول');}
+function addBalance(){let ph=document.getElementById('phoneBal').value.trim(), amt=parseInt(document.getElementById('amountBal').value); let users=getUsers(); let u=users.find(x=>x.phone==ph); if(!u){alert('ما في لاعب بهالرقم');return;} u.balance+=amt; saveUsers(u); render(); alert('تم تحويل '+amt+' لـ '+u.name);}
+function approveWD(code){let wd=JSON.parse(localStorage.getItem('azel_wd_v3')||'[]'); let w=wd.find(x=>x.code==code); if(!w) return; w.status='done'; localStorage.setItem('azel_wd_v3',JSON.stringify(wd)); let users=getUsers(); let u=users.find(x=>x.phone==w.phone); if(u){u.balance-=w.amount; if(u.balance<0)u.balance=0; saveUsers(u);} render(); alert('تم السحب ✅ خصمنا '+w.amount+' من '+w.phone+' وبعتلو تم السحب');}
+</script></body></html>
