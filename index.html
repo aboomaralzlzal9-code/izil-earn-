@@ -45,7 +45,6 @@ body{background:#f5f5f7;padding-bottom:90px}
 </style>
 </head>
 <body>
-
 <div id="authPage">
   <div class="header"><div class="logo">A<span>Z</span>EL</div></div>
   <div class="auth-box" id="regBox">
@@ -67,7 +66,6 @@ body{background:#f5f5f7;padding-bottom:90px}
     <p style="text-align:center;font-size:13px;margin-top:10px"><a href="#" id="goReg" style="color:#7b2ff7;font-weight:800">تسجيل جديد</a></p>
   </div>
 </div>
-
 <div id="gameWrap" style="display:none">
 <div id="home" class="page active">
   <div class="header"><div class="logo">A<span>Z</span>EL</div><div id="helloName" style="font-size:13px;margin-top:6px"></div><div id="statusBanner" style="margin-top:8px;font-size:13px;font-weight:800"></div></div>
@@ -113,9 +111,8 @@ body{background:#f5f5f7;padding-bottom:90px}
   <div id="n-me" onclick="show('me')">👤<br>لي</div>
 </div>
 </div>
-
 <script>
-var CLOUD = "https://api.npoint.io/7f3a2b1c9d8e4f5a6b7c8d9e0f1a2b3c";
+var CLOUD = "https://api.npoint.io/2f68d36023064fa01e6e";
 function cloudGet(){ return fetch(CLOUD).then(r=>r.json()).catch(()=>({users:[]})); }
 function cloudSave(users){ return fetch(CLOUD,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({users:users})}); }
 var myPhone = localStorage.getItem('azel_my_phone') || '';
@@ -171,7 +168,6 @@ setInterval(function(){
 },4000);
 if(myPhone){ document.getElementById('authPage').style.display='none'; document.getElementById('gameWrap').style.display='block'; }
 </script>
-
 <script>
 let user = JSON.parse(localStorage.getItem('azel_user')||'{}');
 if(!user.registerDate){user.registerDate=new Date().toISOString();localStorage.setItem('azel_user',JSON.stringify(user));}
@@ -186,4 +182,4 @@ let plans=[{name:'المتدرب',price:'0',per:60,tasks:2},{name:'H1',price:'50
 let booksData=[{t:'رواية Sempre',img:'https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400'},{t:'رواية Miss You',img:'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400'},{t:'Debbie Macomber',img:'https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=400'},{t:'The Demon Hunt',img:'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=400'},{t:'Cinderella',img:'https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=400'},{t:'The Secret',img:'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=400'},{t:'رواية الحب',img:'https://images.unsplash.com/photo-1524578271613-d550eacf6090?w=400'},{t:'قصة النجاح',img:'https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=400'},];
 document.getElementById('plans').innerHTML = plans.map(p=>`<div class="pcard"><div style="display:flex;justify-content:space-between"><h2>${p.name}</h2><div class="price">${p.price}</div></div><div class="per"><small>لكل طلب</small><b>SYP${p.per.toFixed(2)}</b></div><div class="tasks">مهمات يومية: <b>${p.tasks}</b></div><button class="join" onclick="joinPlan('${p.name}')">نضم الان</button><div style="height:30px"></div></div>`).join('');
 function getPlan(){return plans.find(p=>p.name==localStorage.getItem('azel_plan'));}
-function joinPlan(name){let s=new Date(user.registerDate), e=new Date(s); e.setFullYear(e.getFullYear()+1);localStorage.setItem('azel_plan',name);done=0;updateMoney();document.getElementById('levelName').innerText=name;document.getElementById('dateBox').innerText=fmt(s)+' ~ '+fmt(e);document.getElementById('mePlan').innerText=name;document.get
+function joinPlan(name){let s=new Date(user.registerDate), e=new Date(s); e.setFullYear(e.getFullYear()+1);localStorage.setItem('azel_plan',name);done=0;updateMoney();document.getElementById('levelName').innerText=name;document.getElementById('dateBox').innerText=fmt(s)+' ~ '+fmt(e);document.getElementById('mePlan').innerText=name;document.getElementById('meL
