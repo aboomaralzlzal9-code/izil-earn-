@@ -6,65 +6,67 @@
 <title>IZIL EARN</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#0f0f0f;color:#fff}
-.top{background:#1a1a1a;padding:15px;text-align:center;font-size:22px;font-weight:bold;color:#ffd700}
-.balance{background:#222;margin:10px;padding:15px;border-radius:10px;text-align:center}
-.balance b{font-size:28px;color:#ffd700}
-.page{display:none;padding:15px;padding-bottom:90px}
+body{margin:0;font-family:Arial;background:linear-gradient(180deg,#0a0a0a,#1a1200);color:#fff;min-height:100vh}
+.top{background:linear-gradient(90deg,#ffd700,#ffaa00);color:#000;padding:16px;text-align:center;font-size:24px;font-weight:900;letter-spacing:1px;box-shadow:0 4px 20px rgba(255,215,0,.4)}
+.balance{background:linear-gradient(135deg,#222,#333);margin:12px;padding:18px;border-radius:16px;text-align:center;border:1px solid #ffd700}
+.balance span{font-size:14px;color:#ccc}
+.balance b{font-size:32px;color:#ffd700;display:block;margin-top:5px}
+.page{display:none;padding:12px;padding-bottom:100px}
 .page.active{display:block}
-.card{background:#1e1e1e;padding:12px;margin:10px 0;border-radius:10px}
-button{width:100%;padding:12px;border:0;border-radius:8px;background:#ffd700;font-weight:bold;font-size:16px;margin-top:8px}
-input{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:0;background:#333;color:#fff;font-size:16px}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #333;z-index:99}
-.nav div{text-align:center;font-size:13px;cursor:pointer;flex:1}
-.nav div.active{color:#ffd700}
+.card{background:#1e1e1e;padding:14px;margin:10px 0;border-radius:14px;border:1px solid #333;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.card h3{margin:0 0 8px;color:#ffd700}
+button{width:100%;padding:13px;border:0;border-radius:10px;background:linear-gradient(90deg,#ffd700,#ffaa00);font-weight:900;font-size:16px;margin-top:8px;color:#000}
+input{width:100%;padding:13px;margin:6px 0;border-radius:10px;border:1px solid #444;background:#2a2a2a;color:#fff;font-size:16px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:12px 0;border-top:2px solid #ffd700;z-index:99}
+.nav div{text-align:center;font-size:13px;cursor:pointer;flex:1;color:#aaa}
+.nav div.active{color:#ffd700;font-weight:bold}
 #authPage{padding:20px}
 .hidden{display:none}
+.small{font-size:13px;color:#aaa}
 </style>
 </head>
 <body>
+<div class="top">👑 IZIL EARN 💰</div>
 
-<div class="top">IZIL EARN 💰</div>
-
-<!-- صفحة الدخول -->
 <div id="authPage">
-  <div class="card">
-    <h3 style="text-align:center">تسجيل / دخول</h3>
-    <input id="regName" placeholder="الاسم">
+  <div class="card" style="text-align:center">
+    <h3>اهلا فيك بـ IZIL EARN</h3>
+    <p class="small">سجل واربح واجمع رصيدك</p>
+    <input id="regName" placeholder="الاسم الكامل">
     <input id="regPhone" placeholder="رقم الهاتف">
     <input id="regPass" type="password" placeholder="كلمة السر">
-    <button onclick="doRegister()">تسجيل حساب جديد</button>
+    <button onclick="doRegister()">✨ تسجيل حساب جديد</button>
     <button onclick="doLogin()" style="background:#fff">دخول</button>
-    <p id="authMsg" style="text-align:center;color:#ffd700"></p>
+    <p id="authMsg" style="color:#ffd700"></p>
   </div>
 </div>
 
-<!-- اللعبة -->
 <div id="gameWrap" class="hidden">
-  <div class="balance">رصيدك<br><b id="bal">0</b> ل.س</div>
+  <div class="balance"><span>رصيدك الحالي</span><b id="bal">0</b><span>ليرة سورية</span></div>
 
   <div id="page-home" class="page active">
-    <div class="card">اهلا فيك <b id="userName">-</b><br>رقمك: <span id="userPhone">-</span></div>
-    <div class="card">🎁 هدية اليومية<button onclick="dailyGift()">اخذ 100 ل.س</button></div>
-    <div class="card">👆 اضغط واربح<button onclick="tapEarn()">اضغط +10</button></div>
+    <div class="card"><h3>👋 اهلا <span id="userName">-</span></h3><span class="small">رقمك: <span id="userPhone">-</span></span></div>
+    <div class="card"><h3>🎁 الهدية اليومية</h3><p class="small">خذ 100 ل.س كل يوم</p><button onclick="dailyGift()">اخذ الهدية 🎁</button></div>
+    <div class="card"><h3>👆 اضغط واربح</h3><p class="small">كل ضغطة = 10 ل.س</p><button onclick="tapEarn()">اضغط هون +10 💥</button></div>
+    <div class="card"><h3>🔥 عرض خاص</h3><p class="small">شاهد واربح اكثر من صفحة المهام</p><button onclick="show('task')">روح للمهام</button></div>
   </div>
 
   <div id="page-task" class="page">
-    <div class="card">📺 شاهد اعلان<button onclick="watchAd()">شاهد +50</button></div>
-    <div class="card">✅ مهمة المتابعة<button onclick="doTask()">تم +100</button></div>
+    <div class="card"><h3>📺 شاهد اعلان</h3><button onclick="watchAd()">شاهد +50</button></div>
+    <div class="card"><h3>✅ مهمة المتابعة</h3><button onclick="doTask()">تم +100</button></div>
   </div>
 
   <div id="page-invest" class="page">
-    <div class="card">💼 باقة 1000 -> ربح 1500<button onclick="buyPack(1000)">شراء</button></div>
-    <div class="card">💼 باقة 5000 -> ربح 8000<button onclick="buyPack(5000)">شراء</button></div>
+    <div class="card"><h3>💼 باقة 1000</h3><p class="small">ادفع 1000 - ارجعلك 1500</p><button onclick="buyPack(1000)">شراء الباقة</button></div>
+    <div class="card"><h3>💼 باقة 5000</h3><p class="small">ادفع 5000 - ارجعلك 8000</p><button onclick="buyPack(5000)">شراء الباقة</button></div>
   </div>
 
   <div id="page-profit" class="page">
-    <div class="card">💰 ارباحك: <b id="profitVal">0</b><br><button onclick="withdraw()">سحب</button></div>
+    <div class="card"><h3>💰 ارباحك</h3><p>رصيدك: <b id="profitVal">0</b> ل.س</p><button onclick="withdraw()">طلب سحب 💸</button></div>
   </div>
 
   <div id="page-me" class="page">
-    <div class="card">حسابي<br>الاسم: <span id="meName"></span><br>الرقم: <span id="mePhone"></span></div>
+    <div class="card"><h3>👤 حسابي</h3>الاسم: <span id="meName"></span><br>الرقم: <span id="mePhone"></span></div>
     <div class="card"><button onclick="logout()" style="background:#ff4444;color:#fff">تسجيل خروج</button></div>
   </div>
 
@@ -79,96 +81,23 @@ input{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:0;background
 
 <script>
 const API = "https://api.npoint.io/2f68d36023064fa01e6e";
-let users = [];
-let me = null;
-let balance = 0;
-
-async function cloudGet(){
-  try{
-    let r = await fetch(API);
-    let d = await r.json();
-    if(d.users) users = d.users;
-    else users = [];
-  }catch(e){ users = JSON.parse(localStorage.getItem('izil_users')||'[]'); }
-}
-async function cloudSave(){
-  localStorage.setItem('izil_users', JSON.stringify(users));
-  try{ await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({users:users})}); }catch(e){}
-}
-function show(p){
-  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
-  let el = document.getElementById('page-'+p);
-  if(el) el.classList.add('active');
-  document.querySelectorAll('.nav div').forEach(x=>x.classList.remove('active'));
-  let nav = document.querySelector('.nav div[data-p="'+p+'"]');
-  if(nav) nav.classList.add('active');
-  window.scrollTo(0,0);
-}
-function updateUI(){
-  if(!me) return;
-  document.getElementById('bal').innerText = balance;
-  document.getElementById('profitVal').innerText = balance;
-  document.getElementById('userName').innerText = me.name;
-  document.getElementById('userPhone').innerText = me.phone;
-  document.getElementById('meName').innerText = me.name;
-  document.getElementById('mePhone').innerText = me.phone;
-}
-function openGame(){
-  document.getElementById('authPage').style.display='none';
-  document.getElementById('gameWrap').classList.remove('hidden');
-  balance = me.balance||0;
-  updateUI();
-  show('home');
-}
-async function doRegister(){
-  let name = document.getElementById('regName').value.trim();
-  let phone = document.getElementById('regPhone').value.trim();
-  let pass = document.getElementById('regPass').value.trim();
-  if(!name||!phone||!pass){ document.getElementById('authMsg').innerText='عبي كل الحقول'; return; }
-  await cloudGet();
-  if(users.find(u=>u.phone==phone)){ document.getElementById('authMsg').innerText='الرقم مسجل قبل'; return; }
-  me = {name:name, phone:phone, pass:pass, balance:0};
-  users.push(me);
-  await cloudSave();
-  localStorage.setItem('izil_me', phone);
-  document.getElementById('authMsg').innerText='تم التسجيل ✅';
-  openGame();
-}
-async function doLogin(){
-  let phone = document.getElementById('regPhone').value.trim();
-  let pass = document.getElementById('regPass').value.trim();
-  await cloudGet();
-  let u = users.find(x=>x.phone==phone && x.pass==pass);
-  if(!u){ document.getElementById('authMsg').innerText='رقم او كلمة سر غلط'; return; }
-  me = u;
-  localStorage.setItem('izil_me', phone);
-  openGame();
-}
+let users = []; let me = null; let balance = 0;
+async function cloudGet(){ try{ let r=await fetch(API); let d=await r.json(); users=d.users||[]; }catch(e){ users=JSON.parse(localStorage.getItem('izil_users')||'[]'); } }
+async function cloudSave(){ localStorage.setItem('izil_users',JSON.stringify(users)); try{ await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({users:users})}); }catch(e){} }
+function show(p){ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active')); let el=document.getElementById('page-'+p); if(el) el.classList.add('active'); document.querySelectorAll('.nav div').forEach(x=>x.classList.remove('active')); let nav=document.querySelector('.nav div[data-p="'+p+'"]'); if(nav) nav.classList.add('active'); window.scrollTo(0,0); }
+function updateUI(){ if(!me) return; document.getElementById('bal').innerText=balance; document.getElementById('profitVal').innerText=balance; document.getElementById('userName').innerText=me.name; document.getElementById('userPhone').innerText=me.phone; document.getElementById('meName').innerText=me.name; document.getElementById('mePhone').innerText=me.phone; }
+function openGame(){ document.getElementById('authPage').style.display='none'; document.getElementById('gameWrap').classList.remove('hidden'); balance=me.balance||0; updateUI(); show('home'); }
+async function doRegister(){ let name=document.getElementById('regName').value.trim(); let phone=document.getElementById('regPhone').value.trim(); let pass=document.getElementById('regPass').value.trim(); if(!name||!phone||!pass){ document.getElementById('authMsg').innerText='عبي كل الحقول'; return; } await cloudGet(); if(users.find(u=>u.phone==phone)){ document.getElementById('authMsg').innerText='الرقم مسجل قبل'; return; } me={name:name,phone:phone,pass:pass,balance:0}; users.push(me); await cloudSave(); localStorage.setItem('izil_me',phone); document.getElementById('authMsg').innerText='تم التسجيل ✅'; openGame(); }
+async function doLogin(){ let phone=document.getElementById('regPhone').value.trim(); let pass=document.getElementById('regPass').value.trim(); await cloudGet(); let u=users.find(x=>x.phone==phone&&x.pass==pass); if(!u){ document.getElementById('authMsg').innerText='رقم او كلمة سر غلط'; return; } me=u; localStorage.setItem('izil_me',phone); openGame(); }
 function logout(){ localStorage.removeItem('izil_me'); location.reload(); }
 function tapEarn(){ balance+=10; me.balance=balance; updateUI(); cloudSave(); }
-function dailyGift(){ balance+=100; me.balance=balance; updateUI(); cloudSave(); alert('اخذت 100'); }
+function dailyGift(){ balance+=100; me.balance=balance; updateUI(); cloudSave(); alert('اخذت 100 🎁'); }
 function watchAd(){ balance+=50; me.balance=balance; updateUI(); cloudSave(); alert('+50'); }
 function doTask(){ balance+=100; me.balance=balance; updateUI(); cloudSave(); alert('+100'); }
 function buyPack(v){ if(balance<v){ alert('رصيدك ما بيكفي'); return; } balance-=v; me.balance=balance; updateUI(); cloudSave(); alert('تم الشراء'); }
 function withdraw(){ alert('طلب سحب '+balance+' تم'); }
-
-// تصليح شريط التنقل
-document.querySelectorAll('.nav div').forEach(function(el){
-  el.addEventListener('click', function(){
-    show(el.getAttribute('data-p'));
-  });
-});
-
-// دخول تلقائي
-(async function(){
-  await cloudGet();
-  let saved = localStorage.getItem('izil_me');
-  if(saved){
-    let u = users.find(x=>x.phone==saved);
-    if(u){ me=u; openGame(); }
-  }
-})();
+document.querySelectorAll('.nav div').forEach(function(el){ el.addEventListener('click', function(){ show(el.getAttribute('data-p')); }); });
+(async function(){ await cloudGet(); let saved=localStorage.getItem('izil_me'); if(saved){ let u=users.find(x=>x.phone==saved); if(u){ me=u; openGame(); } } })();
 </script>
-
 </body>
 </html>
