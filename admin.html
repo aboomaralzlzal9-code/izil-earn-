@@ -1,30 +1,24 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AZEL مشرف</title>
-<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#0f0a1e;color:#fff;padding-bottom:80px}.top{background:linear-gradient(135deg,#7b2ff7,#ff2f7b);padding:18px;text-align:center}.card{background:#1e1440;margin:12px;border-radius:16px;padding:14px}.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #3b2a6b;font-size:13px}input{width:100%;padding:12px;border-radius:10px;border:none;margin:7px 0;text-align:center}.btn{padding:9px 14px;border:none;border-radius:10px;font-weight:800;cursor:pointer}.g{background:#22c55e;color:#fff}.r{background:#ef4444;color:#fff}.b{background:#3b82f6;color:#fff}.nav{position:fixed;bottom:0;left:0;right:0;background:#1e1440;display:flex;justify-content:space-around;padding:12px 0}.nav div{text-align:center;font-size:12px;cursor:pointer;opacity:.6}.nav .active{opacity:1;color:#ffde59}.page{display:none}.page.active{display:block}</style></head>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#f5f5f7;padding-bottom:20px}.top{background:linear-gradient(135deg,#7b2ff7,#2f7bff);color:#fff;padding:18px;text-align:center}.card{background:#fff;margin:12px;border-radius:16px;padding:14px}.row{padding:12px 0;border-bottom:1px solid #eee;font-size:14px}input{width:100%;padding:12px;border-radius:10px;border:1px solid #eee;margin:7px 0;text-align:center}.btn{padding:10px 14px;border:none;border-radius:10px;font-weight:800;cursor:pointer}.g{background:#22c55e;color:#fff}.r{background:#ef4444;color:#fff}.b{background:#3b82f6;color:#fff}</style></head>
 <body><div class="top"><h1>AZEL - المشرف 👑</h1></div>
-<div class="card" id="loginBox"><h3>دخول</h3><input type="password" id="pass" placeholder="كلمة السر"><button class="btn b" style="width:100%" onclick="login()">دخول</button></div>
-<div id="adminBox" style="display:none">
-<div id="p-home" class="page active">
-<div class="card"><h3>قبول لاعب جديد بالكود</h3><input id="codeIn" placeholder="حط كود اللاعب AZEL-XXXX"><input type="number" id="addBalance" placeholder="رصيد تحولو بعد القبول - مثلا 5000"><button class="btn g" style="width:100%" onclick="approveByCode()">قبول + تحويل رصيد ✅</button><p style="font-size:12px;opacity:.7;margin-top:6px">اللاعب بيبعتلك الكود واتساب، انت بتحطو هون</p></div>
-<div class="card"><h3>تحويل رصيد للاعب مقبول</h3><input id="phoneBal" placeholder="رقم اللاعب"><input type="number" id="amountBal" placeholder="المبلغ"><button class="btn b" style="width:100%" onclick="addBalance()">تحويل رصيد 💰</button></div>
-</div>
-<div id="p-users" class="page"><div class="card"><h3>اللاعبين</h3><div id="usersList"></div></div></div>
-<div id="p-wd" class="page"><div class="card"><h3>طلبات السحب</h3><div id="wdList"></div></div></div>
-</div>
-<div class="nav" id="navBar" style="display:none"><div class="active" onclick="show('home',this)">🏠<br>الرئيسية</div><div onclick="show('users',this)">👥<br>اللاعبين</div><div onclick="show('wd',this)">💰<br>سحب</div></div>
+<div class="card" id="loginBox"><input type="password" id="pass" placeholder="AZEL123"><button class="btn b" style="width:100%" onclick="login()">دخول</button></div>
+<div id="adminBox" style="display:none"><div class="card"><button class="btn b" onclick="load()">تحديث 🔄</button><div id="list" style="margin-top:10px"></div></div></div>
 <script>
-function login(){if(document.getElementById('pass').value=='AZEL123'){document.getElementById('loginBox').style.display='none';document.getElementById('adminBox').style.display='block';document.getElementById('navBar').style.display='flex';render();}else alert('غلط');}
-function show(p,el){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('p-'+p).classList.add('active');document.querySelectorAll('.nav div').forEach(d=>d.classList.remove('active'));el.classList.add('active');}
-function getUsers(){return JSON.parse(localStorage.getItem('azel_users_v3')||'[]');}
-function saveUsers(u){localStorage.setItem('azel_users_v3',JSON.stringify(u));}
-function render(){
- let users=getUsers();
- document.getElementById('usersList').innerHTML=users.map(u=>`<div class="row"><span><b>${u.name}</b> - ${u.phone}<br><small>كود: ${u.code} - رصيد: ${u.balance} - ${u.status=='approved'?'مقبول ✅':'بانتظار ⏳'} - دعوة: ${u.invite||'-'}</small></span><span>${u.status=='pending'?`<button class="btn g" onclick="approvePhone('${u.phone}')">قبول</button>`:''}</span></div>`).join('')||'ما في لاعبين';
- let wd=JSON.parse(localStorage.getItem('azel_wd_v3')||'[]');
- document.getElementById('wdList').innerHTML=wd.map(w=>`<div class="row"><span>${w.phone} - ${w.amount} - كود: ${w.code}</span><span>${w.status=='pending'?`<button class="btn g" onclick="approveWD('${w.code}')">موافقة - سحب</button>`:w.status}</span></div>`).join('')||'ما في طلبات';
+var CLOUD = "https://api.npoint.io/7f3a2b1c9d8e4f5a6b7c8d9e0f1a2b3c";
+function login(){ if(document.getElementById('pass').value=='AZEL123'){ document.getElementById('loginBox').style.display='none'; document.getElementById('adminBox').style.display='block'; load(); } else alert('غلط'); }
+function load(){
+  fetch(CLOUD).then(r=>r.json()).then(data=>{
+    var users = data.users || [];
+    document.getElementById('list').innerHTML = users.map(function(u,i){
+      return '<div class="row"><b>'+u.name+'</b> - '+u.phone+'<br>كلمة السر: <b>'+u.pass+'</b> | رمز السحب: <b>'+u.wcode+'</b> | دعوة: '+(u.invite||'-')+'<br>الحالة: '+(u.status=='approved'?'مقبول ✅':u.status=='rejected'?'مرفوض ❌':'بانتظار ⏳')+' | الرصيد: <b>'+u.balance+'</b><br><br>'+
+      '<button class="btn g" onclick="setStatus('+i+',\'approved\')">موافق ✅</button> '+
+      '<button class="btn r" onclick="setStatus('+i+',\'rejected\')">رفض ❌</button><br><br>'+
+      '<input type="number" id="amt'+i+'" placeholder="المبلغ يلي بدك تحولو"><button class="btn b" style="width:100%" onclick="sendBalance('+i+')">تحويل رصيد 💰</button></div>';
+    }).join('') || 'ما في طلبات - سجل لاعب جديد باللعبة بيطلع هون';
+  }).catch(()=>{ document.getElementById('list').innerHTML='في مشكلة بالنت - كبس تحديث'; });
 }
-function approveByCode(){let code=document.getElementById('codeIn').value.trim(), bal=parseInt(document.getElementById('addBalance').value||'0'); let users=getUsers(); let u=users.find(x=>x.code==code); if(!u){alert('الكود غلط - ما في لاعب بهالكود');return;} u.status='approved'; u.balance+=bal; saveUsers(u); render(); alert('تم قبول '+u.name+' ✅ وحولتلو '+bal); }
-function approvePhone(p){let users=getUsers(); let u=users.find(x=>x.phone==p); u.status='approved'; saveUsers(u); render(); alert('تم القبول');}
-function addBalance(){let ph=document.getElementById('phoneBal').value.trim(), amt=parseInt(document.getElementById('amountBal').value); let users=getUsers(); let u=users.find(x=>x.phone==ph); if(!u){alert('ما في لاعب بهالرقم');return;} u.balance+=amt; saveUsers(u); render(); alert('تم تحويل '+amt+' لـ '+u.name);}
-function approveWD(code){let wd=JSON.parse(localStorage.getItem('azel_wd_v3')||'[]'); let w=wd.find(x=>x.code==code); if(!w) return; w.status='done'; localStorage.setItem('azel_wd_v3',JSON.stringify(wd)); let users=getUsers(); let u=users.find(x=>x.phone==w.phone); if(u){u.balance-=w.amount; if(u.balance<0)u.balance=0; saveUsers(u);} render(); alert('تم السحب ✅ خصمنا '+w.amount+' من '+w.phone+' وبعتلو تم السحب');}
+function saveAll(users){ return fetch(CLOUD,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({users:users})}).then(load); }
+function setStatus(i,s){ fetch(CLOUD).then(r=>r.json()).then(data=>{ var users=data.users||[]; users[i].status=s; saveAll(users); alert(s=='approved'?'تم القبول ✅':'تم الرفض ❌'); }); }
+function sendBalance(i){ var amt=parseInt(document.getElementById('amt'+i).value); if(!amt){alert('حط المبلغ');return;} fetch(CLOUD).then(r=>r.json()).then(data=>{ var users=data.users||[]; users[i].balance=(parseFloat(users[i].balance||0)+amt); saveAll(users); alert('تم تحويل '+amt+' لـ '+users[i].name+' ✅ وصلو فورا'); }); }
 </script></body></html>
