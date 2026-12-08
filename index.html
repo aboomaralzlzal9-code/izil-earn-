@@ -3,158 +3,84 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AZEL</title>
+<title>AZEL - الاستثمار</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f5f5f7;padding-bottom:90px}
-.header{background:linear-gradient(135deg,#7b2ff7,#2f7bff);color:#fff;padding:20px 16px 30px;border-radius:0 0 25px 25px}
-.top{display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:900;font-size:22px;letter-spacing:2px}
-.logo span{color:#ffde59}
-.icons{display:flex;gap:12px;font-size:20px}
-.card{background:#fff;border-radius:20px;padding:16px;margin:-18px 14px 14px;box-shadow:0 4px 20px rgba(0,0,0,.08)}
-.balance-label{font-size:13px;color:#888;text-align:center}
-.balance{font-size:32px;font-weight:900;text-align:center;direction:ltr}
-.balance small{font-size:16px;color:#888}
-.profits{display:flex;gap:10px;margin-top:14px}
-.pbox{flex:1;background:#f8f8ff;border-radius:14px;padding:10px;text-align:center}
-.pbox b{display:block;font-size:16px;direction:ltr}
-.pbox span{font-size:11px;color:#888}
-.level{background:linear-gradient(90deg,#ff9a9e,#a18cd1);color:#fff;border-radius:14px;padding:12px 14px;margin:14px;display:flex;justify-content:space-between;align-items:center}
-.level b{font-size:18px}
-.level small{opacity:.9}
-.date-box{text-align:center;color:#666;font-size:13px;margin:-4px 0 14px;min-height:18px;direction:ltr}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0 14px}
-.item{background:#fff;border-radius:16px;padding:14px 4px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.05);cursor:pointer}
-.item i{font-size:22px;display:block;margin-bottom:6px}
-.item span{font-size:11px}
-.btns{display:flex;gap:10px;padding:14px}
-.btn{flex:1;padding:13px;border-radius:14px;border:none;font-weight:800;font-size:14px;cursor:pointer}
-.btn-purple{background:#7b2ff7;color:#fff}
-.btn-blue{background:#2f7bff;color:#fff}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:99}
-.modal.open{display:flex}
-.sheet{background:#fff;width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:18px}
-.plan{border:1px solid #eee;border-radius:14px;padding:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
-.plan.active{border:2px solid #7b2ff7;background:#f8f0ff}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee}
-.nav div{text-align:center;font-size:11px;color:#888}
-.nav .active{color:#7b2ff7}
+body{background:linear-gradient(180deg,#6a5ae0 0%,#3a8dff 45%,#e8c8ff 100%);min-height:100vh;padding-bottom:90px}
+.top-btns{display:flex;gap:10px;padding:14px}
+.top-btns button{flex:1;background:#fff;border:none;padding:12px;border-radius:10px;font-weight:700;font-size:15px}
+.card{margin:12px 14px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,220,255,.85));border-radius:16px;padding:18px 16px;position:relative;box-shadow:0 4px 15px rgba(0,0,0,.1)}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start}
+.card h2{font-size:22px;font-weight:900}
+.card .price{color:#1db954;font-size:18px;font-weight:800;direction:ltr;text-align:left}
+.per{margin-top:14px;text-align:center}
+.per small{font-size:13px;color:#333}
+.per b{color:#ff9a3d;font-size:16px;display:block;direction:ltr}
+.tasks{margin-top:4px;text-align:center;font-size:13px}
+.tasks b{color:#ff9a3d}
+.join{position:absolute;bottom:16px;left:16px;background:#3aa0ff;color:#fff;border:none;padding:10px 18px;border-radius:20px;font-weight:800;cursor:pointer}
+.badge{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);opacity:.25;font-size:50px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee;z-index:10}
+.nav div{text-align:center;font-size:12px;color:#888}
+.nav .active{color:#7b2ff7;font-weight:800}
 </style>
 </head>
 <body>
 
-<div class="header">
-  <div class="top">
-    <div class="logo">A<span>Z</span>EL</div>
-    <div class="icons">🔔 💬</div>
-  </div>
+<div class="top-btns">
+  <button>انسحاب</button>
+  <button>تعبئة رصيد</button>
 </div>
 
-<div class="card">
-  <div class="balance-label">إجمالي الرصيد (USD)</div>
-  <div class="balance"><span id="balance">0.00</span> <small>USD</small></div>
-  <div class="profits">
-    <div class="pbox"><b id="today">0.00</b><span>ربح اليوم</span></div>
-    <div class="pbox"><b id="yesterday">0.00</b><span>ربح أمس</span></div>
-  </div>
-  <div class="profits">
-    <div class="pbox"><b id="week">0.00</b><span>ربح الأسبوع</span></div>
-    <div class="pbox"><b id="month">0.00</b><span>ربح الشهر</span></div>
-  </div>
-</div>
-
-<div class="level">
-  <div><small>المستوى الحالي</small><br><b id="levelName">— اختر استثمار —</b></div>
-  <div>⭐</div>
-</div>
-
-<!-- هون التاريخ بيضل فاضي حتى يختار استثمار -->
-<div class="date-box" id="dateBox"></div>
-
-<div class="grid">
-  <div class="item"><i>💰</i><span>السجلات المالية</span></div>
-  <div class="item"><i>🏧</i><span>انسحاب</span></div>
-  <div class="item"><i>💳</i><span>تعبئة رصيد</span></div>
-  <div class="item"><i>👤</i><span>معلومات</span></div>
-  <div class="item"><i>👥</i><span>تقارير الفريق</span></div>
-  <div class="item"><i>📄</i><span>البيان اليومي</span></div>
-  <div class="item"><i>📖</i><span>وصف الوظيفة</span></div>
-  <div class="item"><i>🎁</i><span>الجوائز</span></div>
-</div>
-
-<div class="btns">
-  <button class="btn btn-purple" onclick="openModal()">اختر استثمار</button>
-  <button class="btn btn-blue">ابدأ المهمة</button>
-</div>
-
-<div class="modal" id="modal" onclick="if(event.target==this)closeModal()">
-  <div class="sheet">
-    <h3 style="text-align:center;margin-bottom:8px">اختر الاستثمار</h3>
-    <div class="plan" onclick="selectPlan('Trainee',this)"><b>Trainee</b><span>10 USD</span></div>
-    <div class="plan" onclick="selectPlan('H1',this)"><b>H1</b><span>50 USD</span></div>
-    <div class="plan" onclick="selectPlan('H2',this)"><b>H2</b><span>150 USD</span></div>
-    <div class="plan" onclick="selectPlan('H3',this)"><b>H3</b><span>500 USD</span></div>
-    <button class="btn btn-purple" style="width:100%;margin-top:10px" onclick="confirmPlan()">تأكيد</button>
-  </div>
-</div>
+<div id="plans"></div>
 
 <div class="nav">
   <div>🏠<br>مسكن</div>
   <div>📋<br>المهمة</div>
-  <div>📈<br>الاستثمار</div>
+  <div class="active">📈<br>الاستثمار</div>
   <div>💰<br>ربح</div>
-  <div class="active">👤<br>لي</div>
+  <div>👤<br>لي</div>
 </div>
 
 <script>
-// 1 - كل الارقام صفر بالبداية
-let user = JSON.parse(localStorage.getItem('azel_user') || '{}');
-if(!user.registerDate){
-  // اول مرة بيفوت = تاريخ التسجيل اليوم
-  let now = new Date();
-  user.registerDate = now.toISOString();
-  localStorage.setItem('azel_user', JSON.stringify(user));
-}
-let chosen = '';
+let user = JSON.parse(localStorage.getItem('azel_user')||'{}');
+if(!user.registerDate){ user.registerDate = new Date().toISOString(); localStorage.setItem('azel_user', JSON.stringify(user)); }
 
-function formatDate(d){
-  let dd = String(d.getDate()).padStart(2,'0');
-  let mm = String(d.getMonth()+1).padStart(2,'0');
-  let yy = d.getFullYear();
-  return dd+'-'+mm+'-'+yy;
-}
+function fmt(d){ return String(d.getDate()).padStart(2,'0')+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+d.getFullYear(); }
 
-function openModal(){document.getElementById('modal').classList.add('open')}
-function closeModal(){document.getElementById('modal').classList.remove('open')}
+// الفئات - نفس الصورة + الفئات الجديدة يلي طلبتها
+let plans = [
+  {name:'المتدرب', price:'0', per:'60.00', tasks:2},
+  {name:'H1', price:'5000', per:'85.00', tasks:2},
+  {name:'H2', price:'15000', per:'135.00', tasks:3},
+  {name:'H3', price:'36000', per:'240.00', tasks:5},
+  {name:'P4', price:'108000', per:'360.00', tasks:8},
+  {name:'P5', price:'486000', per:'450.00', tasks:16},
+];
 
-function selectPlan(name,el){
-  chosen = name;
-  document.querySelectorAll('.plan').forEach(p=>p.classList.remove('active'));
-  el.classList.add('active');
-}
+let html='';
+plans.forEach(p=>{
+  html+=`
+  <div class="card">
+    <div class="card-top">
+      <div><h2>${p.name}</h2></div>
+      <div class="price">${p.price}</div>
+    </div>
+    <div class="per"><small>لكل طلب</small><b>SYP${p.per}</b></div>
+    <div class="tasks">مهمات يومية: <b>${p.tasks}</b></div>
+    <button class="join" onclick="joinPlan('${p.name}')">نضم الان</button>
+    <div style="height:30px"></div>
+  </div>`;
+});
+document.getElementById('plans').innerHTML = html;
 
-function confirmPlan(){
-  if(!chosen){alert('اختر استثمار اولاً');return;}
-  // 2 - التاريخ حسب تاريخ التسجيل
-  let start = new Date(user.registerDate);
-  let end = new Date(start);
-  end.setFullYear(end.getFullYear()+1);
-
-  document.getElementById('levelName').innerText = chosen;
-  document.getElementById('dateBox').innerText = formatDate(start) + ' ~ ' + formatDate(end);
-
-  localStorage.setItem('azel_plan', chosen);
-  closeModal();
-}
-
-// اذا كان مختار من قبل، اظهره
-let saved = localStorage.getItem('azel_plan');
-if(saved){
+function joinPlan(name){
   let start = new Date(user.registerDate);
   let end = new Date(start); end.setFullYear(end.getFullYear()+1);
-  document.getElementById('levelName').innerText = saved;
-  document.getElementById('dateBox').innerText = formatDate(start) + ' ~ ' + formatDate(end);
+  localStorage.setItem('azel_plan', name);
+  localStorage.setItem('azel_plan_dates', fmt(start)+' ~ '+fmt(end));
+  alert('تم اختيار '+name+'\n'+fmt(start)+' ~ '+fmt(end)+'\nارجع للرئيسية رح يطلعلك H3 والتاريخ');
+  // هون بعدين منربطها مع الرئيسية
 }
 </script>
 </body>
