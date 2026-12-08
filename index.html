@@ -35,15 +35,9 @@ body{background:#f5f5f7;padding-bottom:90px}
 .me-top{background:linear-gradient(135deg,#7b2ff7,#2f7bff);color:#fff;padding:24px 16px 30px;text-align:center}
 .me-card{background:#fff;margin:-18px 14px 14px;border-radius:18px;padding:16px}
 .me-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #eee;font-size:14px}
-/* شرح اللعبة */
 .explain{background:#fff;margin:14px;border-radius:16px;padding:16px}
-.explain h3{color:#7b2ff7;margin:14px 0 8px}
-.explain p{font-size:14px;line-height:1.8;color:#444}
-.explain ul{padding-right:18px;font-size:14px;line-height:1.9;color:#444}
-.lv{border:1px solid #eee;border-radius:14px;padding:12px;margin:10px 0}
-.lv b{font-size:17px}
-.lv table{width:100%;margin-top:8px;font-size:13px;border-collapse:collapse}
-.lv td{padding:6px;border-bottom:1px solid #f0f0f0}.lv td:last-child{font-weight:800;text-align:left;direction:ltr}
+.explain h3{color:#7b2ff7;margin:14px 0 8px}.explain p{font-size:14px;line-height:1.8;color:#444}.explain ul{padding-right:18px;font-size:14px;line-height:1.9;color:#444}
+.lv{border:1px solid #eee;border-radius:14px;padding:12px;margin:10px 0}.lv b{font-size:17px}.lv table{width:100%;margin-top:8px;font-size:13px;border-collapse:collapse}.lv td{padding:6px;border-bottom:1px solid #f0f0f0}.lv td:last-child{font-weight:800;text-align:left;direction:ltr}
 .badge2{display:inline-block;background:#ffe9c7;color:#ff7b00;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:800}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee}.nav div{text-align:center;font-size:12px;color:#888;cursor:pointer}.nav .active{color:#7b2ff7;font-weight:800}
 </style>
@@ -69,59 +63,19 @@ body{background:#f5f5f7;padding-bottom:90px}
   <div class="start-box"><div style="display:flex;justify-content:space-between"><b>البدء</b><b><span id="doneCount">0</span>/<span id="totalCount">0</span></b></div><div class="progress"><div id="prog"></div></div><button class="start-btn" onclick="startTask()">البدء الآن</button></div></div>
 </div></div>
 
-<!-- صفحة الربح + شرح كامل -->
 <div id="profit" class="page">
   <div class="header"><div style="font-size:20px;font-weight:900;text-align:center">أرباحي و شرح اللعبة</div></div>
   <div class="explain">
     <div style="display:flex;gap:10px"><div style="flex:1;background:#f8f8ff;border-radius:12px;padding:12px;text-align:center"><small>ربح اليوم</small><br><b><span id="pToday">0.00</span> SYP</b></div><div style="flex:1;background:#f8f8ff;border-radius:12px;padding:12px;text-align:center"><small>إجمالي الربح</small><br><b><span id="pTotal">0.00</span> SYP</b></div></div>
-
-    <h3>🎮 شو هي لعبة AZEL ؟</h3>
-    <p>لعبة AZEL هي لعبة تقييم كتب وروايات. انت بتختار مستوى استثمار، وكل يوم بيطلعلك عدد مهام حسب مستواك. كل مهمة هي كتاب، بتقرأ اسمو، بتحطلو تقييم من 1 لـ 5 نجوم، وبتاخد مصاري على كل تقييم.</p>
-
-    <h3>📖 كيف بتلعب ؟ خطوة بخطوة</h3>
-    <ul>
-      <li><b>1 - سجل حساب:</b> اول ما تفوت رصيدك 0، والتاريخ فاضي.</li>
-      <li><b>2 - اختر استثمار:</b> روح على صفحة الاستثمار واختار فئة، من المتدرب لـ P5.</li>
-      <li><b>3 - بيطلعلك التاريخ:</b> من يوم تسجيلك لمدة سنة كاملة، مثلا 08-12-2026 ~ 08-12-2027.</li>
-      <li><b>4 - ابدأ المهمة:</b> كبس ابدأ المهمة، بيطلعلك كتب حسب مستواك.</li>
-      <li><b>5 - قيّم:</b> كبس البدء الآن، بيطلعلك كتاب، حط 5 نجوم وكبس موافق.</li>
-      <li><b>6 - اربح:</b> فورا بيزيد رصيدك حسب سعر التقييم تبع فئتك.</li>
-      <li><b>7 - كرر:</b> خلص كل مهام اليوم، وبكرا بيرجعولك مهام جديدة.</li>
-    </ul>
-
-    <h3>⭐ كيف بيتحسب الربح ؟</h3>
-    <p>اذا حطيت 5 نجوم بتاخد 100% من سعر التقييم. اذا حطيت 4 نجوم بتاخد 80%، 3 نجوم 60%، وهيك. لهيك دايما حط 5 نجوم لتاخد اعلى ربح.</p>
-    <p><b>مثال:</b> انت H3، سعر التقييم 240، حطيت 5 نجوم = +240 SYP. خلصت 5 مهام = 1200 SYP باليوم.</p>
-
-    <h3>🏆 كل المستويات من الاول للآخر</h3>
-
-    <div class="lv"><b>1 - المتدرب Trainee</b> <span class="badge2">مجاني - للتجربة</span><table><tr><td>سعر الاشتراك</td><td>0 SYP</td></tr><tr><td>سعر كل تقييم</td><td>60.00 SYP</td></tr><tr><td>مهام يومية</td><td>2</td></tr><tr><td>ربح يومي</td><td>120 SYP</td></tr><tr><td>ربح شهري</td><td>3,600 SYP</td></tr></table><p>مثالي لتجرب اللعبة وتفهمها بدون ما تدفع شي.</p></div>
-
-    <div class="lv"><b>2 - H1</b><table><tr><td>سعر الاشتراك</td><td>5,000 SYP</td></tr><tr><td>سعر كل تقييم</td><td>85.00 SYP</td></tr><tr><td>مهام يومية</td><td>2</td></tr><tr><td>ربح يومي</td><td>170 SYP</td></tr><tr><td>ربح شهري</td><td>5,100 SYP</td></tr></table></div>
-
-    <div class="lv"><b>3 - H2</b><table><tr><td>سعر الاشتراك</td><td>15,000 SYP</td></tr><tr><td>سعر كل تقييم</td><td>135.00 SYP</td></tr><tr><td>مهام يومية</td><td>3</td></tr><tr><td>ربح يومي</td><td>405 SYP</td></tr><tr><td>ربح شهري</td><td>12,150 SYP</td></tr></table></div>
-
-    <div class="lv"><b>4 - H3</b> <span class="badge2">الأكثر طلباً</span><table><tr><td>سعر الاشتراك</td><td>36,000 SYP</td></tr><tr><td>سعر كل تقييم</td><td>240.00 SYP</td></tr><tr><td>مهام يومية</td><td>5</td></tr><tr><td>ربح يومي</td><td>1,200 SYP</td></tr><tr><td>ربح شهري</td><td>36,000 SYP</td></tr></table><p>بشهر واحد بترجع سعر اشتراكك، وباقي السنة ربح.</p></div>
-
-    <div class="lv"><b>5 - P4</b> <span class="badge2">احترافي</span><table><tr><td>سعر الاشتراك</td><td>108,000 SYP</td></tr><tr><td>سعر كل تقييم</td><td>360.00 SYP</td></tr><tr><td>مهام يومية</td><td>8</td></tr><tr><td>ربح يومي</td><td>2,880 SYP</td></tr><tr><td>ربح شهري</td><td>86,400 SYP</td></tr></table></div>
-
-    <div class="lv"><b>6 - P5</b> <span class="badge2">الأعلى ربحاً 👑</span><table><tr><td>سعر الاشتراك</td><td>486,000 SYP</td></tr><tr><td>سعر كل تقييم</td><td>450.00 SYP</td></tr><tr><td>مهام يومية</td><td>16</td></tr><tr><td>ربح يومي</td><td>7,200 SYP</td></tr><tr><td>ربح شهري</td><td>216,000 SYP</td></tr></table><p>اعلى فئة، 16 تقييم باليوم، ربح شهري ضخم.</p></div>
-
-    <h3>📜 قوانين اللعبة</h3>
-    <ul>
-      <li>كل حساب الو سنة كاملة من يوم التسجيل.</li>
-      <li>المهام بتتجدد كل يوم، اذا ما خلصتها اليوم بتروح عليك.</li>
-      <li>لازم تحط تقييم لتاخد الربح، زر الغاء ما بيعطيك شي.</li>
-      <li>فيك تطور مستواك بأي وقت، من H1 لـ P5.</li>
-      <li>السحب متاح من صفحة لي، بعد ما تجمع رصيد.</li>
-    </ul>
-
-    <h3>💡 نصائح لتربح اكتر</h3>
-    <ul>
-      <li>دايما حط 5 نجوم.</li>
-      <li>خلص كل مهام اليوم، لا تترك ولا مهمة.</li>
-      <li>بلش بالمتدرب لتتعلم، بعدين اطلع لـ H3 او P4.</li>
-    </ul>
+    <h3>🎮 شو هي لعبة AZEL ؟</h3><p>لعبة تقييم كتب وروايات. بتختار مستوى، وكل يوم بيطلعلك مهام، كل مهمة كتاب بتحطلو 5 نجوم وبتاخد مصاري.</p>
+    <h3>📖 كيف بتلعب ؟</h3><ul><li>1 - سجل حساب: رصيدك 0</li><li>2 - اختر استثمار من صفحة الاستثمار</li><li>3 - بيطلعلك التاريخ سنة من يوم تسجيلك</li><li>4 - ابدأ المهمة</li><li>5 - قيّم الكتاب 5 نجوم وكبس موافق</li><li>6 - بيزيد رصيدك فورا</li></ul>
+    <h3>🏆 كل المستويات</h3>
+    <div class="lv"><b>1 - المتدرب</b><table><tr><td>سعر الاشتراك</td><td>0 SYP</td></tr><tr><td>لكل تقييم</td><td>60.00 SYP</td></tr><tr><td>مهام يومية</td><td>2</td></tr><tr><td>ربح يومي</td><td>120 SYP</td></tr><tr><td>ربح شهري</td><td>3,600 SYP</td></tr></table></div>
+    <div class="lv"><b>2 - H1</b><table><tr><td>سعر الاشتراك</td><td>5,000 SYP</td></tr><tr><td>لكل تقييم</td><td>85.00 SYP</td></tr><tr><td>مهام يومية</td><td>2</td></tr><tr><td>ربح يومي</td><td>170 SYP</td></tr><tr><td>ربح شهري</td><td>5,100 SYP</td></tr></table></div>
+    <div class="lv"><b>3 - H2</b><table><tr><td>سعر الاشتراك</td><td>15,000 SYP</td></tr><tr><td>لكل تقييم</td><td>135.00 SYP</td></tr><tr><td>مهام يومية</td><td>3</td></tr><tr><td>ربح يومي</td><td>405 SYP</td></tr><tr><td>ربح شهري</td><td>12,150 SYP</td></tr></table></div>
+    <div class="lv"><b>4 - H3</b><table><tr><td>سعر الاشتراك</td><td>36,000 SYP</td></tr><tr><td>لكل تقييم</td><td>240.00 SYP</td></tr><tr><td>مهام يومية</td><td>5</td></tr><tr><td>ربح يومي</td><td>1,200 SYP</td></tr><tr><td>ربح شهري</td><td>36,000 SYP</td></tr></table></div>
+    <div class="lv"><b>5 - P4</b> <span class="badge2">معدل جديد</span><table><tr><td>سعر الاشتراك</td><td>108,000 SYP</td></tr><tr><td>لكل تقييم</td><td>450.00 SYP</td></tr><tr><td>مهام يومية</td><td>8</td></tr><tr><td>ربح يومي</td><td>3,600 SYP</td></tr><tr><td>ربح شهري</td><td>108,000 SYP</td></tr></table></div>
+    <div class="lv"><b>6 - P5</b> <span class="badge2">الأعلى ربحاً 👑</span><table><tr><td>سعر الاشتراك</td><td>486,000 SYP</td></tr><tr><td>لكل تقييم</td><td>1,050.00 SYP</td></tr><tr><td>مهام يومية</td><td>16</td></tr><tr><td>ربح يومي</td><td>16,800 SYP</td></tr><tr><td>ربح شهري</td><td>504,000 SYP</td></tr></table></div>
   </div>
 </div>
 
@@ -151,7 +105,7 @@ let currentStar=0;
 function fmt(d){return String(d.getDate()).padStart(2,'0')+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+d.getFullYear();}
 function show(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(p).classList.add('active');['home','task','invest','profit','me'].forEach(k=>document.getElementById('n-'+k).classList.toggle('active',k==p));window.scrollTo(0,0);updateMoney();}
 function updateMoney(){document.getElementById('balance').innerText=balance.toFixed(2);document.getElementById('todayProfit').innerText=today.toFixed(2);document.getElementById('taskBalance').innerText=balance.toFixed(2);document.getElementById('taskToday').innerText=today.toFixed(2);document.getElementById('meBalance').innerText=balance.toFixed(2);document.getElementById('pToday').innerText=today.toFixed(2);document.getElementById('pTotal').innerText=today.toFixed(2);document.getElementById('meDone').innerText=done;localStorage.setItem('azel_balance',balance);localStorage.setItem('azel_today',today);localStorage.setItem('azel_done',done);}
-let plans=[{name:'المتدرب',price:'0',per:60,tasks:2},{name:'H1',price:'5000',per:85,tasks:2},{name:'H2',price:'15000',per:135,tasks:3},{name:'H3',price:'36000',per:240,tasks:5},{name:'P4',price:'108000',per:360,tasks:8},{name:'P5',price:'486000',per:450,tasks:16},];
+let plans=[{name:'المتدرب',price:'0',per:60,tasks:2},{name:'H1',price:'5000',per:85,tasks:2},{name:'H2',price:'15000',per:135,tasks:3},{name:'H3',price:'36000',per:240,tasks:5},{name:'P4',price:'108000',per:450,tasks:8},{name:'P5',price:'486000',per:1050,tasks:16},];
 let booksData=[{t:'رواية Sempre',img:'https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400'},{t:'رواية Miss You',img:'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400'},{t:'Debbie Macomber',img:'https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=400'},{t:'The Demon Hunt',img:'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=400'},{t:'Cinderella',img:'https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=400'},{t:'The Secret',img:'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=400'},{t:'رواية الحب',img:'https://images.unsplash.com/photo-1524578271613-d550eacf6090?w=400'},{t:'قصة النجاح',img:'https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=400'},];
 document.getElementById('plans').innerHTML = plans.map(p=>`<div class="pcard"><div style="display:flex;justify-content:space-between"><h2>${p.name}</h2><div class="price">${p.price}</div></div><div class="per"><small>لكل طلب</small><b>SYP${p.per.toFixed(2)}</b></div><div class="tasks">مهمات يومية: <b>${p.tasks}</b></div><button class="join" onclick="joinPlan('${p.name}')">نضم الان</button><div style="height:30px"></div></div>`).join('');
 function getPlan(){return plans.find(p=>p.name==localStorage.getItem('azel_plan'));}
