@@ -40,10 +40,38 @@ body{background:#f5f5f7;padding-bottom:90px}
 .lv{border:1px solid #eee;border-radius:14px;padding:12px;margin:10px 0}.lv b{font-size:17px}.lv table{width:100%;margin-top:8px;font-size:13px;border-collapse:collapse}.lv td{padding:6px;border-bottom:1px solid #f0f0f0}.lv td:last-child{font-weight:800;text-align:left;direction:ltr}
 .badge2{display:inline-block;background:#ffe9c7;color:#ff7b00;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:800}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee}.nav div{text-align:center;font-size:12px;color:#888;cursor:pointer}.nav .active{color:#7b2ff7;font-weight:800}
+/* شاشة تسجيل - الخطوة 1 فقط */
+#authPage{background:#f5f5f7;min-height:100vh;padding-bottom:20px}
+.auth-box{background:#fff;border-radius:20px;padding:18px;margin:14px;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.auth-box input{width:100%;padding:13px;border-radius:12px;border:1px solid #eee;margin:7px 0;text-align:center;font-size:15px}
 </style>
 </head>
 <body>
 
+<!-- الخطوة 1: شاشة التسجيل فقط -->
+<div id="authPage">
+  <div class="header"><div class="logo">A<span>Z</span>EL</div></div>
+  <div class="auth-box" id="regBox">
+    <h2 style="text-align:center">📝 تسجيل جديد</h2>
+    <input id="rPhone" placeholder="📱 رقمك">
+    <input id="rName" placeholder="👤 اسمك">
+    <input id="rWithdrawCode" placeholder="🔐 رمز السحب - 4 ارقام">
+    <input type="password" id="rPass" placeholder="🔑 كلمة السر">
+    <input type="password" id="rPass2" placeholder="🔑 تأكيد كلمة السر">
+    <input id="rInvite" placeholder="🎁 رمز الدعوة - اختياري">
+    <button type="button" id="regBtn" class="btn btn-purple" style="width:100%;margin-top:10px">تسجيل 🚀</button>
+    <p style="text-align:center;font-size:13px;margin-top:10px">عندك حساب؟ <a href="#" id="goLogin" style="color:#7b2ff7;font-weight:800">دخول</a></p>
+  </div>
+  <div class="auth-box" id="loginBox" style="display:none">
+    <h2 style="text-align:center">🔑 تسجيل دخول</h2>
+    <input id="lPhone" placeholder="📱 رقمك">
+    <input type="password" id="lPass" placeholder="🔑 كلمة السر">
+    <button type="button" id="loginBtn" class="btn btn-purple" style="width:100%;margin-top:10px">دخول</button>
+    <p style="text-align:center;font-size:13px;margin-top:10px"><a href="#" id="goReg" style="color:#7b2ff7;font-weight:800">تسجيل جديد</a></p>
+  </div>
+</div>
+
+<div id="gameWrap" style="display:none">
 <div id="home" class="page active">
   <div class="header"><div class="logo">A<span>Z</span>EL</div></div>
   <div class="card"><div style="text-align:center;font-size:13px;color:#888">إجمالي الرصيد (USD)</div><div class="balance"><span id="balance">0.00</span> <small>USD</small></div>
@@ -93,8 +121,33 @@ body{background:#f5f5f7;padding-bottom:90px}
   <div id="n-profit" onclick="show('profit')">💰<br>ربح</div>
   <div id="n-me" onclick="show('me')">👤<br>لي</div>
 </div>
+</div>
 
 <script>
+// الخطوة 1 - فقط التسجيل، كود صغير لحالو
+var regBtn = document.getElementById('regBtn');
+if(regBtn){
+  regBtn.onclick = function(){
+    var phone = document.getElementById('rPhone').value;
+    var name = document.getElementById('rName').value;
+    var wcode = document.getElementById('rWithdrawCode').value;
+    var pass = document.getElementById('rPass').value;
+    var pass2 = document.getElementById('rPass2').value;
+    if(!phone || !name || !wcode || !pass){ alert('عبي كل الحقول'); return; }
+    if(pass != pass2){ alert('كلمة السر مو متطابقة'); return; }
+    alert('تم التسجيل ✅ اهلا ' + name);
+    document.getElementById('authPage').style.display='none';
+    document.getElementById('gameWrap').style.display='block';
+    localStorage.setItem('azel_test_user', name);
+  };
+}
+document.getElementById('goLogin').onclick = function(e){ e.preventDefault(); document.getElementById('regBox').style.display='none'; document.getElementById('loginBox').style.display='block'; };
+document.getElementById('goReg').onclick = function(e){ e.preventDefault(); document.getElementById('loginBox').style.display='none'; document.getElementById('regBox').style.display='block'; };
+document.getElementById('loginBtn').onclick = function(){ alert('دخول - رح نكملها بالخطوة الجاية'); document.getElementById('authPage').style.display='none'; document.getElementById('gameWrap').style.display='block'; };
+</script>
+
+<script>
+// كود اللعبة الاصلي - ما لمستو ابدا
 let user = JSON.parse(localStorage.getItem('azel_user')||'{}');
 if(!user.registerDate){user.registerDate=new Date().toISOString();localStorage.setItem('azel_user',JSON.stringify(user));}
 let balance = parseFloat(localStorage.getItem('azel_balance')||'0');
@@ -114,8 +167,4 @@ function startTask(){let p=getPlan();if(!p)return;if(done>=p.tasks){alert('خل�
 function setStar(n){currentStar=n;document.querySelectorAll('#stars span').forEach((s,i)=>{s.classList.toggle('on',i<n);});}
 function closeRate(){document.getElementById('rateModal').classList.remove('open');}
 function confirmRate(){if(currentStar==0){alert('حدد كم نجمة');return;}let p=getPlan();let earn=p.per*(currentStar/5);balance+=earn;today+=earn;done++;updateMoney();closeRate();alert('تم ✅ +'+earn.toFixed(2)+' SYP');goTask();}
-let saved=localStorage.getItem('azel_plan');if(saved){let s=new Date(user.registerDate), e=new Date(s); e.setFullYear(e.getFullYear()+1);document.getElementById('levelName').innerText=saved;document.getElementById('dateBox').innerText=fmt(s)+' ~ '+fmt(e);document.getElementById('mePlan').innerText=saved;document.getElementById('meLevel').innerText=saved;document.getElementById('meDate').innerText=fmt(s)+' ~ '+fmt(e);}
-updateMoney();
-</script>
-</body>
-</html»
+let saved=localStorage.getItem('azel_plan');if(saved){let s=new Date(user.registerDate), e=new Date(s); e.setFullYear(e.getFullYear()+1);document.getElementById('levelName').i
