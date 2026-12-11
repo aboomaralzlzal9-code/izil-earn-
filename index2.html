@@ -4,16 +4,54 @@
 <meta charset="UTF-8">
 <title>AZEL</title>
 </head>
-<body style="font-family:Arial;text-align:center;padding:16px">
+<body style="font-family:Arial;padding:16px;text-align:center">
+<div id="auth">
 <h2 style="color:#7b2ff7">AZEL</h2>
-<input id="p1" placeholder="1 - رقم" style="width:100%;padding:12px;margin:6px 0">
-<input id="p2" type="password" placeholder="2 - كلمة سر" style="width:100%;padding:12px;margin:6px 0">
-<input id="p3" type="password" placeholder="3 - تأكيد" style="width:100%;padding:12px;margin:6px 0">
-<input id="p4" type="password" placeholder="4 - رمز سحب" style="width:100%;padding:12px;margin:6px 0">
-<input id="p5" placeholder="5 - كود دعوة" style="width:100%;padding:12px;margin:6px 0">
+<button onclick="s('r')" style="padding:10px">تسجيل جديد</button>
+<button onclick="s('l')" style="padding:10px">دخول</button>
+<br><br>
+<div id="r">
+<input id="p1" placeholder="1 - رقم" style="width:100%;padding:12px;margin:5px 0">
+<input id="p2" type="password" placeholder="2 - كلمة سر" style="width:100%;padding:12px;margin:5px 0">
+<input id="p3" type="password" placeholder="3 - تأكيد" style="width:100%;padding:12px;margin:5px 0">
+<input id="p4" type="password" placeholder="4 - رمز سحب" style="width:100%;padding:12px;margin:5px 0">
+<input id="p5" placeholder="5 - كود دعوة" style="width:100%;padding:12px;margin:5px 0">
 <button onclick="reg()" style="width:100%;padding:14px;background:#7b2ff7;color:#fff;border:0;border-radius:12px">تسجيل حساب جديد</button>
 <p id="m1"></p>
+</div>
+<div id="l" style="display:none">
+<input id="q1" placeholder="1 - الرقم" style="width:100%;padding:12px;margin:5px 0">
+<input id="q2" type="password" placeholder="2 - كلمة السر" style="width:100%;padding:12px;margin:5px 0">
+<button onclick="log()" style="width:100%;padding:14px;background:#2f7bff;color:#fff;border:0;border-radius:12px">دخول</button>
+<p id="m2"></p>
+</div>
+</div>
+<div id="game" style="display:none">
+<h2>اهلا فيك</h2>
+<p>رصيدك: <b id="bal">0</b> SYP</p>
+<p>المستوى: <b id="lv">—</b></p>
+<button onclick="join()" style="padding:12px;background:#7b2ff7;color:#fff;border:0;border-radius:10px">اختر استثمار - المتدرب</button>
+<br><br>
+<button onclick="doTask()" style="padding:12px;background:#2f7bff;color:#fff;border:0;border-radius:10px">ابدأ المهمة +60</button>
+<br><br>
+<button onclick="out()" style="padding:10px;background:#ff4444;color:#fff;border:0;border-radius:10px">خروج</button>
+</div>
 <script>
+var bal=0,me=null;
+function s(t){
+if(t=='r'){
+document.getElementById('r').style.display='block';
+document.getElementById('l').style.display='none';
+}else{
+document.getElementById('r').style.display='none';
+document.getElementById('l').style.display='block';
+}
+}
+function getU(){
+var x=localStorage.getItem('u');
+if(!x){return [];}
+return JSON.parse(x);
+}
 function reg(){
 var a=document.getElementById('p1').value.trim();
 var b=document.getElementById('p2').value.trim();
@@ -24,7 +62,54 @@ if(!a){m.innerText='حط رقمك';return;}
 if(b.length<4){m.innerText='كلمة السر قصيرة';return;}
 if(b!=c){m.innerText='مو متطابقة';return;}
 if(d.length<4){m.innerText='رمز السحب اقل شي 4';return;}
-alert('تم التسجيل - '+a);
+var u=getU();
+for(var i=0;i<u.length;i++){
+if(u[i].a==a){m.innerText='هاد الرقم مسجل قبل';return;}
+}
+u.push({a:a,b:b,d:d,bal:0});
+localStorage.setItem('u',JSON.stringify(u));
+me={a:a,b:b,d:d,bal:0};
+localStorage.setItem('me',a);
+open();
+}
+function log(){
+var a=document.getElementById('q1').value.trim();
+var b=document.getElementById('q2').value.trim();
+var m=document.getElementById('m2');
+var u=getU();
+var f=null;
+for(var i=0;i<u.length;i++){
+if(u[i].a==a&&u[i].b==b){f=u[i];}
+}
+if(!f){m.innerText='رقم او كلمة سر غلط';return;}
+me=f;bal=f.bal||0;
+localStorage.setItem('me',a);
+open();
+}
+function open(){
+document.getElementById('auth').style.display='none';
+document.getElementById('game').style.display='block';
+document.getElementById('bal').innerText=bal;
+}
+function join(){
+document.getElementById('lv').innerText='المتدرب';
+alert('تم اختيار المتدرب');
+}
+function doTask(){
+bal+=60;
+document.getElementById('bal').innerText=bal;
+alert('تم +60');
+}
+function out(){
+localStorage.removeItem('me');
+location.reload();
+}
+var sp=localStorage.getItem('me');
+if(sp){
+var u=getU();
+for(var i=0;i<u.length;i++){
+if(u[i].a==sp){me=u[i];bal=me.bal||0;open();}
+}
 }
 </script>
 </body>
