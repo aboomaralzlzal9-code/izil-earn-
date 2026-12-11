@@ -40,6 +40,9 @@ body{background:#f5f5f7;padding-bottom:90px}
 .lv{border:1px solid #eee;border-radius:14px;padding:12px;margin:10px 0}.lv b{font-size:17px}.lv table{width:100%;margin-top:8px;font-size:13px;border-collapse:collapse}.lv td{padding:6px;border-bottom:1px solid #f0f0f0}.lv td:last-child{font-weight:800;text-align:left;direction:ltr}
 .badge2{display:inline-block;background:#ffe9c7;color:#ff7b00;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:800}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee}.nav div{text-align:center;font-size:12px;color:#888;cursor:pointer}.nav .active{color:#7b2ff7;font-weight:800}
+.pay-input{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ddd;font-size:16px}
+.pay-select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ddd;font-size:15px}
+.history-item{background:#f8f8ff;border-radius:12px;padding:12px;margin:8px 0;display:flex;justify-content:space-between;font-size:13px}
 </style>
 </head>
 <body>
@@ -50,11 +53,20 @@ body{background:#f5f5f7;padding-bottom:90px}
   <div class="profits"><div class="pbox"><b id="todayProfit">0.00</b><span>ربح اليوم</span></div><div class="pbox"><b>0.00</b><span>ربح أمس</span></div></div>
   <div class="profits"><div class="pbox"><b>0.00</b><span>ربح الأسبوع</span></div><div class="pbox"><b>0.00</b><span>ربح الشهر</span></div></div></div>
   <div class="level"><div><small>المستوى الحالي</small><br><b id="levelName">— اختر استثمار —</b></div><div>⭐</div></div><div class="date-box" id="dateBox"></div>
-  <div class="grid"><div class="item"><i>💰</i><span>السجلات المالية</span></div><div class="item"><i>🏧</i><span>انسحاب</span></div><div class="item"><i>💳</i><span>تعبئة رصيد</span></div><div class="item"><i>👤</i><span>معلومات</span></div><div class="item"><i>👥</i><span>تقارير الفريق</span></div><div class="item"><i>📄</i><span>البيان اليومي</span></div><div class="item"><i>📖</i><span>وصف الوظيفة</span></div><div class="item"><i>🎁</i><span>الجوائز</span></div></div>
+  <div class="grid">
+    <div class="item" onclick="show('me')"><i>💰</i><span>السجلات المالية</span></div>
+    <div class="item" onclick="openWithdraw()"><i>🏧</i><span>انسحاب</span></div>
+    <div class="item" onclick="openTopup()"><i>💳</i><span>تعبئة رصيد</span></div>
+    <div class="item" onclick="show('me')"><i>👤</i><span>معلومات</span></div>
+    <div class="item"><i>👥</i><span>تقارير الفريق</span></div>
+    <div class="item"><i>📄</i><span>البيان اليومي</span></div>
+    <div class="item" onclick="show('profit')"><i>📖</i><span>وصف الوظيفة</span></div>
+    <div class="item"><i>🎁</i><span>الجوائز</span></div>
+  </div>
   <div class="btns"><button class="btn btn-purple" onclick="show('invest')">اختر استثمار</button><button class="btn btn-blue" onclick="goTask()">ابدأ المهمة</button></div>
 </div>
 
-<div id="invest" class="page"><div class="inv-bg"><div class="top-btns"><button>انسحاب</button><button>تعبئة رصيد</button></div><div id="plans"></div></div></div>
+<div id="invest" class="page"><div class="inv-bg"><div class="top-btns"><button onclick="openWithdraw()">انسحاب</button><button onclick="openTopup()">تعبئة رصيد</button></div><div id="plans"></div></div></div>
 
 <div id="task" class="page"><div class="task-bg">
   <div id="taskNoPlan" style="background:#fff;padding:20px;border-radius:14px;text-align:center">اختر استثمار اولاً<br><br><button class="btn btn-purple" onclick="show('invest')">اختر استثمار</button></div>
@@ -80,11 +92,34 @@ body{background:#f5f5f7;padding-bottom:90px}
 
 <div id="me" class="page">
   <div class="me-top"><div style="font-size:50px">👤</div><div style="font-size:18px;font-weight:900">مستخدم AZEL</div><div style="opacity:.8;font-size:13px" id="mePlan">— اختر استثمار —</div></div>
-  <div class="me-card"><div style="text-align:center;color:#888;font-size:13px">إجمالي الرصيد</div><div style="text-align:center;font-size:28px;font-weight:900;direction:ltr"><span id="meBalance">0.00</span> SYP</div><div class="btns"><button class="btn btn-purple">تعبئة رصيد</button><button class="btn btn-blue">انسحاب</button></div>
+  <div class="me-card"><div style="text-align:center;color:#888;font-size:13px">إجمالي الرصيد</div><div style="text-align:center;font-size:28px;font-weight:900;direction:ltr"><span id="meBalance">0.00</span> SYP</div><div class="btns"><button class="btn btn-purple" onclick="openTopup()">تعبئة رصيد</button><button class="btn btn-blue" onclick="openWithdraw()">انسحاب</button></div>
   <div class="me-row"><span>المستوى</span><b id="meLevel">—</b></div><div class="me-row"><span>تاريخ الاشتراك</span><b id="meDate">—</b></div><div class="me-row"><span>المهام المنجزة اليوم</span><b id="meDone">0</b></div></div>
+  <div class="explain" style="margin-top:0"><h3>💰 السجلات المالية</h3><div id="historyList"><p style="color:#888;font-size:13px">لسا ما في طلبات</p></div></div>
 </div>
 
 <div class="modal" id="rateModal"><div class="sheet"><img id="rateImg"><h3 id="rateTitle">كتاب</h3><p style="color:#888;font-size:13px">قيّم الكتاب من 1 الى 5 نجوم</p><div class="stars" id="stars"><span onclick="setStar(1)">★</span><span onclick="setStar(2)">★</span><span onclick="setStar(3)">★</span><span onclick="setStar(4)">★</span><span onclick="setStar(5)">★</span></div><div class="mbtns"><button class="cancel" onclick="closeRate()">الغاء</button><button class="ok" onclick="confirmRate()">موافق</button></div></div></div>
+
+<!-- تعبئة رصيد -->
+<div class="modal" id="topupModal"><div class="sheet">
+  <h3>💳 تعبئة رصيد</h3>
+  <p style="color:#888;font-size:13px;margin:8px 0">رصيدك الحالي: <b><span id="topupBal">0</span> SYP</b></p>
+  <select id="topupMethod" class="pay-select"><option>شام كاش</option><option>سيريتيل كاش</option><option>MTN كاش</option><option>حوالة</option></select>
+  <input id="topupAmount" type="number" class="pay-input" placeholder="المبلغ - مثال 5000">
+  <input id="topupWallet" class="pay-input" placeholder="رقم محفظتك يلي حولت منو">
+  <input id="topupCode" class="pay-input" placeholder="رقم العملية / الاشعار (اختياري)">
+  <div class="mbtns"><button class="cancel" onclick="closeModal('topupModal')">الغاء</button><button class="ok" onclick="submitTopup()">ارسال الطلب</button></div>
+  <p style="font-size:12px;color:#888;margin-top:10px">بعد التحويل ابعت الطلب، وبينضاف الرصيد بعد التأكد. هاد للتجربة، مو تحويل حقيقي.</p>
+</div></div>
+
+<!-- انسحاب -->
+<div class="modal" id="withdrawModal"><div class="sheet">
+  <h3>🏧 طلب انسحاب</h3>
+  <p style="color:#888;font-size:13px;margin:8px 0">رصيدك المتاح: <b><span id="withdrawBal">0</span> SYP</b><br>اقل سحب: 1000 SYP</p>
+  <select id="withdrawMethod" class="pay-select"><option>شام كاش</option><option>سيريتيل كاش</option><option>MTN كاش</option></select>
+  <input id="withdrawAmount" type="number" class="pay-input" placeholder="المبلغ يلي بدك تسحبو">
+  <input id="withdrawWallet" class="pay-input" placeholder="رقم محفظتك يلي بدك يوصلك عليها">
+  <div class="mbtns"><button class="cancel" onclick="closeModal('withdrawModal')">الغاء</button><button class="ok" onclick="submitWithdraw()">تأكيد السحب</button></div>
+</div></div>
 
 <div class="nav">
   <div id="n-home" class="active" onclick="show('home')">🏠<br>مسكن</div>
@@ -102,7 +137,7 @@ let today = parseFloat(localStorage.getItem('azel_today')||'0');
 let done = parseInt(localStorage.getItem('azel_done')||'0');
 let currentStar=0;
 function fmt(d){return String(d.getDate()).padStart(2,'0')+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+d.getFullYear();}
-function show(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(p).classList.add('active');['home','task','invest','profit','me'].forEach(k=>document.getElementById('n-'+k).classList.toggle('active',k==p));window.scrollTo(0,0);updateMoney();}
+function show(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(p).classList.add('active');['home','task','invest','profit','me'].forEach(k=>document.getElementById('n-'+k).classList.toggle('active',k==p));window.scrollTo(0,0);updateMoney();renderHistory();}
 function updateMoney(){document.getElementById('balance').innerText=balance.toFixed(2);document.getElementById('todayProfit').innerText=today.toFixed(2);document.getElementById('taskBalance').innerText=balance.toFixed(2);document.getElementById('taskToday').innerText=today.toFixed(2);document.getElementById('meBalance').innerText=balance.toFixed(2);document.getElementById('pToday').innerText=today.toFixed(2);document.getElementById('pTotal').innerText=today.toFixed(2);document.getElementById('meDone').innerText=done;localStorage.setItem('azel_balance',balance);localStorage.setItem('azel_today',today);localStorage.setItem('azel_done',done);}
 let plans=[{name:'المتدرب',price:'0',per:60,tasks:2},{name:'H1',price:'5000',per:85,tasks:2},{name:'H2',price:'15000',per:135,tasks:3},{name:'H3',price:'36000',per:240,tasks:5},{name:'P4',price:'108000',per:450,tasks:8},{name:'P5',price:'486000',per:1000,tasks:16},];
 let booksData=[{t:'رواية Sempre',img:'https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400'},{t:'رواية Miss You',img:'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400'},{t:'Debbie Macomber',img:'https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=400'},{t:'The Demon Hunt',img:'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=400'},{t:'Cinderella',img:'https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=400'},{t:'The Secret',img:'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=400'},{t:'رواية الحب',img:'https://images.unsplash.com/photo-1524578271613-d550eacf6090?w=400'},{t:'قصة النجاح',img:'https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=400'},];
@@ -115,7 +150,8 @@ function setStar(n){currentStar=n;document.querySelectorAll('#stars span').forEa
 function closeRate(){document.getElementById('rateModal').classList.remove('open');}
 function confirmRate(){if(currentStar==0){alert('حدد كم نجمة');return;}let p=getPlan();let earn=p.per*(currentStar/5);balance+=earn;today+=earn;done++;updateMoney();closeRate();alert('تم ✅ +'+earn.toFixed(2)+' SYP');goTask();}
 let saved=localStorage.getItem('azel_plan');if(saved){let s=new Date(user.registerDate), e=new Date(s); e.setFullYear(e.getFullYear()+1);document.getElementById('levelName').innerText=saved;document.getElementById('dateBox').innerText=fmt(s)+' ~ '+fmt(e);document.getElementById('mePlan').innerText=saved;document.getElementById('meLevel').innerText=saved;document.getElementById('meDate').innerText=fmt(s)+' ~ '+fmt(e);}
-updateMoney();
-</script>
-</body>
-</html>
+
+// --- تعبئة و انسحاب ---
+function getHistory(){ return JSON.parse(localStorage.getItem('azel_history')||'[]'); }
+function saveHistory(h){ localStorage.setItem('azel_history', JSON.stringify(h)); }
+function renderHistory(){ let h=getHistory(); let el=document.getElementById('historyList'); if(!el) return; if(!h.length){ el.innerHTML='<p style="color:#888;font-size:13px">لسا ما في طلبات</p>'; return; } el.innerHTML = h.slice().reverse().map(x=>`<div class="history-item"><
