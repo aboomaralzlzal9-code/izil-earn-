@@ -3,11 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <title>AZEL</title>
-  <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body style="font-family:Arial;padding:16px;text-align:center">
 <div id="auth">
-<h2 style="color:#7b2ff7">AZEL</h2>
+<div class="header">
+<div class="logo">AZEL <span>✦</span></div>
+<p>اهلا فيك - سجل وبلش تربح</p>
+</div>
+<div class="card">
 <button onclick="s('r')" style="padding:10px">تسجيل جديد</button>
 <button onclick="s('l')" style="padding:10px">دخول</button>
 <br><br>
@@ -27,15 +31,41 @@
 <p id="m2"></p>
 </div>
 </div>
+</div>
 <div id="game" style="display:none">
-<h2>اهلا فيك</h2>
-<p>رصيدك: <b id="bal">0</b> SYP</p>
-<p>المستوى: <b id="lv">—</b></p>
-<button onclick="join()" style="padding:12px;background:#7b2ff7;color:#fff;border:0;border-radius:10px">اختر استثمار - المتدرب</button>
-<br><br>
+<div class="header">
+<div class="logo">AZEL <span>✦</span></div>
+<p>اهلا فيك</p>
+</div>
+<div class="card">
+<div class="bal"><span id="bal">0</span> SYP</div>
+<p style="text-align:center;color:#888">رصيدك الحالي</p>
+</div>
+<div class="level">
+<span>المستوى الحالي</span>
+<b id="lv">—</b>
+</div>
+<div class="card">
+<div class="lv">
+<b>1 - المتدرب</b><br>
+<span>50,000 SYP - ربح 300 / يوم</span><br><br>
+<button onclick="join()" style="padding:10px;background:#7b2ff7;color:#fff;border:0;border-radius:10px">اختر المتدرب</button>
+</div>
+<div class="lv">
+<b>2 - المبتدئ</b><br>
+<span>150,000 SYP - ربح 1,200 / يوم</span><br><br>
+<button onclick="join2()" style="padding:10px;background:#2f7bff;color:#fff;border:0;border-radius:10px">اختر المبتدئ</button>
+</div>
+<div class="lv">
+<b>3 - المحترف</b><br>
+<span>500,000 SYP - ربح 5,000 / يوم</span><br><br>
+<button onclick="join3()" style="padding:10px;background:#ff7b00;color:#fff;border:0;border-radius:10px">اختر المحترف</button>
+</div>
+<br>
 <button onclick="doTask()" style="padding:12px;background:#2f7bff;color:#fff;border:0;border-radius:10px">ابدأ المهمة +60</button>
 <br><br>
 <button onclick="out()" style="padding:10px;background:#ff4444;color:#fff;border:0;border-radius:10px">خروج</button>
+</div>
 </div>
 <script>
 var bal=0,me=null;
@@ -95,6 +125,14 @@ document.getElementById('bal').innerText=bal;
 function join(){
 document.getElementById('lv').innerText='المتدرب';
 alert('تم اختيار المتدرب');
+}
+function join2(){
+document.getElementById('lv').innerText='المبتدئ';
+alert('تم اختيار المبتدئ');
+}
+function join3(){
+document.getElementById('lv').innerText='المحترف';
+alert('تم اختيار المحترف');
 }
 function doTask(){
 bal+=60;
