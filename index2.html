@@ -1,1 +1,31 @@
-<button onclick="alert('كبست شغال')" style="padding:30px">كبسني</button>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>AZEL</title>
+</head>
+<body style="font-family:Arial;text-align:center;padding:16px">
+<h2 style="color:#7b2ff7">AZEL</h2>
+<input id="p1" placeholder="1 - رقم" style="width:100%;padding:12px;margin:6px 0">
+<input id="p2" type="password" placeholder="2 - كلمة سر" style="width:100%;padding:12px;margin:6px 0">
+<input id="p3" type="password" placeholder="3 - تأكيد" style="width:100%;padding:12px;margin:6px 0">
+<input id="p4" type="password" placeholder="4 - رمز سحب" style="width:100%;padding:12px;margin:6px 0">
+<input id="p5" placeholder="5 - كود دعوة" style="width:100%;padding:12px;margin:6px 0">
+<button onclick="reg()" style="width:100%;padding:14px;background:#7b2ff7;color:#fff;border:0;border-radius:12px">تسجيل حساب جديد</button>
+<p id="m1"></p>
+<script>
+function reg(){
+var a=document.getElementById('p1').value.trim();
+var b=document.getElementById('p2').value.trim();
+var c=document.getElementById('p3').value.trim();
+var d=document.getElementById('p4').value.trim();
+var m=document.getElementById('m1');
+if(!a){m.innerText='حط رقمك';return;}
+if(b.length<4){m.innerText='كلمة السر قصيرة';return;}
+if(b!=c){m.innerText='مو متطابقة';return;}
+if(d.length<4){m.innerText='رمز السحب اقل شي 4';return;}
+alert('تم التسجيل - '+a);
+}
+</script>
+</body>
+</html>
