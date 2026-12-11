@@ -2,302 +2,435 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<title>AZEL</title>
+</head>
+<body>
+<button onclick="alert('كبست شغال')" style="padding:30px">كبسني</button>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AZEL</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f5f5f7;padding-bottom:90px}
-.page{display:none}.page.active{display:block}
-.header{background:linear-gradient(135deg,#7b2ff7,#2f7bff);color:#fff;padding:20px 16px 30px;border-radius:0 0 25px 25px}
-.logo{font-weight:900;font-size:22px}.logo span{color:#ffde59}
-.card{background:#fff;border-radius:20px;padding:16px;margin:-18px 14px 14px;box-shadow:0 4px 20px rgba(0,0,0,.08)}
-.balance{font-size:32px;font-weight:900;text-align:center;direction:ltr}
-.profits{display:flex;gap:10px;margin-top:14px}.pbox{flex:1;background:#f8f8ff;border-radius:14px;padding:10px;text-align:center}.pbox b{display:block;direction:ltr}.pbox span{font-size:11px;color:#888}
-.level{background:linear-gradient(90deg,#ff9a9e,#a18cd1);color:#fff;border-radius:14px;padding:12px 14px;margin:14px;display:flex;justify-content:space-between}
-.date-box{text-align:center;color:#666;font-size:13px;min-height:18px;direction:ltr;margin:-4px 0 14px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0 14px}.item{background:#fff;border-radius:16px;padding:14px 4px;text-align:center}.item i{font-size:22px;display:block}.item span{font-size:11px}
-.btns{display:flex;gap:10px;padding:14px}.btn{flex:1;padding:13px;border-radius:14px;border:none;font-weight:800;cursor:pointer}.btn-purple{background:#7b2ff7;color:#fff}.btn-blue{background:#2f7bff;color:#fff}
-.inv-bg{background:linear-gradient(180deg,#6a5ae0 0%,#3a8dff 45%,#e8c8ff 100%);min-height:100vh;padding:14px 0 90px}
-.top-btns{display:flex;gap:10px;padding:0 14px 10px}.top-btns button{flex:1;background:#fff;border:none;padding:12px;border-radius:10px;font-weight:700}
-.pcard{margin:12px 14px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,220,255,.85));border-radius:16px;padding:18px;position:relative}
-.pcard h2{font-size:22px}.price{color:#1db954;font-weight:800;direction:ltr;text-align:left}.per{text-align:center;margin-top:14px}.per b{color:#ff9a3d;display:block;direction:ltr}.tasks{text-align:center}.tasks b{color:#ff9a3d}
-.join{position:absolute;bottom:16px;left:16px;background:#3aa0ff;color:#fff;border:none;padding:10px 18px;border-radius:20px;font-weight:800}
-.task-bg{background:linear-gradient(180deg,#6a5ae0,#a18cd1 60%,#e8c8ff);min-height:100vh;padding:14px}
-.book-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.book{background:#fff;border-radius:10px;overflow:hidden;text-align:center;padding-bottom:8px}.book img{width:100%;height:110px;object-fit:cover}.book b{font-size:12px;display:block;margin:4px}.book small{color:#888;font-size:11px}
-.stat{display:flex;gap:10px;margin:12px 0}.stat div{flex:1;background:#fff;border-radius:12px;padding:12px;text-align:center}.stat b{display:block;direction:ltr}
-.start-box{background:#fff;border-radius:14px;padding:14px;margin-top:12px}.progress{height:8px;background:#eee;border-radius:10px;overflow:hidden;margin:8px 0}.progress div{height:100%;background:#2f7bff;width:0%}
-.start-btn{width:100%;background:#5ab0ff;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:800;font-size:16px;margin-top:8px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:99;padding:20px}.modal.open{display:flex}
-.sheet{background:#fff;width:100%;max-width:380px;border-radius:18px;padding:18px;text-align:center}.sheet img{width:100%;height:220px;object-fit:cover;border-radius:12px}
-.stars{font-size:36px;margin:12px 0}.stars span{color:#ddd}.stars span.on{color:#ffb400}
-.mbtns{display:flex;gap:10px}.mbtns button{flex:1;padding:12px;border:none;border-radius:10px;font-weight:800}.ok{background:#2f7bff;color:#fff}.cancel{background:#eee}
-.me-top{background:linear-gradient(135deg,#7b2ff7,#2f7bff);color:#fff;padding:24px 16px 30px;text-align:center}
-.me-card{background:#fff;margin:-18px 14px 14px;border-radius:18px;padding:16px}
-.me-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #eee;font-size:14px}
-.explain{background:#fff;margin:14px;border-radius:16px;padding:16px}
-.explain h3{color:#7b2ff7;margin:14px 0 8px}.explain p{font-size:14px;line-height:1.8;color:#444}
-.lv{border:1px solid #eee;border-radius:14px;padding:12px;margin:10px 0}.lv b{font-size:17px}.lv table{width:100%;margin-top:8px;font-size:13px;border-collapse:collapse}.lv td{padding:6px;border-bottom:1px solid #f0f0f0}.lv td:last-child{font-weight:800;text-align:left;direction:ltr}
-.badge2{display:inline-block;background:#ffe9c7;color:#ff7b00;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:800}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee}.nav div{text-align:center;font-size:12px;color:#888;cursor:pointer}.nav .active{color:#7b2ff7;font-weight:800}
-.pay-input{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ddd;font-size:16px}
-.pay-select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ddd;font-size:15px}
-.auth-input{width:100%;padding:13px;margin:6px 0;border-radius:12px;border:1px solid #ddd;font-size:16px}
-.tab-btn{flex:1;padding:12px;border:0;border-radius:10px;font-weight:800}
+body{font-family:Arial;text-align:center;padding:16px}
+input{width:100%;padding:13px;margin:6px 0;border-radius:12px;border:1px solid #ddd;font-size:16px}
+button{width:100%;padding:14px;border:0;border-radius:12px;font-weight:800;font-size:17px;color:#fff;background:#7b2ff7}
+.t{width:48%;padding:12px;border:0;border-radius:10px;font-weight:800}
 </style>
 </head>
 <body>
+<h2 style="color:#7b2ff7">AZEL</h2>
+<div style="display:flex;gap:8px">
+<button class="t" id="b1" onclick="s('r')">تسجيل جديد</button>
+<button class="t" id="b2" onclick="s('l')" style="background:#eee;color:#000">دخول</button>
+</div>
+<br>
+<div id="r">
+<input id="p1" placeholder="1 - رقم الهاتف">
+<input id="p2" type="password" placeholder="2 - كلمة السر">
+<input id="p3" type="password" placeholder="3 - تأكيد كلمة السر">
+<input id="p4" type="password" placeholder="4 - رمز السحب - 4 ارقام">
+<input id="p5" placeholder="5 - كود الدعوة - اختياري">
+<button onclick="reg()">تسجيل حساب جديد</button>
+<p id="m1"></p>
+</div>
+<div id="l" style="display:none">
+<input id="q1" placeholder="1 - الرقم">
+<input id="q2" type="password" placeholder="2 - كلمة السر">
+<button onclick="log()" style="background:#2f7bff">دخول</button>
+<p id="m2"></p>
+</div>
+<script>
+function s(t){
+if(t=='r'){
+document.getElementById('r').style.display='block';
+document.getElementById('l').style.display='none';
+}else{
+document.getElementById('r').style.display='none';
+document.getElementById('l').style.display='block';
+}
+}
+function getU(){
+var x=localStorage.getItem('u');
+if(!x){return [];}
+return JSON.parse(x);
+}
+function reg(){
+var a=document.getElementById('p1').value.trim();
+var b=document.getElementById('p2').value.trim();
+var c=document.getElementById('p3').value.trim();
+var d=document.getElementById('p4').value.trim();
+var e=document.getElementById('p5').value.trim();
+var m=document.getElementById('m1');
+if(!a){m.innerText='حط رقمك';return;}
+if(b.length<4){m.innerText='كلمة السر قصيرة';return;}
+if(b!=c){m.innerText='كلمة السر مو متطابقة';return;}
+if(d.length<4){m.innerText='رمز السحب اقل شي 4';return;}
+var u=getU();
+for(var i=0;i<u.length;i++){
+if(u[i].a==a){m.innerText='هاد الرقم مسجل قبل';return;}
+}
+u.push({a:a,b:b,d:d,e:e});
+localStorage.setItem('u',JSON.stringify(u));
+alert('تم التسجيل - '+a);
+}
+function log(){
+var a=document.getElementById('q1').value.trim();
+var b=document.getElementById('q2').value.trim();
+var m=document.getElementById('m2');
+var u=getU();
+var f=null;
+for(var i=0;i<u.length;i++){
+if(u[i].a==a&&u[i].b==b){f=u[i];}
+}
+if(!f){m.innerText='رقم او كلمة سر غلط';return;}
+alert('اهلا فيك - '+a);
+}
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AZEL</title>
+<style>
+body{font-family:Arial;padding-bottom:90px;margin:0;background:#f5f5f7}
+input,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ddd;font-size:15px}
+button{padding:13px;border:0;border-radius:12px;font-weight:800;cursor:pointer}
+.card{background:#fff;border-radius:16px;padding:14px;margin:10px}
+.bal{font-size:28px;font-weight:900;text-align:center}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 10px}
+.it{background:#fff;border-radius:12px;padding:12px 2px;text-align:center;font-size:11px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee}
+.nav div{text-align:center;font-size:12px;color:#888}
+.nav .a{color:#7b2ff7;font-weight:800}
+.page{display:none}.page.on{display:block}
+.pc{background:#fff;border-radius:14px;padding:14px;margin:10px}
+.bk{background:#fff;border-radius:10px;padding:8px;text-align:center}
+.md{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:99}
+.md.o{display:flex}.sh{background:#fff;width:100%;max-width:360px;border-radius:16px;padding:16px;text-align:center}
+</style>
+</head>
+<body>
+<div id="auth" style="padding:16px;text-align:center">
+<h2 style="color:#7b2ff7">AZEL</h2>
+<div style="display:flex;gap:8px">
+<button style="flex:1" onclick="s('r')">تسجيل جديد</button>
+<button style="flex:1;background:#eee;color:#000" onclick="s('l')">دخول</button>
+</div><br>
+<div id="r">
+<input id="p1" placeholder="1 - رقم الهاتف">
+<input id="p2" type="password" placeholder="2 - كلمة السر">
+<input id="p3" type="password" placeholder="3 - تأكيد كلمة السر">
+<input id="p4" type="password" placeholder="4 - رمز السحب - 4 ارقام">
+<input id="p5" placeholder="5 - كود الدعوة - اختياري">
+<button style="width:100%;background:#7b2ff7;color:#fff" onclick="reg()">تسجيل حساب جديد</button>
+<p id="m1"></p>
+</div>
+<div id="l" style="display:none">
+<input id="q1" placeholder="1 - الرقم">
+<input id="q2" type="password" placeholder="2 - كلمة السر">
+<button style="width:100%;background:#2f7bff;color:#fff" onclick="log()">دخول</button>
+<p id="m2"></p>
+</div>
+</div>
 
-<div id="authPage" style="padding:16px">
-<div style="text-align:center;padding:18px 0">
-<div style="font-size:34px;font-weight:900;color:#7b2ff7">A<span style="color:#2f7bff">Z</span>EL</div>
-<div style="color:#888;margin-top:6px">سجل واربح من تقييم الكتب</div>
+<div id="game" style="display:none">
+<div id="home" class="page on">
+<div style="background:linear-gradient(135deg,#7b2ff7,#2f7bff);color:#fff;padding:18px;border-radius:0 0 20px 20px">AZEL</div>
+<div class="card"><div style="text-align:center;color:#888;font-size:13px">إجمالي الرصيد</div>
+<div class="bal"><span id="bal">0.00</span> SYP</div>
+<div style="text-align:center;color:#888">ربح اليوم: <b id="tod">0.00</b></div></div>
+<div class="card">المستوى: <b id="lv">— اختر استثمار —</b></div>
+<div class="g">
+<div class="it" onclick="show('me')">💰<br>السجلات</div>
+<div class="it" onclick="openW()">🏧<br>انسحاب</div>
+<div class="it" onclick="openT()">💳<br>تعبئة</div>
+<div class="it" onclick="show('me')">👤<br>معلومات</div>
+<div class="it" onclick="show('inv')">📈<br>الاستثمار</div>
+<div class="it" onclick="goTask()">📋<br>المهمة</div>
+<div class="it" onclick="show('pro')">📖<br>اللعبة</div>
+<div class="it">🎁<br>الجوائز</div>
 </div>
-<div style="display:flex;gap:8px;margin-bottom:12px">
-<button id="tabReg" class="tab-btn" style="background:#7b2ff7;color:#fff" onclick="showAuth('reg')">تسجيل جديد</button>
-<button id="tabLog" class="tab-btn" style="background:#eee" onclick="showAuth('log')">دخول</button>
-</div>
-
-<div id="regBox" style="background:#fff;border-radius:18px;padding:16px">
-<input id="rPhone" class="auth-input" placeholder="1 - رقم الهاتف">
-<input id="rPass" type="password" class="auth-input" placeholder="2 - كلمة السر">
-<input id="rPass2" type="password" class="auth-input" placeholder="3 - تأكيد كلمة السر">
-<input id="rPin" type="password" class="auth-input" placeholder="4 - رمز السحب - 4 ارقام">
-<input id="rInvite" class="auth-input" placeholder="5 - كود الدعوة - اختياري">
-<button class="btn btn-purple" style="width:100%" onclick="doRegister()">تسجيل حساب جديد</button>
-<p id="regMsg" style="text-align:center;color:#7b2ff7;margin-top:8px"></p>
-</div>
-
-<div id="logBox" style="background:#fff;border-radius:18px;padding:16px;display:none">
-<input id="lPhone" class="auth-input" placeholder="1 - الرقم">
-<input id="lPass" type="password" class="auth-input" placeholder="2 - كلمة السر">
-<button class="btn btn-blue" style="width:100%" onclick="doLogin()">دخول</button>
-<p id="logMsg" style="text-align:center;color:#7b2ff7;margin-top:8px"></p>
+<div style="display:flex;gap:10px;padding:10px">
+<button style="flex:1;background:#7b2ff7;color:#fff" onclick="show('inv')">اختر استثمار</button>
+<button style="flex:1;background:#2f7bff;color:#fff" onclick="goTask()">ابدأ المهمة</button>
 </div>
 </div>
 
-<div id="gameWrap" style="display:none">
-<div id="home" class="page active">
-<div class="header"><div class="logo">A<span>Z</span>EL</div></div>
-<div class="card"><div style="text-align:center;font-size:13px;color:#888">إجمالي الرصيد (USD)</div><div class="balance"><span id="balance">0.00</span> <small>USD</small></div>
-<div class="profits"><div class="pbox"><b id="todayProfit">0.00</b><span>ربح اليوم</span></div><div class="pbox"><b>0.00</b><span>ربح أمس</span></div></div>
-<div class="profits"><div class="pbox"><b>0.00</b><span>ربح الأسبوع</span></div><div class="pbox"><b>0.00</b><span>ربح الشهر</span></div></div></div>
-<div class="level"><div><small>المستوى الحالي</small><br><b id="levelName">— اختر استثمار —</b></div><div>⭐</div></div><div class="date-box" id="dateBox"></div>
-<div class="grid">
-<div class="item" onclick="showPage('me')"><i>💰</i><span>السجلات المالية</span></div>
-<div class="item" onclick="openWithdraw()"><i>🏧</i><span>انسحاب</span></div>
-<div class="item" onclick="openTopup()"><i>💳</i><span>تعبئة رصيد</span></div>
-<div class="item" onclick="showPage('me')"><i>👤</i><span>معلومات</span></div>
-<div class="item"><i>👥</i><span>تقارير الفريق</span></div>
-<div class="item"><i>📄</i><span>البيان اليومي</span></div>
-<div class="item" onclick="showPage('profit')"><i>📖</i><span>وصف الوظيفة</span></div>
-<div class="item"><i>🎁</i><span>الجوائز</span></div>
-</div>
-<div class="btns"><button class="btn btn-purple" onclick="showPage('invest')">اختر استثمار</button><button class="btn btn-blue" onclick="goTask()">ابدأ المهمة</button></div>
-</div>
+<div id="inv" class="page"><div style="padding:10px"><h3>الاستثمار</h3><div id="plans"></div></div></div>
 
-<div id="invest" class="page"><div class="inv-bg"><div class="top-btns"><button onclick="openWithdraw()">انسحاب</button><button onclick="openTopup()">تعبئة رصيد</button></div><div id="plans"></div></div></div>
+<div id="task" class="page"><div style="padding:10px">
+<div id="noPlan" class="card" style="text-align:center">اختر استثمار اولاً<br><br><button style="background:#7b2ff7;color:#fff" onclick="show('inv')">اختر استثمار</button></div>
+<div id="hasPlan" style="display:none">
+<div class="card">المهام: <b><span id="dn">0</span>/<span id="tt">0</span></b><br>اضغط بدء وقيم 5 نجوم</div>
+<button style="width:100%;background:#2f7bff;color:#fff" onclick="startT()">البدء الآن</button>
+</div></div></div>
 
-<div id="task" class="page"><div class="task-bg">
-<div id="taskNoPlan" style="background:#fff;padding:20px;border-radius:14px;text-align:center">اختر استثمار اولاً<br><br><button class="btn btn-purple" onclick="showPage('invest')">اختر استثمار</button></div>
-<div id="taskContent" style="display:none"><div class="book-grid" id="books"></div>
-<div class="stat"><div><span>الرصيد</span><b>SYP <span id="taskBalance">0.00</span></b></div><div><span>أرباح اليوم</span><b>SYP <span id="taskToday">0.00</span></b></div></div>
-<div class="start-box"><div style="display:flex;justify-content:space-between"><b>البدء</b><b><span id="doneCount">0</span>/<span id="totalCount">0</span></b></div><div class="progress"><div id="prog"></div></div><button class="start-btn" onclick="startTask()">البدء الآن</button></div></div>
+<div id="pro" class="page"><div class="card">
+<h3>🎮 شو هي AZEL؟</h3>
+<p style="line-height:1.8">بتختار مستوى، كل يوم مهام، كل مهمة كتاب بتحطلو 5 نجوم وبتاخد مصاري.</p>
+<h3>🏆 المستويات</h3>
+<p>المتدرب: 0 - لكل تقييم 60 - مهام 2 - يومي 120</p>
+<p>H1: 5000 - 85 - مهام 2 - يومي 170</p>
+<p>H2: 15000 - 135 - مهام 3 - يومي 405</p>
+<p>H3: 36000 - 240 - مهام 5 - يومي 1200</p>
+<p>P4: 108000 - 450 - مهام 8 - يومي 3600</p>
+<p>P5: 486000 - 1000 - مهام 16 - يومي 16000</p>
 </div></div>
-
-<div id="profit" class="page">
-<div class="header"><div style="font-size:20px;font-weight:900;text-align:center">أرباحي و شرح اللعبة</div></div>
-<div class="explain">
-<div style="display:flex;gap:10px"><div style="flex:1;background:#f8f8ff;border-radius:12px;padding:12px;text-align:center"><small>ربح اليوم</small><br><b><span id="pToday">0.00</span> SYP</b></div><div style="flex:1;background:#f8f8ff;border-radius:12px;padding:12px;text-align:center"><small>إجمالي الربح</small><br><b><span id="pTotal">0.00</span> SYP</b></div></div>
-<h3>🎮 شو هي لعبة AZEL ؟</h3><p>لعبة تقييم كتب وروايات. بتختار مستوى، وكل يوم بيطلعلك مهام، كل مهمة كتاب بتحطلو 5 نجوم وبتاخد مصاري.</p>
-<h3>🏆 كل المستويات</h3>
-<div class="lv"><b>1 - المتدرب</b><table><tr><td>سعر الاشتراك</td><td>0 SYP</td></tr><tr><td>لكل تقييم</td><td>60.00 SYP</td></tr><tr><td>مهام يومية</td><td>2</td></tr><tr><td>ربح يومي</td><td>120 SYP</td></tr><tr><td>ربح شهري</td><td>3,600 SYP</td></tr></table></div>
-<div class="lv"><b>2 - H1</b><table><tr><td>سعر الاشتراك</td><td>5,000 SYP</td></tr><tr><td>لكل تقييم</td><td>85.00 SYP</td></tr><tr><td>مهام يومية</td><td>2</td></tr><tr><td>ربح يومي</td><td>170 SYP</td></tr><tr><td>ربح شهري</td><td>5,100 SYP</td></tr></table></div>
-<div class="lv"><b>3 - H2</b><table><tr><td>سعر الاشتراك</td><td>15,000 SYP</td></tr><tr><td>لكل تقييم</td><td>135.00 SYP</td></tr><tr><td>مهام يومية</td><td>3</td></tr><tr><td>ربح يومي</td><td>405 SYP</td></tr><tr><td>ربح شهري</td><td>12,150 SYP</td></tr></table></div>
-<div class="lv"><b>4 - H3</b><table><tr><td>سعر الاشتراك</td><td>36,000 SYP</td></tr><tr><td>لكل تقييم</td><td>240.00 SYP</td></tr><tr><td>مهام يومية</td><td>5</td></tr><tr><td>ربح يومي</td><td>1,200 SYP</td></tr><tr><td>ربح شهري</td><td>36,000 SYP</td></tr></table></div>
-<div class="lv"><b>5 - P4</b><table><tr><td>سعر الاشتراك</td><td>108,000 SYP</td></tr><tr><td>لكل تقييم</td><td>450.00 SYP</td></tr><tr><td>مهام يومية</td><td>8</td></tr><tr><td>ربح يومي</td><td>3,600 SYP</td></tr><tr><td>ربح شهري</td><td>108,000 SYP</td></tr></table></div>
-<div class="lv"><b>6 - P5</b> <span class="badge2">الأعلى ربحاً 👑</span><table><tr><td>سعر الاشتراك</td><td>486,000 SYP</td></tr><tr><td>لكل تقييم</td><td>1,000.00 SYP</td></tr><tr><td>مهام يومية</td><td>16</td></tr><tr><td>ربح يومي</td><td>16,000 SYP</td></tr><tr><td>ربح شهري</td><td>480,000 SYP</td></tr></table></div>
-</div>
-</div>
 
 <div id="me" class="page">
-<div class="me-top"><div style="font-size:50px">👤</div><div style="font-size:18px;font-weight:900" id="meNameTop">مستخدم AZEL</div><div style="opacity:.8;font-size:13px" id="mePlan">— اختر استثمار —</div></div>
-<div class="me-card"><div style="text-align:center;color:#888;font-size:13px">إجمالي الرصيد</div><div style="text-align:center;font-size:28px;font-weight:900;direction:ltr"><span id="meBalance">0.00</span> SYP</div><div class="btns"><button class="btn btn-purple" onclick="openTopup()">تعبئة رصيد</button><button class="btn btn-blue" onclick="openWithdraw()">انسحاب</button></div>
-<div class="me-row"><span>الرقم</span><b id="mePhone">—</b></div>
-<div class="me-row"><span>المستوى</span><b id="meLevel">—</b></div>
-<div class="me-row"><span>تاريخ الاشتراك</span><b id="meDate">—</b></div>
-<div class="me-row"><span>المهام المنجزة اليوم</span><b id="meDone">0</b></div></div>
-<div class="explain"><h3>💰 السجلات المالية</h3><div id="historyList">لسا ما في طلبات</div></div>
-<div style="padding:0 14px"><button class="btn" style="background:#ff4444;color:#fff" onclick="doLogout()">تسجيل خروج</button></div>
+<div class="card" style="text-align:center"><div style="font-size:40px">👤</div><b id="mePh">—</b><br><span id="meLv">—</span></div>
+<div class="card">الرصيد: <b><span id="meBal">0.00</span> SYP</b><br>المهام اليوم: <b id="meDn">0</b></div>
+<div class="card"><h3>💰 السجلات</h3><div id="hist">لسا ما في طلبات</div></div>
+<div style="padding:0 10px"><button style="width:100%;background:#ff4444;color:#fff" onclick="out()">تسجيل خروج</button></div>
 </div>
 </div>
 
-<div class="modal" id="rateModal"><div class="sheet"><img id="rateImg"><h3 id="rateTitle">كتاب</h3><p style="color:#888;font-size:13px">قيّم الكتاب من 1 الى 5 نجوم</p><div class="stars" id="stars"></div><div class="mbtns"><button class="cancel" onclick="closeModal('rateModal')">الغاء</button><button class="ok" onclick="confirmRate()">موافق</button></div></div></div>
-
-<div class="modal" id="topupModal"><div class="sheet">
-<h3>💳 تعبئة رصيد</h3>
-<select id="topupMethod" class="pay-select"><option>شام كاش</option><option>سيريتيل كاش</option><option>MTN كاش</option></select>
-<input id="topupAmount" type="number" class="pay-input" placeholder="المبلغ - 5000">
-<input id="topupWallet" class="pay-input" placeholder="رقم محفظتك">
-<div class="mbtns"><button class="cancel" onclick="closeModal('topupModal')">الغاء</button><button class="ok" onclick="submitTopup()">ارسال الطلب</button></div>
+<div class="md" id="rateM"><div class="sh">
+<h3 id="rt">كتاب</h3><p>قيّم 5 نجوم</p>
+<div id="stars" style="font-size:36px"></div>
+<div style="display:flex;gap:8px"><button style="flex:1" onclick="closeM('rateM')">الغاء</button><button style="flex:1;background:#2f7bff;color:#fff" onclick="okRate()">موافق</button></div>
 </div></div>
 
-<div class="modal" id="withdrawModal"><div class="sheet">
-<h3>🏧 طلب انسحاب</h3>
-<p>رصيدك: <b><span id="withdrawBal">0</span> SYP</b></p>
-<p style="font-size:13px;color:#888">رح يطلب منك رمز السحب</p>
-<select id="withdrawMethod" class="pay-select"><option>شام كاش</option><option>سيريتيل كاش</option><option>MTN كاش</option></select>
-<input id="withdrawAmount" type="number" class="pay-input" placeholder="المبلغ">
-<input id="withdrawWallet" class="pay-input" placeholder="رقم محفظتك">
-<input id="withdrawPin" type="password" class="pay-input" placeholder="رمز السحب - 4 ارقام">
-<div class="mbtns"><button class="cancel" onclick="closeModal('withdrawModal')">الغاء</button><button class="ok" onclick="submitWithdraw()">تأكيد السحب</button></div>
-</div></div>
+<div class="md" id="topM"><div class="sh"><h3>💳 تعبئة</h3>
+<select id="tm"><option>شام كاش</option><option>سيريتيل كاش</option><option>MTN كاش</option></select>
+<input id="ta" type="number" placeholder="المبلغ - 5000">
+<input id="tw" placeholder="رقم محفظتك">
+<div style="display:flex;gap:8px"><button style="flex:1" onclick="closeM('topM')">الغاء</button><button style="flex:1;background:#2f7bff;color:#fff" onclick="doTop()">ارسال</button></div></div></div>
 
-<div class="nav" id="mainNav" style="display:none">
-<div id="n-home" class="active" onclick="showPage('home')">🏠<br>مسكن</div>
-<div id="n-task" onclick="goTask()">📋<br>المهمة</div>
-<div id="n-invest" onclick="showPage('invest')">📈<br>الاستثمار</div>
-<div id="n-profit" onclick="showPage('profit')">💰<br>ربح</div>
-<div id="n-me" onclick="showPage('me')">👤<br>لي</div>
+<div class="md" id="wdM"><div class="sh"><h3>🏧 سحب</h3>
+<p>رصيدك: <b id="wb">0</b></p>
+<select id="wm"><option>شام كاش</option><option>سيريتيل كاش</option><option>MTN كاش</option></select>
+<input id="wa" type="number" placeholder="المبلغ">
+<input id="ww" placeholder="رقم محفظتك">
+<input id="wp" type="password" placeholder="رمز السحب">
+<div style="display:flex;gap:8px"><button style="flex:1" onclick="closeM('wdM')">الغاء</button><button style="flex:1;background:#2f7bff;color:#fff" onclick="doWd()">تأكيد</button></div></div></div>
+
+<div class="nav" id="nav" style="display:none">
+<div id="n-home" class="a" onclick="show('home')">🏠<br>مسكن</div>
+<div onclick="goTask()">📋<br>المهمة</div>
+<div onclick="show('inv')">📈<br>الاستثمار</div>
+<div onclick="show('pro')">💰<br>ربح</div>
+<div onclick="show('me')">👤<br>لي</div>
 </div>
 
 <script>
-var balance = 0;
-var today = 0;
-var done = 0;
-var star = 0;
-var meUser = null;
-var plans = [];
-plans.push({n:'المتدرب',p:'0',per:60,t:2});
-plans.push({n:'H1',p:'5000',per:85,t:2});
-plans.push({n:'H2',p:'15000',per:135,t:3});
-plans.push({n:'H3',p:'36000',per:240,t:5});
-plans.push({n:'P4',p:'108000',per:450,t:8});
-plans.push({n:'P5',p:'486000',per:1000,t:16});
-function getUsers(){
-var s = localStorage.getItem('azel_users');
-if(!s){return [];}
-return JSON.parse(s);
+var bal=0,tod=0,dn=0,star=5,me=null;
+var pl=[];
+pl.push(['المتدرب','0',60,2]);
+pl.push(['H1','5000',85,2]);
+pl.push(['H2','15000',135,3]);
+pl.push(['H3','36000',240,5]);
+pl.push(['P4','108000',450,8]);
+pl.push(['P5','486000',1000,16]);
+function s(t){
+if(t=='r'){
+document.getElementById('r').style.display='block';
+document.getElementById('l').style.display='none';
+}else{
+document.getElementById('r').style.display='none';
+document.getElementById('l').style.display='block';
 }
-function saveUsers(u){
-localStorage.setItem('azel_users', JSON.stringify(u));
+}
+function getU(){
+var x=localStorage.getItem('u');
+if(!x){return [];}
+return JSON.parse(x);
 }
 function saveMe(){
-if(!meUser){return;}
-var us = getUsers();
-for(var i=0;i<us.length;i++){
-if(us[i].phone==meUser.phone){
-us[i].balance = balance;
-us[i].today = today;
-us[i].done = done;
-us[i].plan = localStorage.getItem('azel_plan') || '';
+if(!me){return;}
+var u=getU();
+for(var i=0;i<u.length;i++){
+if(u[i].a==me.a){
+u[i].bal=bal;u[i].tod=tod;u[i].dn=dn;
+u[i].plan=localStorage.getItem('plan')||'';
 }
 }
-saveUsers(us);
+localStorage.setItem('u',JSON.stringify(u));
 }
-function showAuth(t){
-if(t=='reg'){
-document.getElementById('regBox').style.display = 'block';
-document.getElementById('logBox').style.display = 'none';
-document.getElementById('tabReg').style.background = '#7b2ff7';
-document.getElementById('tabReg').style.color = '#fff';
-document.getElementById('tabLog').style.background = '#eee';
-document.getElementById('tabLog').style.color = '#000';
-}else{
-document.getElementById('regBox').style.display = 'none';
-document.getElementById('logBox').style.display = 'block';
-document.getElementById('tabLog').style.background = '#7b2ff7';
-document.getElementById('tabLog').style.color = '#fff';
-document.getElementById('tabReg').style.background = '#eee';
-document.getElementById('tabReg').style.color = '#000';
+function reg(){
+var a=document.getElementById('p1').value.trim();
+var b=document.getElementById('p2').value.trim();
+var c=document.getElementById('p3').value.trim();
+var d=document.getElementById('p4').value.trim();
+var e=document.getElementById('p5').value.trim();
+var m=document.getElementById('m1');
+if(!a){m.innerText='حط رقمك';return;}
+if(b.length<4){m.innerText='كلمة السر قصيرة';return;}
+if(b!=c){m.innerText='كلمة السر مو متطابقة';return;}
+if(d.length<4){m.innerText='رمز السحب اقل شي 4';return;}
+var u=getU();
+for(var i=0;i<u.length;i++){
+if(u[i].a==a){m.innerText='هاد الرقم مسجل قبل';return;}
 }
-}
-function doRegister(){
-var phone = document.getElementById('rPhone').value.trim();
-var p1 = document.getElementById('rPass').value.trim();
-var p2 = document.getElementById('rPass2').value.trim();
-var pin = document.getElementById('rPin').value.trim();
-var inv = document.getElementById('rInvite').value.trim();
-var msg = document.getElementById('regMsg');
-if(!phone){msg.innerText='حط رقمك';return;}
-if(phone.length<9){msg.innerText='الرقم قصير';return;}
-if(!p1||p1.length<4){msg.innerText='كلمة السر اقل شي 4';return;}
-if(p1!=p2){msg.innerText='كلمة السر مو متطابقة';return;}
-if(!pin||pin.length!=4){msg.innerText='رمز السحب لازم 4 ارقام';return;}
-var us = getUsers();
-for(var i=0;i<us.length;i++){
-if(us[i].phone==phone){msg.innerText='هاد الرقم مسجل قبل';return;}
-}
-var nu = {phone:phone,pass:p1,pin:pin,invite:inv,balance:0,today:0,done:0,plan:''};
-us.push(nu);
-saveUsers(us);
-meUser = nu;
-localStorage.setItem('azel_me_phone', phone);
-msg.innerText = 'تم التسجيل';
+var nu={a:a,b:b,d:d,e:e,bal:0,tod:0,dn:0,plan:''};
+u.push(nu);
+localStorage.setItem('u',JSON.stringify(u));
+me=nu;
+localStorage.setItem('me',a);
 openGame();
 }
-function doLogin(){
-var phone = document.getElementById('lPhone').value.trim();
-var pass = document.getElementById('lPass').value.trim();
-var msg = document.getElementById('logMsg');
-var us = getUsers();
-var found = null;
-for(var i=0;i<us.length;i++){
-if(us[i].phone==phone && us[i].pass==pass){found = us[i];}
+function log(){
+var a=document.getElementById('q1').value.trim();
+var b=document.getElementById('q2').value.trim();
+var m=document.getElementById('m2');
+var u=getU();
+var f=null;
+for(var i=0;i<u.length;i++){
+if(u[i].a==a&&u[i].b==b){f=u[i];}
 }
-if(!found){msg.innerText='رقم او كلمة سر غلط';return;}
-meUser = found;
-balance = found.balance || 0;
-today = found.today || 0;
-done = found.done || 0;
-if(found.plan){localStorage.setItem('azel_plan', found.plan);}
-localStorage.setItem('azel_me_phone', phone);
+if(!f){m.innerText='رقم او كلمة سر غلط';return;}
+me=f;bal=f.bal||0;tod=f.tod||0;dn=f.dn||0;
+if(f.plan){localStorage.setItem('plan',f.plan);}
+localStorage.setItem('me',a);
 openGame();
 }
-function doLogout(){
-localStorage.removeItem('azel_me_phone');
+function out(){
+localStorage.removeItem('me');
 location.reload();
 }
 function openGame(){
-document.getElementById('authPage').style.display = 'none';
-document.getElementById('gameWrap').style.display = 'block';
-document.getElementById('mainNav').style.display = 'flex';
-if(meUser){
-document.getElementById('meNameTop').innerText = 'مستخدم ' + meUser.phone;
-document.getElementById('mePhone').innerText = meUser.phone;
+document.getElementById('auth').style.display='none';
+document.getElementById('game').style.display='block';
+document.getElementById('nav').style.display='flex';
+if(me){document.getElementById('mePh').innerText=me.a;}
+var p=localStorage.getItem('plan');
+if(p){document.getElementById('lv').innerText=p;}
+if(p){document.getElementById('meLv').innerText=p;}
+upd();show('home');build();hist();
 }
-var saved = localStorage.getItem('azel_plan');
-if(saved){
-document.getElementById('levelName').innerText = saved;
-document.getElementById('mePlan').innerText = saved;
-document.getElementById('meLevel').innerText = saved;
+function show(p){
+var x=document.querySelectorAll('.page');
+for(var i=0;i<x.length;i++){x[i].classList.remove('on');}
+document.getElementById(p).classList.add('on');
+window.scrollTo(0,0);upd();
 }
-updateMoney();
-showPage('home');
-renderHistory();
+function upd(){
+document.getElementById('bal').innerText=bal.toFixed(2);
+document.getElementById('tod').innerText=tod.toFixed(2);
+document.getElementById('meBal').innerText=bal.toFixed(2);
+document.getElementById('meDn').innerText=dn;
+saveMe();
 }
-function fmt(d){
-var a = d.getDate();
-var b = d.getMonth()+1;
-var y = d.getFullYear();
-if(a<10){a='0'+a;}
-if(b<10){b='0'+b;}
-return a+'-'+b+'-'+y;
+function build(){
+var h='';
+for(var i=0;i<pl.length;i++){
+h+='<div class="pc"><b>'+pl[i][0]+'</b> - '+pl[i][1]+' SYP<br>';
+h+='لكل تقييم '+pl[i][2]+' - مهام '+pl[i][3]+'<br>';
+h+='<button style="background:#2f7bff;color:#fff;margin-top:8px" onclick="join('+i+')">نضم الان</button></div>';
 }
-function showPage(p){
-var ps = document.querySelectorAll('.page');
-for(var i=0;i<ps.length;i++){ps[i].classList.remove('active');}
-document.getElementById(p).classList.add('active');
-var ns = ['home','task','invest','profit','me'];
-for(var j=0;j<ns.length;j++){
-var e = document.getElementById('n-'+ns[j]);
-if(e){if(ns[j]==p){e.classList.add('active');}else{e.classList.remove('active');}}
+document.getElementById('plans').innerHTML=h;
 }
-window.scrollTo(0,0);
-updateMoney();
+function join(i){
+localStorage.setItem('plan',pl[i][0]);
+dn=0;upd();
+document.getElementById('lv').innerText=pl[i][0];
+document.getElementById('meLv').innerText=pl[i][0];
+show('home');
 }
-function updateMoney(){
-document.getElementById('balance').innerText = balance.toFixed(2);
-document.getElementById('todayProfit').innerText = today.toFixed(2);
-document.getElementById('taskBalance').innerText = balance.toFixed(2);
-document.getEleme
+function getP(){
+var n=localStorage.getItem('plan');
+for(var i=0;i<pl.length;i++){
+if(pl[i][0]==n){return pl[i];}
+}
+return null;
+}
+function goTask(){
+var p=getP();show('task');
+if(!p){
+document.getElementById('noPlan').style.display='block';
+document.getElementById('hasPlan').style.display='none';
+return;
+}
+document.getElementById('noPlan').style.display='none';
+document.getElementById('hasPlan').style.display='block';
+document.getElementById('tt').innerText=p[3];
+document.getElementById('dn').innerText=dn;
+}
+function setS(n){
+star=n;
+var h='';
+for(var i=0;i<5;i++){
+var c='';
+if(i<n){c='color:#ffb400';}
+h+='<span style="'+c+'" onclick="setS('+(i+1)+')">★</span>';
+}
+document.getElementById('stars').innerHTML=h;
+}
+function startT(){
+var p=getP();
+if(!p){return;}
+if(dn>=p[3]){alert('خلصت مهام اليوم');return;}
+document.getElementById('rt').innerText='كتاب '+(dn+1);
+setS(5);
+document.getElementById('rateM').classList.add('o');
+}
+function okRate(){
+var p=getP();
+if(!p){return;}
+var e=p[2]*(star/5);
+bal+=e;tod+=e;dn+=1;upd();
+closeM('rateM');
+alert('تم + '+e);
+goTask();
+}
+function openT(){
+document.getElementById('topM').classList.add('o');
+}
+function openW(){
+document.getElementById('wb').innerText=bal;
+document.getElementById('wdM').classList.add('o');
+}
+function closeM(id){
+document.getElementById(id).classList.remove('o');
+}
+function doTop(){
+var a=parseFloat(document.getElementById('ta').value);
+var w=document.getElementById('tw').value;
+var m=document.getElementById('tm').value;
+if(!a||a<1000){alert('اقل تعبئة 1000');return;}
+if(!w){alert('حط رقم محفظتك');return;}
+var o=localStorage.getItem('h_'+me.a)||'';
+localStorage.setItem('h_'+me.a,o+'تعبئة '+a+' '+m+'<br>');
+closeM('topM');alert('تم ارسال طلب التعبئة');hist();
+}
+function doWd(){
+var a=parseFloat(document.getElementById('wa').value);
+var w=document.getElementById('ww').value;
+var m=document.getElementById('wm').value;
+var pin=document.getElementById('wp').value.trim();
+if(!a||a<1000){alert('اقل سحب 1000');return;}
+if(a>bal){alert('رصيدك ما بيكفي');return;}
+if(!w){alert('حط رقم محفظتك');return;}
+if(pin!=me.d){alert('رمز السحب غلط');return;}
+bal-=a;upd();
+var o=localStorage.getItem('h_'+me.a)||'';
+localStorage.setItem('h_'+me.a,o+'سحب '+a+' '+m+'<br>');
+closeM('wdM');alert('تم ارسال طلب السحب');hist();
+}
+function hist(){
+if(!me){return;}
+var h=localStorage.getItem('h_'+me.a)||'';
+if(h){document.getElementById('hist').innerHTML=h;}
+}
+build();setS(5);
+var sp=localStorage.getItem('me');
+if(sp){
+var u=getU();
+for(var i=0;i<u.length;i++){
+if(u[i].a==sp){
+me=u[i];bal=me.bal||0;tod=me.tod||0;dn=me.dn||0;
+if(me.plan){localStorage.setItem('plan',me.plan);}
+openGame();
+}
+}
+}
+</script>
+</body>
+</html>
