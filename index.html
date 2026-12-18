@@ -2,110 +2,78 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AZEL - نقاط</title>
+<title>AZEL - لعبة نقاط</title>
 <link rel="stylesheet" href="style.css">
-<style>
-body{font-family:Arial;background:#f2f4f8;margin:0;padding:0}
-.top{background:#0b1e3a;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
-.top b{font-size:20px}
-.card{background:#fff;margin:12px;border-radius:14px;padding:14px;box-shadow:0 2px 8px #0001}
-.bal{font-size:28px;font-weight:900;text-align:center}
-input{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
-.btn{width:100%;padding:13px;border:0;border-radius:10px;color:#fff;font-weight:700;font-size:16px}
-.lvcard{background:#fff;margin:12px;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px #0001}
-.lvhead{padding:12px;color:#fff;font-weight:800;display:flex;justify-content:space-between}
-.lvbody{padding:12px}
-.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eee;font-size:14px}
-.row b{color:#111}
-</style>
 </head>
-<body>
+<body style="font-family:Arial;padding:16px;text-align:center">
 <div id="auth">
-<div class="top"><b>AZEL ✦</b><span>لعبة نقاط</span></div>
+<div class="header">
+<div class="logo">AZEL <span>✦</span></div>
+<p>اهلا فيك - سجل واجمع نقاط</p>
+</div>
 <div class="card">
-<h3 style="text-align:center">اهلا فيك - سجل واجمع نقاط</h3>
 <button onclick="s('r')" style="padding:10px">تسجيل جديد</button>
 <button onclick="s('l')" style="padding:10px">دخول</button>
+<br><br>
 <div id="r">
-<input id="p1" placeholder="1 - اسم اللاعب">
-<input id="p2" type="password" placeholder="2 - كلمة سر">
-<input id="p3" type="password" placeholder="3 - تأكيد كلمة السر">
-<button onclick="reg()" class="btn" style="background:#7b2ff7">تسجيل</button>
-<p id="m1" style="text-align:center;color:red"></p>
+<input id="p1" placeholder="1 - اسم اللاعب" style="width:100%;padding:12px;margin:5px 0">
+<input id="p2" type="password" placeholder="2 - كلمة سر" style="width:100%;padding:12px;margin:5px 0">
+<input id="p3" type="password" placeholder="3 - تأكيد" style="width:100%;padding:12px;margin:5px 0">
+<button onclick="reg()" style="width:100%;padding:14px;background:#7b2ff7;color:#fff;border:0;border-radius:12px">تسجيل</button>
+<p id="m1"></p>
 </div>
 <div id="l" style="display:none">
-<input id="q1" placeholder="1 - اسم اللاعب">
-<input id="q2" type="password" placeholder="2 - كلمة السر">
-<button onclick="log()" class="btn" style="background:#2f7bff">دخول</button>
-<p id="m2" style="text-align:center;color:red"></p>
+<input id="q1" placeholder="1 - اسم اللاعب" style="width:100%;padding:12px;margin:5px 0">
+<input id="q2" type="password" placeholder="2 - كلمة السر" style="width:100%;padding:12px;margin:5px 0">
+<button onclick="log()" style="width:100%;padding:14px;background:#2f7bff;color:#fff;border:0;border-radius:12px">دخول</button>
+<p id="m2"></p>
 </div>
-<p style="text-align:center;color:#888;font-size:12px">نقاط لعب فقط - مو مصاري</p>
 </div>
 </div>
 <div id="game" style="display:none">
-<div class="top"><b>AZEL ✦</b><span>الصفحة الرئيسية</span></div>
-
+<div class="header">
+<div class="logo">AZEL <span>✦</span></div>
+<p>اهلا فيك - اجمع نقاط</p>
+</div>
 <div class="card">
-<p style="text-align:center;color:#888;margin:0">نقاطك الحالية</p>
 <div class="bal"><span id="bal">0</span> نقطة</div>
-<p style="text-align:center;color:#888;font-size:12px">نقاط لعب فقط - مو مصاري</p>
-<p style="text-align:center">المستوى الحالي: <b id="lv">المتدرب</b></p>
-<button onclick="doTask()" class="btn" style="background:#2f7bff">ابدأ المهمة + نقاط</button>
+<p style="text-align:center;color:#888">نقاطك الحالية - نقاط لعب فقط</p>
+</div>
+<div class="level">
+<span>المستوى الحالي</span>
+<b id="lv">—</b>
+</div>
+<div class="card">
+<div class="lv">
+<b>1 - المتدرب</b><br>
+<span>0 نقطة - مهمة +60 نقطة</span><br><br>
+<button onclick="join()" style="padding:10px;background:#7b2ff7;color:#fff;border:0;border-radius:10px">اختر المتدرب</button>
+</div>
+<div class="lv">
+<b>2 - المبتدئ</b><br>
+<span>500 نقطة - مهمة +120 نقطة</span><br><br>
+<button onclick="join2()" style="padding:10px;background:#2f7bff;color:#fff;border:0;border-radius:10px">اختر المبتدئ</button>
+</div>
+<div class="lv">
+<b>3 - المحترف</b><br>
+<span>2000 نقطة - مهمة +300 نقطة</span><br><br>
+<button onclick="join3()" style="padding:10px;background:#ff7b00;color:#fff;border:0;border-radius:10px">اختر المحترف</button>
+</div>
+<br>
+<button onclick="doTask()" style="padding:12px;background:#2f7bff;color:#fff;border:0;border-radius:10px">ابدأ المهمة + نقاط</button>
 <br><br>
-<button onclick="showW()" class="btn" style="background:#00b894">سحب نقاط - وسام</button>
-<div id="w" style="display:none;margin-top:10px">
-<p style="text-align:center">سحب 500 نقطة والحصول على وسام ذهبي؟</p>
-<button onclick="doW()" class="btn" style="background:#00b894">تأكيد سحب النقاط</button>
-<p id="wm" style="text-align:center"></p>
+<button onclick="showW()" style="padding:12px;background:#00b894;color:#fff;border:0;border-radius:10px">سحب نقاط</button>
+<div id="w" style="display:none;margin-top:12px">
+<p>سحب 500 نقطة والحصول على وسام ذهبي؟</p>
+<button onclick="doW()" style="width:100%;padding:12px;background:#00b894;color:#fff;border:0;border-radius:10px">تأكيد سحب النقاط</button>
+<p id="wm"></p>
 </div>
-</div>
-
-<!-- المتدرب -->
-<div class="lvcard">
-<div class="lvhead" style="background:#1e88e5"><span>المتدرب</span><span>0 نقطة</span></div>
-<div class="lvbody">
-<div class="row"><span>مدة النشاط</span><b>3 ايام</b></div>
-<div class="row"><span>مرات المهمة باليوم</span><b>2 مرات</b></div>
-<div class="row"><span>نقاط المهمة</span><b>+80 نقطة</b></div>
-<div class="row"><span>الحد الاقصى</span><b>300 نقطة</b></div>
-<br>
-<button onclick="join1()" class="btn" style="background:#1e88e5">اختر المتدرب</button>
-</div>
-</div>
-
-<!-- المبتدئ -->
-<div class="lvcard">
-<div class="lvhead" style="background:#8e24aa"><span>المبتدئ</span><span>500 نقطة</span></div>
-<div class="lvbody">
-<div class="row"><span>مدة النشاط</span><b>30 يوم</b></div>
-<div class="row"><span>مرات المهمة باليوم</span><b>2 مرات</b></div>
-<div class="row"><span>نقاط المهمة</span><b>+120 نقطة</b></div>
-<div class="row"><span>الحد الاقصى</span><b>2000 نقطة</b></div>
-<br>
-<button onclick="join2()" class="btn" style="background:#8e24aa">اختر المبتدئ</button>
-</div>
-</div>
-
-<!-- المحترف -->
-<div class="lvcard">
-<div class="lvhead" style="background:#fb8c00"><span>المحترف</span><span>2000 نقطة</span></div>
-<div class="lvbody">
-<div class="row"><span>مدة النشاط</span><b>90 يوم</b></div>
-<div class="row"><span>مرات المهمة باليوم</span><b>2 مرات</b></div>
-<div class="row"><span>نقاط المهمة</span><b>+300 نقطة</b></div>
-<div class="row"><span>الحد الاقصى</span><b>8000 نقطة</b></div>
-<br>
-<button onclick="join3()" class="btn" style="background:#fb8c00">اختر المحترف</button>
-</div>
-</div>
-
-<div style="text-align:center;padding:10px">
+<br><br>
 <button onclick="out()" style="padding:10px;background:#ff4444;color:#fff;border:0;border-radius:10px">خروج</button>
 </div>
 </div>
 <script>
-var bal=0,me=null,myLv='المتدرب',taskPts=80;
+var bal=0,me=null,myLv='المتدرب',taskPts=60;
 function s(t){
 if(t=='r'){
 document.getElementById('r').style.display='block';
@@ -116,11 +84,11 @@ document.getElementById('l').style.display='block';
 }
 }
 function getU(){
-var x=localStorage.getItem('u4');
+var x=localStorage.getItem('u3');
 if(!x){return [];}
 return JSON.parse(x);
 }
-function saveU(u){localStorage.setItem('u4',JSON.stringify(u));}
+function saveU(u){localStorage.setItem('u3',JSON.stringify(u));}
 function reg(){
 var a=document.getElementById('p1').value.trim();
 var b=document.getElementById('p2').value.trim();
@@ -136,7 +104,7 @@ if(u[i].a==a){m.innerText='هاد الاسم مسجل قبل';return;}
 u.push({a:a,b:b,bal:0});
 saveU(u);
 me={a:a,b:b,bal:0};
-localStorage.setItem('me4',a);
+localStorage.setItem('me3',a);
 open();
 }
 function log(){
@@ -150,7 +118,7 @@ if(u[i].a==a&&u[i].b==b){f=u[i];}
 }
 if(!f){m.innerText='اسم او كلمة سر غلط';return;}
 me=f;bal=f.bal||0;
-localStorage.setItem('me4',a);
+localStorage.setItem('me3',a);
 open();
 }
 function open(){
@@ -166,10 +134,10 @@ if(u[i].a==me.a){u[i].bal=bal;}
 }
 saveU(u);
 }
-function join1(){
-myLv='المتدرب';taskPts=80;
+function join(){
+myLv='المتدرب';taskPts=60;
 document.getElementById('lv').innerText=myLv;
-alert('تم اختيار المتدرب - مهمة +80');
+alert('تم اختيار المتدرب - مهمة +60');
 }
 function join2(){
 if(bal<500){alert('بدك 500 نقطة لتفتح المبتدئ');return;}
@@ -202,10 +170,10 @@ m.innerText='تم سحب 500 نقطة - حصلت على وسام ذهبي';
 alert('تم سحب 500 نقطة - وسام ذهبي');
 }
 function out(){
-localStorage.removeItem('me4');
+localStorage.removeItem('me3');
 location.reload();
 }
-var sp=localStorage.getItem('me4');
+var sp=localStorage.getItem('me3');
 if(sp){
 var u=getU();
 for(var i=0;i<u.length;i++){
